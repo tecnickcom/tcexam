@@ -32,10 +32,10 @@
         "apereo/phpcas": "^1.6",
         "dapphp/radius": "^3.1",
         "phpmailer/phpmailer": "^7.1",
-        "tecnickcom/tc-lib-pdf": "^8.86"
+        "tecnickcom/tc-lib-pdf": "^8.89"
     },
     "require-dev": {
-        "carthage-software/mago": "1.60.2",
+        "carthage-software/mago": "1.62.0",
         "phpunit/phpunit": "^11.5 || ^12.5 || ^13.4"
     },
     "minimum-stability": "stable",
@@ -64,7 +64,7 @@
         ],
         "cs-check:src": "vendor/bin/mago --config mago.src.toml lint",
         "cs-check:test": "vendor/bin/mago --config mago.test.toml lint",
-        "cs-fix": "vendor/bin/mago fmt",
+        "cs-fix": "vendor/bin/mago fmt admin public shared index.php",
         "analyse": [
             "@analyse:src",
             "@analyse:test"

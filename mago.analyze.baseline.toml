@@ -62,12 +62,6 @@ count = 3
 
 [[issues]]
 file = "admin/code/index.php"
-code = "possibly-invalid-argument"
-message = "Possible argument type mismatch for argument #2 of `date`: expected `int|null`, but possibly received `float|int`."
-count = 3
-
-[[issues]]
-file = "admin/code/index.php"
 code = "redundant-comparison"
 message = "Avoid direct comparison with boolean literals."
 count = 4
@@ -75,7 +69,7 @@ count = 4
 [[issues]]
 file = "admin/code/index.php"
 code = "redundant-comparison"
-message = "Redundant `!==` comparison: left-hand side is never identical to (always false for !==) right-hand side."
+message = "Redundant `!==` comparison: left-hand side is always identical to right-hand side."
 count = 4
 
 [[issues]]
@@ -100,7 +94,7 @@ count = 27
 file = "admin/code/tce_class_import_xml.php"
 code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
-count = 7
+count = 9
 
 [[issues]]
 file = "admin/code/tce_class_import_xml.php"
@@ -238,7 +232,7 @@ count = 1
 file = "admin/code/tce_class_import_xml.php"
 code = "mixed-array-access"
 message = "Unsafe array access on type `mixed`."
-count = 39
+count = 40
 
 [[issues]]
 file = "admin/code/tce_class_import_xml.php"
@@ -291,14 +285,20 @@ count = 9
 [[issues]]
 file = "admin/code/tce_class_import_xml.php"
 code = "possibly-undefined-string-array-index"
+message = "Possibly undefined array key `string('answer')` accessed on `array<array-key, mixed>`."
+count = 9
+
+[[issues]]
+file = "admin/code/tce_class_import_xml.php"
+code = "possibly-undefined-string-array-index"
 message = "Possibly undefined array key `string('module')` accessed on `array<array-key, mixed>`."
-count = 6
+count = 9
 
 [[issues]]
 file = "admin/code/tce_class_import_xml.php"
 code = "possibly-undefined-string-array-index"
 message = "Possibly undefined array key `string('question')` accessed on `array<array-key, mixed>`."
-count = 2
+count = 8
 
 [[issues]]
 file = "admin/code/tce_class_import_xml.php"
@@ -310,13 +310,19 @@ count = 2
 file = "admin/code/tce_class_import_xml.php"
 code = "possibly-undefined-string-array-index"
 message = "Possibly undefined array key `string('subject')` accessed on `array<array-key, mixed>`."
-count = 5
+count = 8
 
 [[issues]]
 file = "admin/code/tce_class_import_xml.php"
 code = "redundant-comparison"
 message = "Redundant `===` comparison: left-hand side is never identical to right-hand side."
 count = 3
+
+[[issues]]
+file = "admin/code/tce_class_import_xml.php"
+code = "redundant-comparison"
+message = "Redundant `==` comparison: left-hand side is never equal to right-hand side."
+count = 2
 
 [[issues]]
 file = "admin/code/tce_class_import_xml.php"
@@ -358,18 +364,12 @@ count = 9
 file = "admin/code/tce_edit_answer.php"
 code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
-count = 16
+count = 21
 
 [[issues]]
 file = "admin/code/tce_edit_answer.php"
 code = "invalid-argument"
 message = "Invalid argument type for argument #1 of `htmlspecialchars`: expected `string`, but found `unknown-ref(substring)`."
-count = 2
-
-[[issues]]
-file = "admin/code/tce_edit_answer.php"
-code = "invalid-argument"
-message = "Invalid type for the first value."
 count = 2
 
 [[issues]]
@@ -500,6 +500,12 @@ count = 11
 
 [[issues]]
 file = "admin/code/tce_edit_answer.php"
+code = "possibly-invalid-argument"
+message = "The first value for `echo` might have the wrong type."
+count = 2
+
+[[issues]]
+file = "admin/code/tce_edit_answer.php"
 code = "possibly-invalid-operand"
 message = "Left operand may be an `array` when compared with non-array type `int(0)` using `>`."
 count = 3
@@ -563,6 +569,12 @@ file = "admin/code/tce_edit_answer.php"
 code = "redundant-comparison"
 message = "Redundant `===` comparison: left-hand side is never identical to right-hand side."
 count = 2
+
+[[issues]]
+file = "admin/code/tce_edit_answer.php"
+code = "redundant-comparison"
+message = "Redundant `==` comparison: left-hand side is never equal to right-hand side."
+count = 5
 
 [[issues]]
 file = "admin/code/tce_edit_answer.php"
@@ -783,7 +795,7 @@ count = 5
 [[issues]]
 file = "admin/code/tce_edit_group.php"
 code = "impossible-null-type-comparison"
-message = "Impossible condition: variable `$group_id` (type `int`) can never be non-`null`."
+message = "Impossible condition: variable `$group_id` (type `int`) can never be `null`."
 count = 1
 
 [[issues]]
@@ -1150,19 +1162,13 @@ count = 9
 file = "admin/code/tce_edit_question.php"
 code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
-count = 14
+count = 17
 
 [[issues]]
 file = "admin/code/tce_edit_question.php"
 code = "invalid-argument"
 message = "Invalid argument type for argument #1 of `htmlspecialchars`: expected `string`, but found `unknown-ref(substring)`."
 count = 1
-
-[[issues]]
-file = "admin/code/tce_edit_question.php"
-code = "invalid-argument"
-message = "Invalid type for the first value."
-count = 2
 
 [[issues]]
 file = "admin/code/tce_edit_question.php"
@@ -1286,6 +1292,12 @@ count = 9
 
 [[issues]]
 file = "admin/code/tce_edit_question.php"
+code = "possibly-invalid-argument"
+message = "The first value for `echo` might have the wrong type."
+count = 2
+
+[[issues]]
+file = "admin/code/tce_edit_question.php"
 code = "possibly-invalid-operand"
 message = "Left operand may be an `array` when compared with non-array type `int(0)` using `>`."
 count = 2
@@ -1352,6 +1364,12 @@ count = 2
 
 [[issues]]
 file = "admin/code/tce_edit_question.php"
+code = "redundant-comparison"
+message = "Redundant `==` comparison: left-hand side is never equal to right-hand side."
+count = 3
+
+[[issues]]
+file = "admin/code/tce_edit_question.php"
 code = "redundant-condition"
 message = "This condition (type `true`) will always evaluate to true."
 count = 13
@@ -1401,7 +1419,7 @@ count = 9
 [[issues]]
 file = "admin/code/tce_edit_rating.php"
 code = "impossible-null-type-comparison"
-message = "Impossible condition: variable `$test_id` (type `int`) can never be non-`null`."
+message = "Impossible condition: variable `$test_id` (type `int`) can never be `null`."
 count = 1
 
 [[issues]]
@@ -1653,7 +1671,7 @@ count = 5
 [[issues]]
 file = "admin/code/tce_edit_sslcerts.php"
 code = "impossible-null-type-comparison"
-message = "Impossible condition: variable `$ssl_id` (type `int`) can never be non-`null`."
+message = "Impossible condition: variable `$ssl_id` (type `int`) can never be `null`."
 count = 1
 
 [[issues]]
@@ -1862,12 +1880,6 @@ count = 8
 
 [[issues]]
 file = "admin/code/tce_edit_subject.php"
-code = "invalid-argument"
-message = "Invalid type for the first value."
-count = 1
-
-[[issues]]
-file = "admin/code/tce_edit_subject.php"
 code = "invalid-array-access"
 message = "Cannot perform array access on value of type `unknown-ref(Returns)`."
 count = 15
@@ -1961,6 +1973,12 @@ file = "admin/code/tce_edit_subject.php"
 code = "no-value"
 message = "Argument #1 passed to function `F_db_fetch_array` has type `never`, meaning it cannot produce a value."
 count = 5
+
+[[issues]]
+file = "admin/code/tce_edit_subject.php"
+code = "possibly-invalid-argument"
+message = "The first value for `echo` might have the wrong type."
+count = 1
 
 [[issues]]
 file = "admin/code/tce_edit_subject.php"
@@ -2062,12 +2080,12 @@ count = 1
 file = "admin/code/tce_edit_test.php"
 code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
-count = 16
+count = 17
 
 [[issues]]
 file = "admin/code/tce_edit_test.php"
 code = "impossible-null-type-comparison"
-message = "Impossible condition: variable `$test_id` (type `int`) can never be non-`null`."
+message = "Impossible condition: variable `$test_id` (type `int`) can never be `null`."
 count = 1
 
 [[issues]]
@@ -2229,14 +2247,8 @@ count = 12
 [[issues]]
 file = "admin/code/tce_edit_test.php"
 code = "possibly-invalid-argument"
-message = "Possible argument type mismatch for argument #1 of `substr`: expected `string`, but possibly received `array<array-key, string>|string`."
+message = "Possible argument type mismatch for argument #1 of `substr`: expected `string`, but possibly received `array<int|non-empty-string, string>|string`."
 count = 4
-
-[[issues]]
-file = "admin/code/tce_edit_test.php"
-code = "possibly-invalid-argument"
-message = "Possible argument type mismatch for argument #2 of `date`: expected `int|null`, but possibly received `float|int`."
-count = 3
 
 [[issues]]
 file = "admin/code/tce_edit_test.php"
@@ -2247,7 +2259,7 @@ count = 1
 [[issues]]
 file = "admin/code/tce_edit_test.php"
 code = "possibly-invalid-argument"
-message = "Possible argument type mismatch for argument #3 of `str_replace`: expected `array<array-key, string>|string`, but possibly received `non-empty-array<int|non-empty-string, array<int|non-empty-string, mixed>|string>|string`."
+message = "Possible argument type mismatch for argument #3 of `str_replace`: expected `array<int|non-empty-string, Stringable|null|scalar>|string`, but possibly received `non-empty-array<int|non-empty-string, array<int|non-empty-string, mixed>|string>|string`."
 count = 2
 
 [[issues]]
@@ -2326,6 +2338,12 @@ count = 3
 file = "admin/code/tce_edit_test.php"
 code = "redundant-comparison"
 message = "Redundant `!==` comparison: left-hand side is always not identical to right-hand side."
+count = 1
+
+[[issues]]
+file = "admin/code/tce_edit_test.php"
+code = "redundant-comparison"
+message = "Redundant `==` comparison: left-hand side is never equal to right-hand side."
 count = 1
 
 [[issues]]
@@ -2714,12 +2732,6 @@ count = 8
 
 [[issues]]
 file = "admin/code/tce_filemanager.php"
-code = "invalid-argument"
-message = "Invalid type for the first value."
-count = 2
-
-[[issues]]
-file = "admin/code/tce_filemanager.php"
 code = "invalid-array-access"
 message = "Cannot perform array access on value of type `unknown-ref(associative)`."
 count = 4
@@ -2812,6 +2824,12 @@ count = 2
 file = "admin/code/tce_filemanager.php"
 code = "possibly-invalid-argument"
 message = "Possible argument type mismatch for argument #1 of `urldecode`: expected `string`, but possibly received `non-empty-array<int|non-empty-string, array<int|non-empty-string, mixed>|string>|string`."
+count = 2
+
+[[issues]]
+file = "admin/code/tce_filemanager.php"
+code = "possibly-invalid-argument"
+message = "The first value for `echo` might have the wrong type."
 count = 2
 
 [[issues]]
@@ -2973,7 +2991,7 @@ count = 1
 [[issues]]
 file = "admin/code/tce_functions_email_reports.php"
 code = "mixed-argument"
-message = "Invalid argument type for argument #2 of `str_replace`: expected `array<array-key, string>|string`, but found `mixed`."
+message = "Invalid argument type for argument #2 of `str_replace`: expected `array<array-key, Stringable|null|scalar>|string`, but found `mixed`."
 count = 4
 
 [[issues]]
@@ -3100,6 +3118,18 @@ count = 1
 file = "admin/code/tce_functions_filemanager.php"
 code = "invalid-return-statement"
 message = "Invalid return type for function `F_getAuthorizedDirs`: expected `unknown-ref(a)`, but found `string`."
+count = 1
+
+[[issues]]
+file = "admin/code/tce_functions_filemanager.php"
+code = "invalid-return-statement"
+message = "Invalid return type for function `F_getDirFiles`: expected `unknown-ref(an)`, but found `array{'dirs': array<non-negative-int, truthy-string>, 'files': array<non-negative-int, truthy-string>}`."
+count = 1
+
+[[issues]]
+file = "admin/code/tce_functions_filemanager.php"
+code = "invalid-return-statement"
+message = "Invalid return type for function `F_getDirFiles`: expected `unknown-ref(an)`, but found `array{'dirs': array{}, 'files': array{}}`."
 count = 1
 
 [[issues]]
@@ -3369,12 +3399,6 @@ count = 1
 [[issues]]
 file = "admin/code/tce_functions_filemanager.php"
 code = "mixed-argument"
-message = "Invalid argument type for argument #1 of `natcasesort`: expected `array<('K.natcasesort() extends array-key), ('V.natcasesort() extends mixed)>`, but found `mixed`."
-count = 2
-
-[[issues]]
-file = "admin/code/tce_functions_filemanager.php"
-code = "mixed-argument"
 message = "Invalid argument type for argument #1 of `opendir`: expected `string`, but found `mixed`."
 count = 1
 
@@ -3453,20 +3477,14 @@ count = 1
 [[issues]]
 file = "admin/code/tce_functions_filemanager.php"
 code = "mixed-argument"
-message = "Invalid argument type for argument #3 of `str_replace`: expected `array<array-key, string>|string`, but found `mixed`."
+message = "Invalid argument type for argument #3 of `str_replace`: expected `array<('K.str_replace() extends array-key), Stringable|null|scalar>|string`, but found `mixed`."
 count = 5
 
 [[issues]]
 file = "admin/code/tce_functions_filemanager.php"
 code = "mixed-array-access"
 message = "Unsafe array access on type `mixed`."
-count = 20
-
-[[issues]]
-file = "admin/code/tce_functions_filemanager.php"
-code = "mixed-array-assignment"
-message = "Unsafe array assignment on type `mixed`."
-count = 8
+count = 18
 
 [[issues]]
 file = "admin/code/tce_functions_filemanager.php"
@@ -3526,12 +3544,6 @@ count = 1
 file = "admin/code/tce_functions_filemanager.php"
 code = "mixed-operand"
 message = "Right operand in `==` comparison has `mixed` type."
-count = 2
-
-[[issues]]
-file = "admin/code/tce_functions_filemanager.php"
-code = "mixed-return-statement"
-message = "Could not infer a precise return type for function `F_getDirFiles`. Saw type `mixed`."
 count = 2
 
 [[issues]]
@@ -3685,12 +3697,6 @@ message = "This condition (type `true`) will always evaluate to true."
 count = 2
 
 [[issues]]
-file = "admin/code/tce_functions_filemanager.php"
-code = "undefined-variable"
-message = "Undefined variable: `$data`."
-count = 1
-
-[[issues]]
 file = "admin/code/tce_functions_omr.php"
 code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
@@ -3723,7 +3729,7 @@ count = 4
 [[issues]]
 file = "admin/code/tce_functions_omr.php"
 code = "invalid-return-statement"
-message = "Invalid return type for function `F_encodeOMRTestData`: expected `unknown-ref(encoded)`, but found `string`."
+message = "Invalid return type for function `F_encodeOMRTestData`: expected `unknown-ref(encoded)`, but found `non-empty-string|string('')`."
 count = 1
 
 [[issues]]
@@ -3868,13 +3874,25 @@ count = 17
 file = "admin/code/tce_functions_omr.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 16
+count = 17
+
+[[issues]]
+file = "admin/code/tce_functions_omr.php"
+code = "mixed-assignment"
+message = "Assigning `nonnull` type to a variable may lead to unexpected behavior."
+count = 1
 
 [[issues]]
 file = "admin/code/tce_functions_omr.php"
 code = "mixed-operand"
 message = "Invalid middle operand: type `mixed` cannot be reliably used in string concatenation."
 count = 2
+
+[[issues]]
+file = "admin/code/tce_functions_omr.php"
+code = "mixed-operand"
+message = "Invalid middle operand: type `nonnull` cannot be reliably used in string concatenation."
+count = 1
 
 [[issues]]
 file = "admin/code/tce_functions_omr.php"
@@ -3886,7 +3904,7 @@ count = 1
 file = "admin/code/tce_functions_omr.php"
 code = "mixed-operand"
 message = "Left operand in `==` comparison has `mixed` type."
-count = 4
+count = 8
 
 [[issues]]
 file = "admin/code/tce_functions_omr.php"
@@ -3904,7 +3922,7 @@ count = 1
 file = "admin/code/tce_functions_omr.php"
 code = "mixed-operand"
 message = "Left operand in binary operation has type `mixed`."
-count = 11
+count = 13
 
 [[issues]]
 file = "admin/code/tce_functions_omr.php"
@@ -3928,7 +3946,7 @@ count = 1
 file = "admin/code/tce_functions_omr.php"
 code = "mixed-operand"
 message = "Right operand in binary operation has type `mixed`."
-count = 10
+count = 12
 
 [[issues]]
 file = "admin/code/tce_functions_omr.php"
@@ -4027,16 +4045,10 @@ message = "This condition (type `true`) will always evaluate to true."
 count = 6
 
 [[issues]]
-file = "admin/code/tce_functions_omr.php"
-code = "unreachable-else-clause"
-message = "Unreachable else clause"
-count = 2
-
-[[issues]]
 file = "admin/code/tce_functions_questions.php"
 code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
-count = 3
+count = 4
 
 [[issues]]
 file = "admin/code/tce_functions_questions.php"
@@ -4208,6 +4220,12 @@ count = 3
 
 [[issues]]
 file = "admin/code/tce_functions_questions.php"
+code = "redundant-comparison"
+message = "Redundant `==` comparison: left-hand side is never equal to right-hand side."
+count = 1
+
+[[issues]]
+file = "admin/code/tce_functions_questions.php"
 code = "redundant-condition"
 message = "This condition (type `true`) will always evaluate to true."
 count = 11
@@ -4329,7 +4347,7 @@ count = 1
 [[issues]]
 file = "admin/code/tce_functions_tcecode_editor.php"
 code = "mixed-argument"
-message = "Invalid argument type for argument #3 of `preg_replace`: expected `array<('K.preg_replace() extends array-key), string>|string`, but found `mixed`."
+message = "Invalid argument type for argument #3 of `preg_replace`: expected `array<('K.preg_replace() extends array-key), Stringable|null|scalar>|string`, but found `mixed`."
 count = 2
 
 [[issues]]
@@ -4366,13 +4384,7 @@ count = 2
 file = "admin/code/tce_functions_test_select.php"
 code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
-count = 2
-
-[[issues]]
-file = "admin/code/tce_functions_test_select.php"
-code = "invalid-argument"
-message = "Invalid type for the first value."
-count = 8
+count = 4
 
 [[issues]]
 file = "admin/code/tce_functions_test_select.php"
@@ -4556,6 +4568,12 @@ count = 5
 
 [[issues]]
 file = "admin/code/tce_functions_test_select.php"
+code = "possibly-invalid-argument"
+message = "The first value for `echo` might have the wrong type."
+count = 8
+
+[[issues]]
+file = "admin/code/tce_functions_test_select.php"
 code = "possibly-undefined-string-array-index"
 message = "Possibly undefined array key `string('session_user_id')` accessed on `array<non-empty-string, mixed>`."
 count = 2
@@ -4570,6 +4588,12 @@ count = 2
 file = "admin/code/tce_functions_test_select.php"
 code = "redundant-comparison"
 message = "Redundant `===` comparison: left-hand side is always identical to right-hand side."
+count = 2
+
+[[issues]]
+file = "admin/code/tce_functions_test_select.php"
+code = "redundant-comparison"
+message = "Redundant `==` comparison: left-hand side is never equal to right-hand side."
 count = 2
 
 [[issues]]
@@ -4642,13 +4666,7 @@ count = 1
 file = "admin/code/tce_functions_user_select.php"
 code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
-count = 6
-
-[[issues]]
-file = "admin/code/tce_functions_user_select.php"
-code = "invalid-argument"
-message = "Invalid type for the first value."
-count = 16
+count = 8
 
 [[issues]]
 file = "admin/code/tce_functions_user_select.php"
@@ -4934,6 +4952,12 @@ count = 1
 
 [[issues]]
 file = "admin/code/tce_functions_user_select.php"
+code = "possibly-invalid-argument"
+message = "The first value for `echo` might have the wrong type."
+count = 16
+
+[[issues]]
+file = "admin/code/tce_functions_user_select.php"
 code = "possibly-undefined-string-array-index"
 message = "Possibly undefined array key `string('session_user_id')` accessed on `array<non-empty-string, mixed>`."
 count = 7
@@ -4943,6 +4967,12 @@ file = "admin/code/tce_functions_user_select.php"
 code = "possibly-undefined-string-array-index"
 message = "Possibly undefined array key `string('session_user_level')` accessed on `array<non-empty-string, mixed>`."
 count = 9
+
+[[issues]]
+file = "admin/code/tce_functions_user_select.php"
+code = "redundant-comparison"
+message = "Redundant `==` comparison: left-hand side is never equal to right-hand side."
+count = 2
 
 [[issues]]
 file = "admin/code/tce_functions_user_select.php"
@@ -4960,7 +4990,7 @@ count = 4
 file = "admin/code/tce_functions_users_online.php"
 code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
-count = 1
+count = 2
 
 [[issues]]
 file = "admin/code/tce_functions_users_online.php"
@@ -5086,6 +5116,12 @@ count = 1
 file = "admin/code/tce_functions_users_online.php"
 code = "possibly-undefined-string-array-index"
 message = "Possibly undefined array key `string('session_user_lastname')` accessed on `array<array-key, mixed>`."
+count = 1
+
+[[issues]]
+file = "admin/code/tce_functions_users_online.php"
+code = "redundant-comparison"
+message = "Redundant `==` comparison: left-hand side is never equal to right-hand side."
 count = 1
 
 [[issues]]
@@ -5589,7 +5625,7 @@ count = 1
 [[issues]]
 file = "admin/code/tce_import_questions.php"
 code = "redundant-comparison"
-message = "Redundant `!==` comparison: left-hand side is never identical to (always false for !==) right-hand side."
+message = "Redundant `!==` comparison: left-hand side is always identical to right-hand side."
 count = 1
 
 [[issues]]
@@ -5757,7 +5793,7 @@ count = 1
 [[issues]]
 file = "admin/code/tce_import_users.php"
 code = "mixed-argument"
-message = "Invalid argument type for argument #1 of `strlen`: expected `string`, but found `nonnull`."
+message = "Invalid argument type for argument #1 of `strlen`: expected `string`, but found `mixed`."
 count = 1
 
 [[issues]]
@@ -5812,13 +5848,7 @@ count = 1
 file = "admin/code/tce_import_users.php"
 code = "mixed-operand"
 message = "Invalid middle operand: type `mixed` cannot be reliably used in string concatenation."
-count = 13
-
-[[issues]]
-file = "admin/code/tce_import_users.php"
-code = "mixed-operand"
-message = "Invalid middle operand: type `nonnull` cannot be reliably used in string concatenation."
-count = 8
+count = 21
 
 [[issues]]
 file = "admin/code/tce_import_users.php"
@@ -5883,7 +5913,7 @@ count = 1
 [[issues]]
 file = "admin/code/tce_import_users.php"
 code = "possibly-invalid-argument"
-message = "Possible argument type mismatch for argument #3 of `preg_replace`: expected `array<('K.preg_replace() extends array-key), string>|string`, but possibly received `int(1)|truthy-string`."
+message = "Possible argument type mismatch for argument #3 of `preg_replace`: expected `array<('K.preg_replace() extends array-key), Stringable|null|scalar>|string`, but possibly received `int(1)|truthy-string`."
 count = 1
 
 [[issues]]
@@ -5950,7 +5980,7 @@ count = 1
 file = "admin/code/tce_import_users.php"
 code = "unreachable-else-clause"
 message = "Unreachable else clause"
-count = 2
+count = 3
 
 [[issues]]
 file = "admin/code/tce_import_users.php"
@@ -6272,8 +6302,14 @@ count = 1
 
 [[issues]]
 file = "admin/code/tce_page_menu.php"
+code = "redundant-comparison"
+message = "Redundant `==` comparison: left-hand side is never equal to right-hand side."
+count = 1
+
+[[issues]]
+file = "admin/code/tce_page_menu.php"
 code = "redundant-logical-operation"
-message = "Redundant `||` operation: left operand is always false and right operand is evaluated."
+message = "Redundant `||` operation: left operand is always falsy and right operand is always falsy."
 count = 1
 
 [[issues]]
@@ -6872,12 +6908,6 @@ count = 1
 
 [[issues]]
 file = "admin/code/tce_popup_test_info.php"
-code = "invalid-argument"
-message = "Invalid type for the first value."
-count = 1
-
-[[issues]]
-file = "admin/code/tce_popup_test_info.php"
 code = "mixed-array-access"
 message = "Unsafe array access on type `mixed`."
 count = 3
@@ -6887,6 +6917,12 @@ file = "admin/code/tce_popup_test_info.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
 count = 2
+
+[[issues]]
+file = "admin/code/tce_popup_test_info.php"
+code = "possibly-invalid-argument"
+message = "The first value for `echo` might have the wrong type."
+count = 1
 
 [[issues]]
 file = "admin/code/tce_popup_test_info.php"
@@ -6902,26 +6938,26 @@ count = 3
 
 [[issues]]
 file = "admin/code/tce_preview_tcecode.php"
-code = "invalid-argument"
-message = "Invalid type for the first value."
+code = "possibly-invalid-argument"
+message = "Possible argument type mismatch for argument #1 of `urldecode`: expected `string`, but possibly received `array<int|non-empty-string, string>|string`."
 count = 1
 
 [[issues]]
 file = "admin/code/tce_preview_tcecode.php"
 code = "possibly-invalid-argument"
-message = "Possible argument type mismatch for argument #1 of `urldecode`: expected `string`, but possibly received `array<array-key, string>|string`."
+message = "Possible argument type mismatch for argument #3 of `str_replace`: expected `array<int|non-empty-string, Stringable|null|scalar>|string`, but possibly received `non-empty-array<int|non-empty-string, array<int|non-empty-string, mixed>|string>|null|string`."
 count = 1
 
 [[issues]]
 file = "admin/code/tce_preview_tcecode.php"
 code = "possibly-invalid-argument"
-message = "Possible argument type mismatch for argument #3 of `str_replace`: expected `array<array-key, string>|string`, but possibly received `non-empty-array<int|non-empty-string, array<int|non-empty-string, mixed>|string>|null|string`."
+message = "The first value for `echo` might have the wrong type."
 count = 1
 
 [[issues]]
 file = "admin/code/tce_preview_tcecode.php"
 code = "possibly-null-argument"
-message = "Argument #3 of function `str_replace` is possibly `null`, but parameter type `array<array-key, string>|string` does not accept it."
+message = "Argument #3 of function `str_replace` is possibly `null`, but parameter type `array<int|non-empty-string, Stringable|null|scalar>|string` does not accept it."
 count = 1
 
 [[issues]]
@@ -6953,12 +6989,6 @@ file = "admin/code/tce_select_mediafile.php"
 code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
 count = 8
-
-[[issues]]
-file = "admin/code/tce_select_mediafile.php"
-code = "invalid-argument"
-message = "Invalid type for the first value."
-count = 2
 
 [[issues]]
 file = "admin/code/tce_select_mediafile.php"
@@ -7059,7 +7089,13 @@ count = 2
 [[issues]]
 file = "admin/code/tce_select_mediafile.php"
 code = "possibly-invalid-argument"
-message = "Possible argument type mismatch for argument #3 of `preg_replace`: expected `array<int|non-empty-string, string>|string`, but possibly received `non-empty-array<int|non-empty-string, array<int|non-empty-string, mixed>|string>|string`."
+message = "Possible argument type mismatch for argument #3 of `preg_replace`: expected `array<int|non-empty-string, Stringable|null|scalar>|string`, but possibly received `non-empty-array<int|non-empty-string, array<int|non-empty-string, mixed>|string>|string`."
+count = 2
+
+[[issues]]
+file = "admin/code/tce_select_mediafile.php"
+code = "possibly-invalid-argument"
+message = "The first value for `echo` might have the wrong type."
 count = 2
 
 [[issues]]
@@ -7341,7 +7377,7 @@ count = 1
 [[issues]]
 file = "admin/code/tce_select_tests_popup.php"
 code = "possibly-invalid-argument"
-message = "Possible argument type mismatch for argument #3 of `preg_replace`: expected `array<int|non-empty-string, string>|string`, but possibly received `non-empty-array<int|non-empty-string, array<int|non-empty-string, mixed>|string>|string`."
+message = "Possible argument type mismatch for argument #3 of `preg_replace`: expected `array<int|non-empty-string, Stringable|null|scalar>|string`, but possibly received `non-empty-array<int|non-empty-string, array<int|non-empty-string, mixed>|string>|string`."
 count = 2
 
 [[issues]]
@@ -7671,7 +7707,7 @@ count = 1
 [[issues]]
 file = "admin/code/tce_select_users_popup.php"
 code = "possibly-invalid-argument"
-message = "Possible argument type mismatch for argument #3 of `preg_replace`: expected `array<int|non-empty-string, string>|string`, but possibly received `non-empty-array<int|non-empty-string, array<int|non-empty-string, mixed>|string>|string`."
+message = "Possible argument type mismatch for argument #3 of `preg_replace`: expected `array<int|non-empty-string, Stringable|null|scalar>|string`, but possibly received `non-empty-array<int|non-empty-string, array<int|non-empty-string, mixed>|string>|string`."
 count = 2
 
 [[issues]]
@@ -7726,7 +7762,7 @@ count = 8
 file = "admin/code/tce_show_all_questions.php"
 code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
-count = 8
+count = 11
 
 [[issues]]
 file = "admin/code/tce_show_all_questions.php"
@@ -7971,6 +8007,12 @@ count = 9
 [[issues]]
 file = "admin/code/tce_show_all_questions.php"
 code = "redundant-comparison"
+message = "Redundant `==` comparison: left-hand side is never equal to right-hand side."
+count = 3
+
+[[issues]]
+file = "admin/code/tce_show_all_questions.php"
+code = "redundant-comparison"
 message = "Redundant `>` comparison: left-hand side is always greater than right-hand side."
 count = 3
 
@@ -8092,18 +8134,12 @@ count = 1
 file = "admin/code/tce_show_result_allusers.php"
 code = "mixed-argument"
 message = "Invalid argument type for argument #1 of `substr`: expected `string`, but found `mixed`."
-count = 1
+count = 2
 
 [[issues]]
 file = "admin/code/tce_show_result_allusers.php"
 code = "mixed-argument"
-message = "Invalid argument type for argument #1 of `substr`: expected `string`, but found `nonnull`."
-count = 1
-
-[[issues]]
-file = "admin/code/tce_show_result_allusers.php"
-code = "mixed-argument"
-message = "Invalid argument type for argument #2 of `preg_match_all`: expected `string`, but found `nonnull`."
+message = "Invalid argument type for argument #2 of `preg_match_all`: expected `string`, but found `mixed`."
 count = 1
 
 [[issues]]
@@ -8128,13 +8164,7 @@ count = 59
 file = "admin/code/tce_show_result_allusers.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 3
-
-[[issues]]
-file = "admin/code/tce_show_result_allusers.php"
-code = "mixed-assignment"
-message = "Assigning `nonnull` type to a variable may lead to unexpected behavior."
-count = 1
+count = 4
 
 [[issues]]
 file = "admin/code/tce_show_result_allusers.php"
@@ -8146,13 +8176,7 @@ count = 3
 file = "admin/code/tce_show_result_allusers.php"
 code = "mixed-operand"
 message = "Invalid middle operand: type `mixed` cannot be reliably used in string concatenation."
-count = 36
-
-[[issues]]
-file = "admin/code/tce_show_result_allusers.php"
-code = "mixed-operand"
-message = "Invalid middle operand: type `nonnull` cannot be reliably used in string concatenation."
-count = 1
+count = 37
 
 [[issues]]
 file = "admin/code/tce_show_result_allusers.php"
@@ -8241,7 +8265,7 @@ count = 1
 [[issues]]
 file = "admin/code/tce_show_result_allusers.php"
 code = "redundant-comparison"
-message = "Redundant `!==` comparison: left-hand side is never identical to (always false for !==) right-hand side."
+message = "Redundant `!==` comparison: left-hand side is always identical to right-hand side."
 count = 1
 
 [[issues]]
@@ -8564,12 +8588,6 @@ count = 4
 
 [[issues]]
 file = "admin/code/tce_tsv_questions.php"
-code = "invalid-argument"
-message = "Invalid type for the first value."
-count = 1
-
-[[issues]]
-file = "admin/code/tce_tsv_questions.php"
 code = "invalid-array-access"
 message = "Cannot perform array access on value of type `unknown-ref(Returns)`."
 count = 24
@@ -8638,6 +8656,12 @@ count = 4
 file = "admin/code/tce_tsv_questions.php"
 code = "non-existent-class-like"
 message = "Cannot find class, interface, enum, or type alias `TSV`."
+count = 1
+
+[[issues]]
+file = "admin/code/tce_tsv_questions.php"
+code = "possibly-invalid-argument"
+message = "The first value for `echo` might have the wrong type."
 count = 1
 
 [[issues]]
@@ -8738,12 +8762,6 @@ count = 2
 
 [[issues]]
 file = "admin/code/tce_tsv_users.php"
-code = "invalid-argument"
-message = "Invalid type for the first value."
-count = 1
-
-[[issues]]
-file = "admin/code/tce_tsv_users.php"
 code = "invalid-array-access"
 message = "Cannot perform array access on value of type `unknown-ref(Returns)`."
 count = 15
@@ -8798,6 +8816,12 @@ count = 1
 
 [[issues]]
 file = "admin/code/tce_tsv_users.php"
+code = "possibly-invalid-argument"
+message = "The first value for `echo` might have the wrong type."
+count = 1
+
+[[issues]]
+file = "admin/code/tce_tsv_users.php"
 code = "possibly-undefined-string-array-index"
 message = "Possibly undefined array key `string('session_user_id')` accessed on `array<non-empty-string, mixed>`."
 count = 2
@@ -8818,7 +8842,13 @@ count = 1
 file = "admin/code/tce_xhtml_header.php"
 code = "mixed-argument"
 message = "Invalid argument type for argument #1 of `htmlspecialchars`: expected `string`, but found `mixed`."
-count = 2
+count = 1
+
+[[issues]]
+file = "admin/code/tce_xhtml_header.php"
+code = "mixed-argument"
+message = "Invalid argument type for argument #1 of `htmlspecialchars`: expected `string`, but found `nonnull`."
+count = 1
 
 [[issues]]
 file = "admin/code/tce_xhtml_header.php"
@@ -8853,8 +8883,14 @@ count = 5
 [[issues]]
 file = "admin/code/tce_xhtml_header.php"
 code = "mixed-operand"
+message = "Invalid middle operand: type `nonnull` cannot be reliably used in string concatenation."
+count = 1
+
+[[issues]]
+file = "admin/code/tce_xhtml_header.php"
+code = "mixed-operand"
 message = "Invalid middle operand: type `truthy-mixed` cannot be reliably used in string concatenation."
-count = 3
+count = 2
 
 [[issues]]
 file = "admin/code/tce_xhtml_header.php"
@@ -8884,12 +8920,6 @@ count = 3
 file = "admin/code/tce_xml_question_stats.php"
 code = "invalid-argument"
 message = "Invalid argument type for argument #1 of `SimpleXMLElement::__construct`: expected `string`, but found `unknown-ref(XML)`."
-count = 1
-
-[[issues]]
-file = "admin/code/tce_xml_question_stats.php"
-code = "invalid-argument"
-message = "Invalid type for the first value."
 count = 1
 
 [[issues]]
@@ -9026,6 +9056,12 @@ count = 1
 
 [[issues]]
 file = "admin/code/tce_xml_question_stats.php"
+code = "possibly-invalid-argument"
+message = "The first value for `echo` might have the wrong type."
+count = 1
+
+[[issues]]
+file = "admin/code/tce_xml_question_stats.php"
 code = "possibly-invalid-operand"
 message = "Left operand may be an `array` when compared with non-array type `int(0)` using `>`."
 count = 1
@@ -9058,12 +9094,6 @@ count = 4
 file = "admin/code/tce_xml_questions.php"
 code = "invalid-argument"
 message = "Invalid argument type for argument #1 of `SimpleXMLElement::__construct`: expected `string`, but found `unknown-ref(XML)`."
-count = 1
-
-[[issues]]
-file = "admin/code/tce_xml_questions.php"
-code = "invalid-argument"
-message = "Invalid type for the first value."
 count = 1
 
 [[issues]]
@@ -9146,6 +9176,12 @@ count = 1
 
 [[issues]]
 file = "admin/code/tce_xml_questions.php"
+code = "possibly-invalid-argument"
+message = "The first value for `echo` might have the wrong type."
+count = 1
+
+[[issues]]
+file = "admin/code/tce_xml_questions.php"
 code = "possibly-invalid-operand"
 message = "Left operand may be an `array` when compared with non-array type `int(0)` using `<=`."
 count = 3
@@ -9184,12 +9220,6 @@ count = 4
 file = "admin/code/tce_xml_results.php"
 code = "invalid-argument"
 message = "Invalid argument type for argument #1 of `SimpleXMLElement::__construct`: expected `string`, but found `unknown-ref(XML)`."
-count = 1
-
-[[issues]]
-file = "admin/code/tce_xml_results.php"
-code = "invalid-argument"
-message = "Invalid type for the first value."
 count = 1
 
 [[issues]]
@@ -9278,6 +9308,12 @@ count = 1
 
 [[issues]]
 file = "admin/code/tce_xml_results.php"
+code = "possibly-invalid-argument"
+message = "The first value for `echo` might have the wrong type."
+count = 1
+
+[[issues]]
+file = "admin/code/tce_xml_results.php"
 code = "possibly-invalid-operand"
 message = "Left operand may be an `array` when compared with non-array type `int(0)` using `>`."
 count = 2
@@ -9298,12 +9334,6 @@ count = 2
 file = "admin/code/tce_xml_user_results.php"
 code = "invalid-argument"
 message = "Invalid argument type for argument #1 of `SimpleXMLElement::__construct`: expected `string`, but found `unknown-ref(XML)`."
-count = 1
-
-[[issues]]
-file = "admin/code/tce_xml_user_results.php"
-code = "invalid-argument"
-message = "Invalid type for the first value."
 count = 1
 
 [[issues]]
@@ -9476,6 +9506,12 @@ count = 2
 
 [[issues]]
 file = "admin/code/tce_xml_user_results.php"
+code = "possibly-invalid-argument"
+message = "The first value for `echo` might have the wrong type."
+count = 1
+
+[[issues]]
+file = "admin/code/tce_xml_user_results.php"
 code = "possibly-invalid-operand"
 message = "Left operand may be an `array` when compared with non-array type `int(0)` using `>`."
 count = 3
@@ -9526,12 +9562,6 @@ count = 2
 file = "admin/code/tce_xml_users.php"
 code = "invalid-argument"
 message = "Invalid argument type for argument #1 of `SimpleXMLElement::__construct`: expected `string`, but found `unknown-ref(XML)`."
-count = 1
-
-[[issues]]
-file = "admin/code/tce_xml_users.php"
-code = "invalid-argument"
-message = "Invalid type for the first value."
 count = 1
 
 [[issues]]
@@ -9592,6 +9622,12 @@ count = 1
 file = "admin/code/tce_xml_users.php"
 code = "possibly-invalid-argument"
 message = "Possible argument type mismatch for argument #1 of `strtoupper`: expected `string`, but possibly received `non-empty-array<int|non-empty-string, array<int|non-empty-string, mixed>|string>|string`."
+count = 1
+
+[[issues]]
+file = "admin/code/tce_xml_users.php"
+code = "possibly-invalid-argument"
+message = "The first value for `echo` might have the wrong type."
 count = 1
 
 [[issues]]
@@ -10022,12 +10058,6 @@ count = 1
 
 [[issues]]
 file = "public/code/tce_popup_test_info.php"
-code = "invalid-argument"
-message = "Invalid type for the first value."
-count = 1
-
-[[issues]]
-file = "public/code/tce_popup_test_info.php"
 code = "mixed-array-access"
 message = "Unsafe array access on type `mixed`."
 count = 2
@@ -10037,6 +10067,12 @@ file = "public/code/tce_popup_test_info.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
 count = 2
+
+[[issues]]
+file = "public/code/tce_popup_test_info.php"
+code = "possibly-invalid-argument"
+message = "The first value for `echo` might have the wrong type."
+count = 1
 
 [[issues]]
 file = "public/code/tce_popup_test_info.php"
@@ -10300,18 +10336,12 @@ count = 3
 file = "public/code/tce_test_allresults.php"
 code = "mixed-argument"
 message = "Invalid argument type for argument #1 of `substr`: expected `string`, but found `mixed`."
-count = 1
+count = 2
 
 [[issues]]
 file = "public/code/tce_test_allresults.php"
 code = "mixed-argument"
-message = "Invalid argument type for argument #1 of `substr`: expected `string`, but found `nonnull`."
-count = 1
-
-[[issues]]
-file = "public/code/tce_test_allresults.php"
-code = "mixed-argument"
-message = "Invalid argument type for argument #2 of `preg_match_all`: expected `string`, but found `nonnull`."
+message = "Invalid argument type for argument #2 of `preg_match_all`: expected `string`, but found `mixed`."
 count = 1
 
 [[issues]]
@@ -10336,13 +10366,7 @@ count = 34
 file = "public/code/tce_test_allresults.php"
 code = "mixed-assignment"
 message = "Assigning `mixed` type to a variable may lead to unexpected behavior."
-count = 3
-
-[[issues]]
-file = "public/code/tce_test_allresults.php"
-code = "mixed-assignment"
-message = "Assigning `nonnull` type to a variable may lead to unexpected behavior."
-count = 1
+count = 4
 
 [[issues]]
 file = "public/code/tce_test_allresults.php"
@@ -10354,13 +10378,7 @@ count = 2
 file = "public/code/tce_test_allresults.php"
 code = "mixed-operand"
 message = "Invalid middle operand: type `mixed` cannot be reliably used in string concatenation."
-count = 17
-
-[[issues]]
-file = "public/code/tce_test_allresults.php"
-code = "mixed-operand"
-message = "Invalid middle operand: type `nonnull` cannot be reliably used in string concatenation."
-count = 1
+count = 18
 
 [[issues]]
 file = "public/code/tce_test_allresults.php"
@@ -10448,12 +10466,6 @@ count = 6
 
 [[issues]]
 file = "public/code/tce_test_execute.php"
-code = "invalid-argument"
-message = "Invalid type for the first value."
-count = 1
-
-[[issues]]
-file = "public/code/tce_test_execute.php"
 code = "invalid-operand"
 message = "Invalid type `unknown-ref(XHTML)` for left operand in string concatenation."
 count = 2
@@ -10520,6 +10532,12 @@ count = 1
 
 [[issues]]
 file = "public/code/tce_test_execute.php"
+code = "possibly-invalid-argument"
+message = "The first value for `echo` might have the wrong type."
+count = 1
+
+[[issues]]
+file = "public/code/tce_test_execute.php"
 code = "possibly-invalid-operand"
 message = "Left operand may be an `array` when compared with non-array type `int(0)` using `>`."
 count = 3
@@ -10528,12 +10546,6 @@ count = 3
 file = "public/code/tce_test_execute.php"
 code = "possibly-null-operand"
 message = "Left operand in `==` comparison might be `null` (type `non-empty-array<int|non-empty-string, array<int|non-empty-string, mixed>|string>|null|string`)."
-count = 1
-
-[[issues]]
-file = "public/code/tce_test_execute.php"
-code = "possibly-null-operand"
-message = "Left operand in `>` comparison might be `null` (type `non-empty-array<int|non-empty-string, array<int|non-empty-string, mixed>|string>|null|string`)."
 count = 1
 
 [[issues]]
@@ -10653,26 +10665,26 @@ count = 48
 [[issues]]
 file = "public/code/tce_test_results.php"
 code = "mixed-array-index"
-message = "Invalid index type `mixed` used in array assignment on `array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects'?: array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>`."
-count = 3
+message = "Invalid index type `mixed` used in array assignment on `array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects'?: array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>`."
+count = 1
 
 [[issues]]
 file = "public/code/tce_test_results.php"
 code = "mixed-array-index"
 message = "Invalid index type `mixed` used in array assignment on `array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|null`."
-count = 2
+count = 1
 
 [[issues]]
 file = "public/code/tce_test_results.php"
 code = "mixed-array-index"
-message = "Invalid index type `mixed` used in array assignment on `non-empty-array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects'?: array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>`."
-count = 34
+message = "Invalid index type `mixed` used in array assignment on `non-empty-array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects'?: array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>`."
+count = 36
 
 [[issues]]
 file = "public/code/tce_test_results.php"
 code = "mixed-array-index"
-message = "Invalid index type `mixed` used in array assignment on `non-empty-array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num': positive-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>`."
-count = 7
+message = "Invalid index type `mixed` used in array assignment on `non-empty-array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>`."
+count = 8
 
 [[issues]]
 file = "public/code/tce_test_results.php"
@@ -10851,7 +10863,7 @@ count = 1
 [[issues]]
 file = "public/code/tce_test_results.php"
 code = "possibly-null-iterator"
-message = "Expression being iterated (type `array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|null`) might be `null` at runtime."
+message = "Expression being iterated (type `array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|null`) might be `null` at runtime."
 count = 1
 
 [[issues]]
@@ -10869,7 +10881,7 @@ count = 4
 [[issues]]
 file = "public/code/tce_test_results.php"
 code = "possibly-undefined-string-array-index"
-message = "Possibly undefined array key 'maxscore' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num': positive-int, 'right'?: non-negative-int, 'score': mixed, 'subjects': non-empty-array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num': positive-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
+message = "Possibly undefined array key 'maxscore' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num': positive-int, 'right'?: non-negative-int, 'score': mixed, 'subjects': non-empty-array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
 count = 1
 
 [[issues]]
@@ -10881,7 +10893,7 @@ count = 1
 [[issues]]
 file = "public/code/tce_test_results.php"
 code = "possibly-undefined-string-array-index"
-message = "Possibly undefined array key 'maxscore' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects'?: array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
+message = "Possibly undefined array key 'maxscore' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects'?: array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
 count = 2
 
 [[issues]]
@@ -10893,7 +10905,7 @@ count = 2
 [[issues]]
 file = "public/code/tce_test_results.php"
 code = "possibly-undefined-string-array-index"
-message = "Possibly undefined array key 'name' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects'?: array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
+message = "Possibly undefined array key 'name' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects'?: array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
 count = 1
 
 [[issues]]
@@ -10905,8 +10917,14 @@ count = 1
 [[issues]]
 file = "public/code/tce_test_results.php"
 code = "possibly-undefined-string-array-index"
-message = "Possibly undefined array key 'num' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects'?: array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
-count = 3
+message = "Possibly undefined array key 'num' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects': non-empty-array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
+count = 1
+
+[[issues]]
+file = "public/code/tce_test_results.php"
+code = "possibly-undefined-string-array-index"
+message = "Possibly undefined array key 'num' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects'?: array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
+count = 2
 
 [[issues]]
 file = "public/code/tce_test_results.php"
@@ -10917,7 +10935,7 @@ count = 3
 [[issues]]
 file = "public/code/tce_test_results.php"
 code = "possibly-undefined-string-array-index"
-message = "Possibly undefined array key 'right' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num': positive-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects': non-empty-array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num': positive-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
+message = "Possibly undefined array key 'right' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num': positive-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects': non-empty-array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
 count = 1
 
 [[issues]]
@@ -10929,7 +10947,7 @@ count = 1
 [[issues]]
 file = "public/code/tce_test_results.php"
 code = "possibly-undefined-string-array-index"
-message = "Possibly undefined array key 'right' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects'?: array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
+message = "Possibly undefined array key 'right' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects'?: array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
 count = 2
 
 [[issues]]
@@ -10941,7 +10959,7 @@ count = 2
 [[issues]]
 file = "public/code/tce_test_results.php"
 code = "possibly-undefined-string-array-index"
-message = "Possibly undefined array key 'score' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num': positive-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects': non-empty-array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num': positive-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
+message = "Possibly undefined array key 'score' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num': positive-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects': non-empty-array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
 count = 1
 
 [[issues]]
@@ -10953,7 +10971,7 @@ count = 1
 [[issues]]
 file = "public/code/tce_test_results.php"
 code = "possibly-undefined-string-array-index"
-message = "Possibly undefined array key 'score' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects'?: array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
+message = "Possibly undefined array key 'score' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects'?: array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
 count = 2
 
 [[issues]]
@@ -10966,12 +10984,18 @@ count = 2
 file = "public/code/tce_test_results.php"
 code = "possibly-undefined-string-array-index"
 message = "Possibly undefined array key 'subjects' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects'?: array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
-count = 2
+count = 1
 
 [[issues]]
 file = "public/code/tce_test_results.php"
 code = "possibly-undefined-string-array-index"
-message = "Possibly undefined array key 'unanswered' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num': positive-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects': non-empty-array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num': positive-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
+message = "Possibly undefined array key 'subjects' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects'?: array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
+count = 1
+
+[[issues]]
+file = "public/code/tce_test_results.php"
+code = "possibly-undefined-string-array-index"
+message = "Possibly undefined array key 'unanswered' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num': positive-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects': non-empty-array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
 count = 1
 
 [[issues]]
@@ -10983,7 +11007,7 @@ count = 1
 [[issues]]
 file = "public/code/tce_test_results.php"
 code = "possibly-undefined-string-array-index"
-message = "Possibly undefined array key 'undisplayed' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num': positive-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects': non-empty-array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num': positive-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
+message = "Possibly undefined array key 'undisplayed' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num': positive-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects': non-empty-array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
 count = 1
 
 [[issues]]
@@ -10995,7 +11019,7 @@ count = 1
 [[issues]]
 file = "public/code/tce_test_results.php"
 code = "possibly-undefined-string-array-index"
-message = "Possibly undefined array key 'unrated' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num': positive-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects': non-empty-array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num': positive-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
+message = "Possibly undefined array key 'unrated' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num': positive-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects': non-empty-array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
 count = 1
 
 [[issues]]
@@ -11007,7 +11031,7 @@ count = 1
 [[issues]]
 file = "public/code/tce_test_results.php"
 code = "possibly-undefined-string-array-index"
-message = "Possibly undefined array key 'wrong' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num': positive-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects': non-empty-array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num': positive-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
+message = "Possibly undefined array key 'wrong' accessed on `array{'maxscore'?: mixed, 'name'?: mixed, 'num': positive-int, 'right'?: non-negative-int, 'score'?: mixed, 'subjects': non-empty-array<array-key, array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>|non-empty-list<array{'maxscore'?: mixed, 'name'?: mixed, 'num'?: non-negative-int, 'right'?: non-negative-int, 'score'?: mixed, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}>, 'unanswered'?: non-negative-int, 'undisplayed'?: non-negative-int, 'unrated'?: non-negative-int, 'wrong'?: non-negative-int}`."
 count = 1
 
 [[issues]]
@@ -11338,18 +11362,24 @@ count = 1
 file = "public/code/tce_user_registration.php"
 code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
-count = 4
+count = 6
 
 [[issues]]
 file = "public/code/tce_user_registration.php"
-code = "invalid-argument"
-message = "Invalid argument type for argument #1 of `uniqid`: expected `string`, but found `non-negative-int`."
+code = "impossible-condition"
+message = "This condition (type `null`) will always evaluate to false."
+count = 6
+
+[[issues]]
+file = "public/code/tce_user_registration.php"
+code = "impossible-nonnull-entry-check"
+message = "Impossible `isset` check on key `'user_groups'` accessed on `array{'newpassword': int(2), 'newpassword_repeat': int(2), 'user_email'?: int(2), 'user_name': int(2)}`."
 count = 1
 
 [[issues]]
 file = "public/code/tce_user_registration.php"
 code = "invalid-argument"
-message = "Invalid type for the first value."
+message = "Invalid argument type for argument #1 of `uniqid`: expected `string`, but found `non-negative-int`."
 count = 1
 
 [[issues]]
@@ -11392,13 +11422,7 @@ count = 10
 file = "public/code/tce_user_registration.php"
 code = "mixed-array-access"
 message = "Unsafe array access on type `mixed`."
-count = 87
-
-[[issues]]
-file = "public/code/tce_user_registration.php"
-code = "mixed-array-assignment"
-message = "Unsafe array assignment on type `mixed`."
-count = 4
+count = 63
 
 [[issues]]
 file = "public/code/tce_user_registration.php"
@@ -11428,18 +11452,18 @@ count = 2
 file = "public/code/tce_user_registration.php"
 code = "mixed-operand"
 message = "Left operand in `==` comparison has `mixed` type."
-count = 11
-
-[[issues]]
-file = "public/code/tce_user_registration.php"
-code = "mixed-operand"
-message = "Left operand in `>` comparison has `mixed` type."
-count = 1
+count = 3
 
 [[issues]]
 file = "public/code/tce_user_registration.php"
 code = "no-value"
 message = "Argument #1 passed to function `F_db_fetch_array` has type `never`, meaning it cannot produce a value."
+count = 1
+
+[[issues]]
+file = "public/code/tce_user_registration.php"
+code = "null-operand"
+message = "Left operand in `>` comparison is `null`."
 count = 1
 
 [[issues]]
@@ -11456,9 +11480,27 @@ count = 2
 
 [[issues]]
 file = "public/code/tce_user_registration.php"
+code = "possibly-invalid-argument"
+message = "The first value for `echo` might have the wrong type."
+count = 1
+
+[[issues]]
+file = "public/code/tce_user_registration.php"
+code = "possibly-null-operand"
+message = "Left operand in `==` comparison might be `null` (type `int(2)|null`)."
+count = 1
+
+[[issues]]
+file = "public/code/tce_user_registration.php"
 code = "possibly-undefined-int-array-index"
 message = "Possibly undefined array key `mixed` accessed on `array{'newpassword': mixed, 'newpassword_repeat': mixed, 'user_agreement': mixed, 'user_birthdate': mixed, 'user_birthplace': mixed, 'user_email': mixed, 'user_firstname': mixed, 'user_groups': mixed, 'user_lastname': mixed, 'user_name': mixed, 'user_regnumber': mixed, 'user_ssn': mixed}`."
 count = 1
+
+[[issues]]
+file = "public/code/tce_user_registration.php"
+code = "possibly-undefined-string-array-index"
+message = "Possibly undefined array key 'user_email' accessed on `array{'newpassword': int(2), 'newpassword_repeat': int(2), 'user_email'?: int(2), 'user_name': int(2)}`."
+count = 3
 
 [[issues]]
 file = "public/code/tce_user_registration.php"
@@ -11470,6 +11512,18 @@ count = 1
 file = "public/code/tce_user_registration.php"
 code = "possibly-undefined-variable"
 message = "Variable `$user_password` might not have been defined on all execution paths leading to this point."
+count = 1
+
+[[issues]]
+file = "public/code/tce_user_registration.php"
+code = "redundant-comparison"
+message = "Redundant `==` comparison: left-hand side is always equal to right-hand side."
+count = 7
+
+[[issues]]
+file = "public/code/tce_user_registration.php"
+code = "redundant-comparison"
+message = "Redundant `>` comparison: left-hand side is never greater than right-hand side."
 count = 1
 
 [[issues]]
@@ -11493,7 +11547,55 @@ count = 2
 [[issues]]
 file = "public/code/tce_user_registration.php"
 code = "redundant-logical-operation"
+message = "Redundant `&&` operation: left operand is evaluated and right operand is always falsy."
+count = 1
+
+[[issues]]
+file = "public/code/tce_user_registration.php"
+code = "redundant-logical-operation"
 message = "Redundant `||` operation: left operand is always true and right operand is not evaluated."
+count = 1
+
+[[issues]]
+file = "public/code/tce_user_registration.php"
+code = "undefined-string-array-index"
+message = "Undefined array key 'user_agreement' accessed on `array{'newpassword': int(2), 'newpassword_repeat': int(2), 'user_email'?: int(2), 'user_name': int(2)}`."
+count = 1
+
+[[issues]]
+file = "public/code/tce_user_registration.php"
+code = "undefined-string-array-index"
+message = "Undefined array key 'user_birthdate' accessed on `array{'newpassword': int(2), 'newpassword_repeat': int(2), 'user_email'?: int(2), 'user_name': int(2)}`."
+count = 1
+
+[[issues]]
+file = "public/code/tce_user_registration.php"
+code = "undefined-string-array-index"
+message = "Undefined array key 'user_birthplace' accessed on `array{'newpassword': int(2), 'newpassword_repeat': int(2), 'user_email'?: int(2), 'user_name': int(2)}`."
+count = 1
+
+[[issues]]
+file = "public/code/tce_user_registration.php"
+code = "undefined-string-array-index"
+message = "Undefined array key 'user_firstname' accessed on `array{'newpassword': int(2), 'newpassword_repeat': int(2), 'user_email'?: int(2), 'user_name': int(2)}`."
+count = 1
+
+[[issues]]
+file = "public/code/tce_user_registration.php"
+code = "undefined-string-array-index"
+message = "Undefined array key 'user_lastname' accessed on `array{'newpassword': int(2), 'newpassword_repeat': int(2), 'user_email'?: int(2), 'user_name': int(2)}`."
+count = 1
+
+[[issues]]
+file = "public/code/tce_user_registration.php"
+code = "undefined-string-array-index"
+message = "Undefined array key 'user_regnumber' accessed on `array{'newpassword': int(2), 'newpassword_repeat': int(2), 'user_email'?: int(2), 'user_name': int(2)}`."
+count = 1
+
+[[issues]]
+file = "public/code/tce_user_registration.php"
+code = "undefined-string-array-index"
+message = "Undefined array key 'user_ssn' accessed on `array{'newpassword': int(2), 'newpassword_repeat': int(2), 'user_email'?: int(2), 'user_name': int(2)}`."
 count = 1
 
 [[issues]]
@@ -11518,7 +11620,7 @@ count = 1
 file = "public/code/tce_user_registration.php"
 code = "undefined-variable"
 message = "Undefined variable: `$regfields`."
-count = 3
+count = 2
 
 [[issues]]
 file = "public/code/tce_user_registration.php"
@@ -11577,13 +11679,13 @@ count = 1
 [[issues]]
 file = "public/code/tce_user_verification.php"
 code = "possibly-invalid-argument"
-message = "Possible argument type mismatch for argument #3 of `preg_replace`: expected `array<int|non-empty-string, string>|string`, but possibly received `non-empty-array<int|non-empty-string, array<int|non-empty-string, mixed>|string>|null|string`."
+message = "Possible argument type mismatch for argument #3 of `preg_replace`: expected `array<int|non-empty-string, Stringable|null|scalar>|string`, but possibly received `non-empty-array<int|non-empty-string, array<int|non-empty-string, mixed>|string>|null|string`."
 count = 2
 
 [[issues]]
 file = "public/code/tce_user_verification.php"
 code = "possibly-null-argument"
-message = "Argument #3 of function `preg_replace` is possibly `null`, but parameter type `array<int|non-empty-string, string>|string` does not accept it."
+message = "Argument #3 of function `preg_replace` is possibly `null`, but parameter type `array<int|non-empty-string, Stringable|null|scalar>|string` does not accept it."
 count = 2
 
 [[issues]]
@@ -11650,7 +11752,13 @@ count = 1
 file = "public/code/tce_xhtml_header.php"
 code = "mixed-argument"
 message = "Invalid argument type for argument #1 of `htmlspecialchars`: expected `string`, but found `mixed`."
-count = 2
+count = 1
+
+[[issues]]
+file = "public/code/tce_xhtml_header.php"
+code = "mixed-argument"
+message = "Invalid argument type for argument #1 of `htmlspecialchars`: expected `string`, but found `nonnull`."
+count = 1
 
 [[issues]]
 file = "public/code/tce_xhtml_header.php"
@@ -11685,8 +11793,14 @@ count = 5
 [[issues]]
 file = "public/code/tce_xhtml_header.php"
 code = "mixed-operand"
+message = "Invalid middle operand: type `nonnull` cannot be reliably used in string concatenation."
+count = 1
+
+[[issues]]
+file = "public/code/tce_xhtml_header.php"
+code = "mixed-operand"
 message = "Invalid middle operand: type `truthy-mixed` cannot be reliably used in string concatenation."
-count = 3
+count = 2
 
 [[issues]]
 file = "public/code/tce_xhtml_header.php"
@@ -11901,7 +12015,7 @@ count = 4
 [[issues]]
 file = "shared/code/tce_altauth.php"
 code = "redundant-comparison"
-message = "Redundant `!==` comparison: left-hand side is never identical to (always false for !==) right-hand side."
+message = "Redundant `!==` comparison: left-hand side is always identical to right-hand side."
 count = 1
 
 [[issues]]
@@ -12082,12 +12196,6 @@ count = 5
 file = "shared/code/tce_authorization.php"
 code = "possibly-false-operand"
 message = "Left operand in `<` comparison might be `false` (type `false|int`)."
-count = 1
-
-[[issues]]
-file = "shared/code/tce_authorization.php"
-code = "possibly-invalid-argument"
-message = "Possible argument type mismatch for argument #2 of `date`: expected `int|null`, but possibly received `float|int`."
 count = 1
 
 [[issues]]
@@ -12387,13 +12495,13 @@ count = 1
 [[issues]]
 file = "shared/code/tce_db_dal_oracle.php"
 code = "falsable-return-statement"
-message = "Function `F_db_fetch_array` is declared to return `unknown-ref(Returns)` but possibly returns 'false' (inferred as `array<string, string>|false`)."
+message = "Function `F_db_fetch_array` is declared to return `unknown-ref(Returns)` but possibly returns 'false' (inferred as `array<int|string, string>|false|list<string>`)."
 count = 1
 
 [[issues]]
 file = "shared/code/tce_db_dal_oracle.php"
 code = "falsable-return-statement"
-message = "Function `F_db_fetch_assoc` is declared to return `unknown-ref(Returns)` but possibly returns 'false' (inferred as `array<string, string>|false`)."
+message = "Function `F_db_fetch_assoc` is declared to return `unknown-ref(Returns)` but possibly returns 'false' (inferred as `array<int|string, string>|false|list<string>`)."
 count = 1
 
 [[issues]]
@@ -12417,13 +12525,13 @@ count = 1
 [[issues]]
 file = "shared/code/tce_db_dal_oracle.php"
 code = "invalid-return-statement"
-message = "Invalid return type for function `F_db_fetch_array`: expected `unknown-ref(Returns)`, but found `array<string, string>|false`."
+message = "Invalid return type for function `F_db_fetch_array`: expected `unknown-ref(Returns)`, but found `array<int|string, string>|false|list<string>`."
 count = 1
 
 [[issues]]
 file = "shared/code/tce_db_dal_oracle.php"
 code = "invalid-return-statement"
-message = "Invalid return type for function `F_db_fetch_assoc`: expected `unknown-ref(Returns)`, but found `array<string, string>|false`."
+message = "Invalid return type for function `F_db_fetch_assoc`: expected `unknown-ref(Returns)`, but found `array<int|string, string>|false|list<string>`."
 count = 1
 
 [[issues]]
@@ -12585,7 +12693,7 @@ count = 1
 [[issues]]
 file = "shared/code/tce_db_dal_oracle.php"
 code = "mixed-argument"
-message = "Invalid argument type for argument #1 of `array_change_key_case`: expected `array<string, ('V.array_change_key_case() extends mixed)>`, but found `mixed`."
+message = "Invalid argument type for argument #1 of `array_change_key_case`: expected `array<('K.array_change_key_case() extends array-key), ('V.array_change_key_case() extends mixed)>`, but found `mixed`."
 count = 2
 
 [[issues]]
@@ -12603,7 +12711,7 @@ count = 1
 [[issues]]
 file = "shared/code/tce_db_dal_oracle.php"
 code = "mixed-argument"
-message = "Invalid argument type for argument #3 of `preg_replace`: expected `array<('K.preg_replace() extends array-key), string>|string`, but found `mixed`."
+message = "Invalid argument type for argument #3 of `preg_replace`: expected `array<('K.preg_replace() extends array-key), Stringable|null|scalar>|string`, but found `mixed`."
 count = 1
 
 [[issues]]
@@ -12956,12 +13064,6 @@ count = 7
 
 [[issues]]
 file = "shared/code/tce_functions_authorization.php"
-code = "invalid-argument"
-message = "Invalid type for the first value."
-count = 2
-
-[[issues]]
-file = "shared/code/tce_functions_authorization.php"
 code = "invalid-array-access"
 message = "Cannot perform array access on value of type `unknown-ref(Returns)`."
 count = 7
@@ -13244,6 +13346,12 @@ count = 1
 
 [[issues]]
 file = "shared/code/tce_functions_authorization.php"
+code = "possibly-invalid-argument"
+message = "The first value for `echo` might have the wrong type."
+count = 2
+
+[[issues]]
+file = "shared/code/tce_functions_authorization.php"
 code = "possibly-undefined-string-array-index"
 message = "Possibly undefined array key `string('cert')` accessed on `array<array-key, mixed>`."
 count = 1
@@ -13277,6 +13385,12 @@ file = "shared/code/tce_functions_authorization.php"
 code = "redundant-logical-operation"
 message = "Redundant `&&` operation: left operand is evaluated and right operand is always truthy."
 count = 1
+
+[[issues]]
+file = "shared/code/tce_functions_authorization.php"
+code = "redundant-null-coalesce"
+message = "Redundant null coalesce: left-hand side is always `null`."
+count = 12
 
 [[issues]]
 file = "shared/code/tce_functions_errmsg.php"
@@ -13587,7 +13701,7 @@ count = 7
 [[issues]]
 file = "shared/code/tce_functions_form.php"
 code = "missing-return-statement"
-message = "Missing return statement in function `f_submit_button`"
+message = "Missing return statement in function `F_submit_button`"
 count = 1
 
 [[issues]]
@@ -13749,7 +13863,7 @@ count = 7
 [[issues]]
 file = "shared/code/tce_functions_form.php"
 code = "mixed-argument"
-message = "Invalid argument type for argument #3 of `str_replace`: expected `array<array-key, string>|string`, but found `nonnull`."
+message = "Invalid argument type for argument #3 of `str_replace`: expected `array<('K.str_replace() extends array-key), Stringable|null|scalar>|string`, but found `nonnull`."
 count = 1
 
 [[issues]]
@@ -13757,12 +13871,6 @@ file = "shared/code/tce_functions_form.php"
 code = "mixed-array-access"
 message = "Unsafe array access on type `mixed`."
 count = 15
-
-[[issues]]
-file = "shared/code/tce_functions_form.php"
-code = "mixed-array-access"
-message = "Unsafe array access on type `truthy-mixed`."
-count = 1
 
 [[issues]]
 file = "shared/code/tce_functions_form.php"
@@ -13893,7 +14001,7 @@ count = 1
 [[issues]]
 file = "shared/code/tce_functions_general.php"
 code = "invalid-argument"
-message = "Invalid argument type for argument #3 of `str_replace`: expected `array<array-key, string>|string`, but found `unknown-ref(converted)`."
+message = "Invalid argument type for argument #3 of `str_replace`: expected `array<('K.str_replace() extends array-key), Stringable|null|scalar>|string`, but found `unknown-ref(converted)`."
 count = 1
 
 [[issues]]
@@ -14487,19 +14595,19 @@ count = 2
 [[issues]]
 file = "shared/code/tce_functions_general.php"
 code = "mixed-argument"
-message = "Invalid argument type for argument #3 of `preg_replace`: expected `array<('K.preg_replace() extends array-key), string>|string`, but found `mixed`."
+message = "Invalid argument type for argument #3 of `preg_replace`: expected `array<('K.preg_replace() extends array-key), Stringable|null|scalar>|string`, but found `mixed`."
 count = 1
 
 [[issues]]
 file = "shared/code/tce_functions_general.php"
 code = "mixed-argument"
-message = "Invalid argument type for argument #3 of `preg_replace`: expected `array<('K.preg_replace() extends array-key), string>|string`, but found `truthy-mixed`."
+message = "Invalid argument type for argument #3 of `preg_replace`: expected `array<('K.preg_replace() extends array-key), Stringable|null|scalar>|string`, but found `truthy-mixed`."
 count = 1
 
 [[issues]]
 file = "shared/code/tce_functions_general.php"
 code = "mixed-argument"
-message = "Invalid argument type for argument #3 of `str_replace`: expected `array<array-key, string>|string`, but found `mixed`."
+message = "Invalid argument type for argument #3 of `str_replace`: expected `array<('K.str_replace() extends array-key), Stringable|null|scalar>|string`, but found `mixed`."
 count = 1
 
 [[issues]]
@@ -14703,13 +14811,13 @@ count = 2
 [[issues]]
 file = "shared/code/tce_functions_general.php"
 code = "possibly-null-argument"
-message = "Argument #3 of function `preg_replace` is possibly `null`, but parameter type `array<array-key, string>|string` does not accept it."
+message = "Argument #3 of function `preg_replace` is possibly `null`, but parameter type `array<array-key, Stringable|null|scalar>|string` does not accept it."
 count = 1
 
 [[issues]]
 file = "shared/code/tce_functions_general.php"
 code = "possibly-null-argument"
-message = "Argument #3 of function `str_replace` is possibly `null`, but parameter type `array<array-key, string>|string` does not accept it."
+message = "Argument #3 of function `str_replace` is possibly `null`, but parameter type `array<('K.str_replace() extends array-key), Stringable|null|scalar>|string` does not accept it."
 count = 1
 
 [[issues]]
@@ -14775,7 +14883,7 @@ count = 4
 [[issues]]
 file = "shared/code/tce_functions_html2txt.php"
 code = "invalid-argument"
-message = "Invalid argument type for argument #3 of `str_replace`: expected `array<array-key, string>|string`, but found `unknown-ref(converted)`."
+message = "Invalid argument type for argument #3 of `str_replace`: expected `array<('K.str_replace() extends array-key), Stringable|null|scalar>|string`, but found `unknown-ref(converted)`."
 count = 1
 
 [[issues]]
@@ -14811,7 +14919,7 @@ count = 1
 [[issues]]
 file = "shared/code/tce_functions_html2txt.php"
 code = "mixed-argument"
-message = "Invalid argument type for argument #3 of `str_replace`: expected `array<array-key, string>|string`, but found `mixed`."
+message = "Invalid argument type for argument #3 of `str_replace`: expected `array<('K.str_replace() extends array-key), Stringable|null|scalar>|string`, but found `mixed`."
 count = 1
 
 [[issues]]
@@ -14847,13 +14955,13 @@ count = 1
 [[issues]]
 file = "shared/code/tce_functions_html2txt.php"
 code = "possibly-null-argument"
-message = "Argument #3 of function `preg_replace` is possibly `null`, but parameter type `array<('K.preg_replace() extends array-key), string>|string` does not accept it."
+message = "Argument #3 of function `preg_replace` is possibly `null`, but parameter type `array<('K.preg_replace() extends array-key), Stringable|null|scalar>|string` does not accept it."
 count = 4
 
 [[issues]]
 file = "shared/code/tce_functions_html2txt.php"
 code = "possibly-null-argument"
-message = "Argument #3 of function `preg_replace` is possibly `null`, but parameter type `array<array-key, string>|string` does not accept it."
+message = "Argument #3 of function `preg_replace` is possibly `null`, but parameter type `array<array-key, Stringable|null|scalar>|string` does not accept it."
 count = 2
 
 [[issues]]
@@ -15033,7 +15141,7 @@ count = 1
 [[issues]]
 file = "shared/code/tce_functions_otp.php"
 code = "mixed-argument"
-message = "Invalid argument type for argument #3 of `preg_replace`: expected `array<('K.preg_replace() extends array-key), string>|string`, but found `mixed`."
+message = "Invalid argument type for argument #3 of `preg_replace`: expected `array<('K.preg_replace() extends array-key), Stringable|null|scalar>|string`, but found `mixed`."
 count = 1
 
 [[issues]]
@@ -15578,12 +15686,6 @@ count = 1
 
 [[issues]]
 file = "shared/code/tce_functions_session.php"
-code = "possibly-invalid-argument"
-message = "Possible argument type mismatch for argument #2 of `date`: expected `int|null`, but possibly received `float|int`."
-count = 1
-
-[[issues]]
-file = "shared/code/tce_functions_session.php"
 code = "possibly-null-argument"
 message = "Argument #2 of function `explode` is possibly `null`, but parameter type `string` does not accept it."
 count = 1
@@ -15615,7 +15717,7 @@ count = 2
 [[issues]]
 file = "shared/code/tce_functions_session.php"
 code = "redundant-comparison"
-message = "Redundant `!==` comparison: left-hand side is never identical to (always false for !==) right-hand side."
+message = "Redundant `!==` comparison: left-hand side is always identical to right-hand side."
 count = 2
 
 [[issues]]
@@ -15782,12 +15884,6 @@ count = 1
 
 [[issues]]
 file = "shared/code/tce_functions_svg_graph.php"
-code = "invalid-argument"
-message = "Invalid type for the first value."
-count = 1
-
-[[issues]]
-file = "shared/code/tce_functions_svg_graph.php"
 code = "invalid-return-statement"
 message = "Invalid return type for function `F_getSVGGraphCode`: expected `unknown-ref(converted)`, but found `truthy-string`."
 count = 1
@@ -15813,7 +15909,7 @@ count = 2
 [[issues]]
 file = "shared/code/tce_functions_svg_graph.php"
 code = "missing-return-statement"
-message = "Missing return statement in function `f_getsvggraph`"
+message = "Missing return statement in function `F_getSVGGraph`"
 count = 1
 
 [[issues]]
@@ -15857,6 +15953,12 @@ file = "shared/code/tce_functions_svg_graph.php"
 code = "non-existent-class-like"
 message = "Cannot find class, interface, enum, or type alias `converted`."
 count = 2
+
+[[issues]]
+file = "shared/code/tce_functions_svg_graph.php"
+code = "possibly-invalid-argument"
+message = "The first value for `echo` might have the wrong type."
+count = 1
 
 [[issues]]
 file = "shared/code/tce_functions_svg_graph.php"
@@ -15957,7 +16059,7 @@ count = 2
 [[issues]]
 file = "shared/code/tce_functions_tcecode.php"
 code = "invalid-destructuring-source"
-message = "Invalid destructuring assignment: Cannot unpack type `array{0: int, 1: int, 2: int, 3: string, 'bits': int, 'channels': int, 'mime': string}|false` into variables."
+message = "Invalid destructuring assignment: Cannot unpack type `array{0: int, 1: int, 2: int, 3: string, 'bits'?: int, 'channels'?: int, 'mime': string}|false` into variables."
 count = 2
 
 [[issues]]
@@ -16197,7 +16299,7 @@ count = 3
 [[issues]]
 file = "shared/code/tce_functions_tcecode.php"
 code = "mixed-argument"
-message = "Invalid argument type for argument #3 of `preg_replace`: expected `array<('K.preg_replace() extends array-key), string>|string`, but found `mixed`."
+message = "Invalid argument type for argument #3 of `preg_replace`: expected `array<('K.preg_replace() extends array-key), Stringable|null|scalar>|string`, but found `mixed`."
 count = 3
 
 [[issues]]
@@ -16274,12 +16376,6 @@ count = 1
 
 [[issues]]
 file = "shared/code/tce_functions_tcecode.php"
-code = "possibly-invalid-argument"
-message = "Possible argument type mismatch for argument #2 of `str_replace`: expected `array<array-key, string>|string`, but possibly received `list{null|string, null|string}`."
-count = 1
-
-[[issues]]
-file = "shared/code/tce_functions_tcecode.php"
 code = "possibly-null-argument"
 message = "Argument #1 of function `trim` is possibly `null`, but parameter type `string` does not accept it."
 count = 1
@@ -16293,7 +16389,7 @@ count = 2
 [[issues]]
 file = "shared/code/tce_functions_tcecode.php"
 code = "possibly-null-argument"
-message = "Argument #2 of function `str_replace` is possibly `null`, but parameter type `array<array-key, string>|string` does not accept it."
+message = "Argument #2 of function `str_replace` is possibly `null`, but parameter type `array<array-key, Stringable|null|scalar>|string` does not accept it."
 count = 1
 
 [[issues]]
@@ -16389,19 +16485,25 @@ count = 3
 [[issues]]
 file = "shared/code/tce_functions_test.php"
 code = "impossible-condition"
+message = "Redundant ternary operator: condition is always falsy."
+count = 1
+
+[[issues]]
+file = "shared/code/tce_functions_test.php"
+code = "impossible-condition"
 message = "This condition (type `false`) will always evaluate to false."
-count = 40
+count = 41
 
 [[issues]]
 file = "shared/code/tce_functions_test.php"
 code = "impossible-null-type-comparison"
-message = "Impossible condition: variable `$test_id` (type `int`) can never be non-`null`."
+message = "Impossible condition: variable `$test_id` (type `int`) can never be `null`."
 count = 1
 
 [[issues]]
 file = "shared/code/tce_functions_test.php"
 code = "impossible-null-type-comparison"
-message = "Impossible condition: variable `$testlog_id` (type `int`) can never be non-`null`."
+message = "Impossible condition: variable `$testlog_id` (type `int`) can never be `null`."
 count = 1
 
 [[issues]]
@@ -16773,7 +16875,7 @@ count = 1
 [[issues]]
 file = "shared/code/tce_functions_test.php"
 code = "missing-return-statement"
-message = "Missing return statement in function `f_updatetestcomment`"
+message = "Missing return statement in function `F_updateTestComment`"
 count = 1
 
 [[issues]]
@@ -17128,25 +17230,13 @@ count = 2
 file = "shared/code/tce_functions_test.php"
 code = "mixed-operand"
 message = "Invalid middle operand: type `mixed` cannot be reliably used in string concatenation."
-count = 133
-
-[[issues]]
-file = "shared/code/tce_functions_test.php"
-code = "mixed-operand"
-message = "Invalid middle operand: type `nonnull` cannot be reliably used in string concatenation."
-count = 2
+count = 135
 
 [[issues]]
 file = "shared/code/tce_functions_test.php"
 code = "mixed-operand"
 message = "Invalid right operand: type `mixed` cannot be reliably used in string concatenation."
-count = 18
-
-[[issues]]
-file = "shared/code/tce_functions_test.php"
-code = "mixed-operand"
-message = "Invalid right operand: type `nonnull` cannot be reliably used in string concatenation."
-count = 1
+count = 19
 
 [[issues]]
 file = "shared/code/tce_functions_test.php"
@@ -17315,12 +17405,6 @@ file = "shared/code/tce_functions_test.php"
 code = "possibly-false-operand"
 message = "Right operand in `>=` comparison might be `false` (type `false|int`)."
 count = 1
-
-[[issues]]
-file = "shared/code/tce_functions_test.php"
-code = "possibly-invalid-argument"
-message = "Possible argument type mismatch for argument #2 of `date`: expected `int|null`, but possibly received `float|int`."
-count = 3
 
 [[issues]]
 file = "shared/code/tce_functions_test.php"
@@ -17517,13 +17601,19 @@ count = 1
 [[issues]]
 file = "shared/code/tce_functions_test.php"
 code = "redundant-comparison"
-message = "Redundant `!==` comparison: left-hand side is never identical to (always false for !==) right-hand side."
+message = "Redundant `!==` comparison: left-hand side is always identical to right-hand side."
 count = 1
 
 [[issues]]
 file = "shared/code/tce_functions_test.php"
 code = "redundant-comparison"
 message = "Redundant `<=` comparison: left-hand side is always less than or equal to right-hand side."
+count = 1
+
+[[issues]]
+file = "shared/code/tce_functions_test.php"
+code = "redundant-comparison"
+message = "Redundant `==` comparison: left-hand side is never equal to right-hand side."
 count = 1
 
 [[issues]]
@@ -18141,7 +18231,7 @@ count = 1
 [[issues]]
 file = "shared/code/tce_functions_user_registration.php"
 code = "mixed-argument"
-message = "Invalid argument type for argument #2 of `str_replace`: expected `array<array-key, string>|string`, but found `mixed`."
+message = "Invalid argument type for argument #2 of `str_replace`: expected `array<array-key, Stringable|null|scalar>|string`, but found `mixed`."
 count = 1
 
 [[issues]]
@@ -18585,7 +18675,7 @@ count = 1
 [[issues]]
 file = "shared/code/tce_latexrender.php"
 code = "mixed-argument"
-message = "Invalid argument type for argument #3 of `preg_replace`: expected `array<('K.preg_replace() extends array-key), string>|string`, but found `mixed`."
+message = "Invalid argument type for argument #3 of `preg_replace`: expected `array<('K.preg_replace() extends array-key), Stringable|null|scalar>|string`, but found `mixed`."
 count = 1
 
 [[issues]]
@@ -19293,13 +19383,19 @@ count = 19
 [[issues]]
 file = "shared/code/tce_pdf_report.php"
 code = "redundant-comparison"
+message = "Redundant `!==` comparison: left-hand side is always identical to right-hand side."
+count = 1
+
+[[issues]]
+file = "shared/code/tce_pdf_report.php"
+code = "redundant-comparison"
 message = "Redundant `!==` comparison: left-hand side is always not identical to right-hand side."
 count = 1
 
 [[issues]]
 file = "shared/code/tce_pdf_report.php"
 code = "redundant-comparison"
-message = "Redundant `!==` comparison: left-hand side is never identical to (always false for !==) right-hand side."
+message = "Redundant `===` comparison: left-hand side is never identical to right-hand side."
 count = 1
 
 [[issues]]
@@ -19318,6 +19414,12 @@ count = 2
 file = "shared/code/tce_pdf_report.php"
 code = "redundant-logical-operation"
 message = "Redundant `&&` operation: left operand is evaluated and right operand is always falsy."
+count = 1
+
+[[issues]]
+file = "shared/code/tce_pdf_report.php"
+code = "redundant-logical-operation"
+message = "Redundant `||` operation: left operand is evaluated and right operand is always falsy."
 count = 1
 
 [[issues]]
@@ -19652,12 +19754,6 @@ count = 1
 
 [[issues]]
 file = "shared/code/tce_tmx.php"
-code = "mixed-array-access"
-message = "Unsafe array access on type `mixed`."
-count = 2
-
-[[issues]]
-file = "shared/code/tce_tmx.php"
 code = "mixed-array-index"
 message = "Invalid index type `mixed` used in array assignment on `array<array-key, mixed>`."
 count = 1
@@ -19719,7 +19815,7 @@ count = 1
 [[issues]]
 file = "shared/config.default/tce_config.php"
 code = "possibly-invalid-argument"
-message = "Possible argument type mismatch for argument #1 of `array_key_exists`: expected `bool|float|int|string`, but possibly received `non-empty-array<int|non-empty-string, array<int|non-empty-string, mixed>|string>|string`."
+message = "Possible argument type mismatch for argument #1 of `array_key_exists`: expected `bool|float|int|string`, but possibly received `non-empty-array<int|non-empty-string, array<int|non-empty-string, mixed>|string>|non-empty-string`."
 count = 2
 
 [[issues]]
@@ -19727,12 +19823,6 @@ file = "shared/config.default/tce_config.php"
 code = "possibly-invalid-argument"
 message = "Possible argument type mismatch for argument #1 of `strlen`: expected `string`, but possibly received `non-empty-array<int|non-empty-string, array<int|non-empty-string, mixed>|string>|string`."
 count = 2
-
-[[issues]]
-file = "shared/config.default/tce_config.php"
-code = "possibly-invalid-argument"
-message = "Possible argument type mismatch for argument #3 of `setcookie`: expected `array<array-key, mixed>|int`, but possibly received `float|int`."
-count = 1
 
 [[issues]]
 file = "shared/config.default/tce_config.php"
@@ -19744,18 +19834,6 @@ count = 1
 file = "shared/config.default/tce_config.php"
 code = "possibly-undefined-string-array-index"
 message = "Possibly undefined array key `string('lang')` accessed on `array<int|non-empty-string, non-empty-array<int|non-empty-string, array<int|non-empty-string, mixed>|string>|string>`."
-count = 1
-
-[[issues]]
-file = "shared/config.default/tce_email_config.php"
-code = "mixed-array-assignment"
-message = "Unsafe array assignment on type `mixed`."
-count = 26
-
-[[issues]]
-file = "shared/config.default/tce_email_config.php"
-code = "undefined-variable"
-message = "Undefined variable: `$emailcfg`."
 count = 1
 
 [[issues]]
@@ -19779,7 +19857,7 @@ count = 1
 [[issues]]
 file = "shared/config.default/tce_paths.php"
 code = "possibly-invalid-argument"
-message = "Possible argument type mismatch for argument #1 of `substr`: expected `string`, but possibly received `array<array-key, string>|string`."
+message = "Possible argument type mismatch for argument #1 of `substr`: expected `string`, but possibly received `array<never, string>|string`."
 count = 1
 
 [[issues]]
@@ -19802,18 +19880,6 @@ count = 1
 
 [[issues]]
 file = "shared/custom_auth/basic.php"
-code = "mixed-array-assignment"
-message = "Unsafe array assignment on type `mixed`."
-count = 9
-
-[[issues]]
-file = "shared/custom_auth/basic.php"
 code = "possibly-invalid-argument"
 message = "Possible argument type mismatch for argument #1 of `password_verify`: expected `string`, but possibly received `non-empty-array<int|non-empty-string, array<int|non-empty-string, mixed>|string>|string`."
-count = 1
-
-[[issues]]
-file = "shared/custom_auth/basic.php"
-code = "undefined-variable"
-message = "Undefined variable: `$usr`."
 count = 1

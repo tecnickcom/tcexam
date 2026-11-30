@@ -758,24 +758,6 @@ count = 2
 
 [[issues]]
 file = "test/integration/DatabaseDalIntegrationTest.php"
-code = "non-existent-constant"
-message = "Undefined constant: `K_TABLE_GROUPS`."
-count = 7
-
-[[issues]]
-file = "test/integration/DatabaseDalIntegrationTest.php"
-code = "non-existent-constant"
-message = "Undefined constant: `K_TABLE_PREFIX`."
-count = 2
-
-[[issues]]
-file = "test/integration/DatabaseDalIntegrationTest.php"
-code = "non-existent-constant"
-message = "Undefined constant: `K_TABLE_USERS`."
-count = 1
-
-[[issues]]
-file = "test/integration/DatabaseDalIntegrationTest.php"
 code = "non-existent-function"
 message = "Function `F_db_affected_rows` could not be found."
 count = 2
