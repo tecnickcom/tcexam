@@ -17,7 +17,6 @@
  * Display test results summary for all users.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2004-06-10
  */
 
 require_once '../config/tce_config.php';

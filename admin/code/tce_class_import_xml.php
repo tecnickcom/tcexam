@@ -17,7 +17,6 @@
  * Class to import questions from an XML file.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2006-03-12
  */
 
 /**

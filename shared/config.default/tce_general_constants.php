@@ -17,7 +17,6 @@
  * Configuration file for general constants.
  * @package com.tecnick.tcexam.shared.cfg
  * @author Nicola Asuni
- * @since 2002-03-01
  */
 
 /**

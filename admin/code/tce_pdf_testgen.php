@@ -24,7 +24,6 @@
  *
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2004-06-13
  * @param $_REQUEST['test_id'] (int) test ID
  * @param $_REQUEST['num'] (int) number of tests to generate
  */

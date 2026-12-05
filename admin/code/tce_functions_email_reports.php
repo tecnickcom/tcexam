@@ -17,13 +17,11 @@
  * Functions to send email reports to users.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2005-02-24
  */
 
 /**
  * Sends email test reports to users.
  * @author Nicola Asuni
- * @since 2005-02-24
  * @param $test_id (int) TEST ID
  * @param $user_id (int) USER ID (0 means all users)
  * @param $testuser_id (int) test-user ID - if greater than zero, filter stats for the specified test-user.

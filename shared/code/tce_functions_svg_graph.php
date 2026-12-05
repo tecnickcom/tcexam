@@ -17,7 +17,6 @@
  * Function to create an SVG graph for user results.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2013-07-14
  */
 
 /**

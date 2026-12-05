@@ -17,13 +17,11 @@
  * Functions to display online users' data.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2001-10-18
  */
 
 /**
  * Display online users form using F_list_online_users function.
  * @author Nicola Asuni
- * @since 2001-10-18
  * @param $wherequery (string) users selection query
  * @param $order_field (string) order by column name
  * @param $orderdir (string) oreder direction
@@ -42,7 +40,6 @@ function F_show_online_users($wherequery, $order_field, $orderdir, $firstrow, $r
 /**
  * Display online users.
  * @author Nicola Asuni
- * @since 2001-10-18
  * @param $wherequery (string) users selection query
  * @param $order_field (string) order by column name
  * @param $orderdir (int) oreder direction

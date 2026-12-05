@@ -17,7 +17,6 @@
  * Execute a specific test.
  * @package com.tecnick.tcexam.public
  * @author Nicola Asuni
- * @since 2004-05-29
  */
 
 require_once '../config/tce_config.php';

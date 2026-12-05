@@ -18,13 +18,11 @@
  * Functions for custom mark-up language editor.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2002-02-20
  */
 
 /**
  * Display TCExam Code EDITOR Tag Buttons
  * @author Nicola Asuni
- * @since 2006-03-07
  * @param $callingform (string) name of calling xhtml form
  * @param $callingfield (string) name of calling form field (textarea where output code will be sent)
  * @return XHTML string
@@ -191,7 +189,6 @@ function tcecodeEditorTagButtons($callingform, $callingfield)
  * @param $accesskey (string) accesskey: character for keyboard shortcut
  * @return XHTML string
  * @author Nicola Asuni
- * @since 2006-03-07
  */
 function getImageButton($name, $tag, $image, $onclick = '', $accesskey = '')
 {

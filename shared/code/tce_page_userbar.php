@@ -19,7 +19,6 @@
  * Display user's bar containing copyright information, user status and language selector.
  * @package com.tecnick.tcexam.shared
  * @author Nicola Asuni
- * @since 2004-04-24
  */
 
 // IMPORTANT: DO NOT REMOVE OR ALTER THIS PAGE!

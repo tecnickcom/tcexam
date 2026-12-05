@@ -17,13 +17,11 @@
  * Functions to manipulate questions.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2008-11-26
  */
 
 /**
  * Enable/Disable selected question
  * @author Nicola Asuni
- * @since 2008-11-26
  * @param $question_id (int) question ID
  * @param $enabled (boolean) if true enables question, false otherwise
  * @return boolean true if the question was updated, false otherwise
@@ -58,7 +56,6 @@ function F_question_set_enabled($question_id, $enabled = true)
 /**
  * Get question position
  * @author Nicola Asuni
- * @since 2008-11-26
  * @param $question_id (int) question ID
  * @return int question position
  */
@@ -86,7 +83,6 @@ function F_question_get_position($question_id)
 /**
  * Get question data
  * @author Nicola Asuni
- * @since 2008-11-26
  * @param $question_id (int) question ID
  * @return array containing selected question data, false in case of error
  */
@@ -114,7 +110,6 @@ function F_question_get_data($question_id)
 /**
  * Delete selected question (or disable it if used)
  * @author Nicola Asuni
- * @since 2008-11-26
  * @param $question_id (int) question ID
  * @return boolean true if the question was deleted or disabled, false otherwise
  */
@@ -178,7 +173,6 @@ function F_question_delete($question_id)
 /**
  * Copy selected question to another topic
  * @author Nicola Asuni
- * @since 2008-11-26
  * @param $question_id (int) question ID
  * @param $new_subject_id (int) new subject ID
  * @return boolean true if a new copy was created, false otherwise

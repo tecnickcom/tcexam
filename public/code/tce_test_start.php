@@ -18,7 +18,6 @@
  * Display selected test description and buttons to start or cancel the test.
  * @package com.tecnick.tcexam.public
  * @author Nicola Asuni
- * @since 2010-02-06
  */
 
 require_once '../config/tce_config.php';

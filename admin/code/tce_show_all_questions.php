@@ -17,7 +17,6 @@
  * Display all questions grouped by topic.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2005-07-06
  */
 
 require_once '../config/tce_config.php';
@@ -488,7 +487,6 @@ require_once '../code/tce_page_footer.php';
 /**
  * Display a list of selected questions.
  * @author Nicola Asuni
- * @since 2005-07-06
  * @param $wherequery (string) question selection query
  * @param $subject_module_id (string) module ID
  * @param $subject_id (string) topic ID

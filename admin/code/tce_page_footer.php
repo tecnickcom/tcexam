@@ -17,7 +17,6 @@
  * output default XHTML page footer
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2001-09-02
  */
 
 echo K_NEWLINE;

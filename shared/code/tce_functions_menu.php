@@ -17,7 +17,6 @@
  * Functions for Web menu.
  * @package com.tecnick.tcexam.shared
  * @author Nicola Asuni
- * @since 2010-09-16
  */
 
 /**

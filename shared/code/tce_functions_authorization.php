@@ -17,7 +17,6 @@
  * Functions for Authorization / LOGIN
  * @package com.tecnick.tcexam.shared
  * @author Nicola Asuni
- * @since 2001-09-26
  */
 
 /**
@@ -323,7 +322,6 @@ function F_check_current_user_password(#[\SensitiveParameter] mixed $password): 
 /**
  * Returns true if the current user is authorized to update and delete the selected database record.
  * @author Nicola Asuni
- * @since 2006-03-11
  * @param $table (string) table to be modified
  * @param $field_id_name (string) name of the main ID field of the table
  * @param $value_id (int) value of the ID field of the table
@@ -466,7 +464,6 @@ function F_isAuthorizedTestUser($testuser_id)
 /**
  * Returns a comma separated string of ID of the users that belong to the same groups.
  * @author Nicola Asuni
- * @since 2006-03-11
  * @param $user_id (int) user ID
  * @return string
  */
@@ -498,7 +495,6 @@ function F_getAuthorizedUsers($user_id)
  * @param $usrid (int) ID of the user to update.
  * @param $grpids (mixed) Group ID or comma separated list of group IDs (0=all available groups).
  * @author Nicola Asuni
- * @since 2012-09-11
  */
 function F_syncUserGroups($usrid, $grpids)
 {
@@ -565,7 +561,6 @@ function F_syncUserGroups($usrid, $grpids)
  * Check if the client has a valid SSL certificate.
  * @return true if the client has a valid SSL certificate, false otherwise.
  * @author Nicola Asuni
- * @since 2013-03-26
  */
 function F_isSslCertificateValid()
 {
@@ -592,7 +587,6 @@ function F_isSslCertificateValid()
  * @param boolean $pkcs12 Set this variable to true if the certificate is in PKCS12 format.
  * @return array containing the hash code and the validity end date in unix epoch.
  * @author Nicola Asuni
- * @since 2013-07-01
  */
 function F_getSSLCertificateHash($cert, $pkcs12 = false)
 {
@@ -627,7 +621,6 @@ function F_getSSLCertificateHash($cert, $pkcs12 = false)
  * Get the hash code for the client certificate
  * @return string containing the hash code.
  * @author Nicola Asuni
- * @since 2013-07-01
  */
 function F_getSSLClientHash()
 {

@@ -17,7 +17,6 @@
  * Export all user's results in XML or JSON format.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2008-12-26
  * @param $_REQUEST['user_id'] (int) user ID
  * @param $_REQUEST['startdate'] (int) start date
  * @param $_REQUEST['enddate'] (int) end date

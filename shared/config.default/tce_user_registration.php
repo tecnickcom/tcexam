@@ -19,7 +19,6 @@
  * TMX file at "m_email_registration" translation unit.
  * @package com.tecnick.tcexam.shared.cfg
  * @author Nicola Asuni
- * @since 2008-03-30
  */
 
 /**

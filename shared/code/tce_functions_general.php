@@ -17,7 +17,6 @@
  * General functions.
  * @package com.tecnick.tcexam.shared
  * @author Nicola Asuni
- * @since 2001-09-08
  */
 
 /**
@@ -364,7 +363,6 @@ function utrim($txt)
  * Convert all IP addresses to IPv6 expanded notation.
  * @param $ip (string) IP address to normalize.
  * @return string|false IPv6 address in expanded notation or false in case of invalid input.
- * @since 7.1.000 (2009-02-13)
  */
 function getNormalizedIP($ip)
 {
@@ -441,7 +439,6 @@ function getNormalizedIP($ip)
  * already stored in the database).
  * @param $ip (string) IP address to convert.
  * @return string|false 16-byte packed IPv6 address, or false on invalid input.
- * @since 17.1.0 (2026-06-23)
  */
 function getIpAsBytes($ip): string|false
 {
@@ -460,7 +457,6 @@ function getIpAsBytes($ip): string|false
  * and fits report/result columns.
  * @param $ip (string) IP address to convert.
  * @return string IP address as a readable string.
- * @since 9.0.033 (2009-11-03)
  */
 function getIpAsString($ip)
 {
@@ -818,7 +814,6 @@ function F_utf8_normalizer($str, $mode = 'NONE')
  * @param string|int $dec Decimal number to convert.
  * @return string containing the HEX representation in uppercase.
  * @author Nicola Asuni
- * @since 2013-07-02
  */
 function bcdechex($dec)
 {

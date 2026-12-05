@@ -18,7 +18,6 @@
  * If support for Shibboleth Authentication is enabled, TCExam trusts this mechanism and replicates any authenticated user into the TCExam database.
  * @package com.tecnick.tcexam.shared.cfg
  * @author Nicola Asuni
- * @since 2012-05-25
  */
 
 /**

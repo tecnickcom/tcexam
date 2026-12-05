@@ -17,13 +17,11 @@
  * Functions to display and select registered user.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2001-09-13
  */
 
 /**
  * Display user selection for using F_show_select_user function.
  * @author Nicola Asuni
- * @since 2001-09-13
  * @param $order_field (string) order by column name
  * @param $orderdir (string) oreder direction
  * @param $firstrow (string) number of first row to display
@@ -51,7 +49,6 @@ function F_select_user(
 /**
  * Display user selection XHTML table.
  * @author Nicola Asuni
- * @since 2001-09-13
  * @param $order_field (string) Order by column name.
  * @param $orderdir (int) Order direction.
  * @param $firstrow (int) Number of first row to display.
@@ -453,7 +450,6 @@ function F_show_select_user(
 /**
  * Display user selection XHTML table (popup mode).
  * @author Nicola Asuni
- * @since 2012-04-14
  * @param $order_field (string) Order by column name.
  * @param $orderdir (int) Order direction.
  * @param $firstrow (int) Number of first row to display.
@@ -777,7 +773,6 @@ function F_show_select_user_popup(
  * @param $test_id (int) test ID
  * @param $group_id (int) group ID
  * @return boolean true/false
- * @since 11.1.003 (2010-10-05)
  */
 function F_isTestOnGroup($test_id, $group_id)
 {
@@ -799,7 +794,6 @@ function F_isTestOnGroup($test_id, $group_id)
  * @param $user_id (int) user ID
  * @param $group_id (int) group ID
  * @return boolean true/false
- * @since 11.1.003 (2010-10-05)
  */
 function F_isUserOnGroup($user_id, $group_id)
 {
@@ -837,7 +831,6 @@ function F_getUserOTPkey(int $user_id): string
  * Return true if the current user is an administrator or belongs to the group, false otherwise
  * @param $group_id (int) group ID
  * @return boolean true/false
- * @since 11.1.003 (2010-10-05)
  */
 function F_isAuthorizedEditorForGroup($group_id)
 {
@@ -855,7 +848,6 @@ function F_isAuthorizedEditorForGroup($group_id)
  * Return true if the current user is authorized to edit the specified user
  * @param $user_id (int) user ID
  * @return boolean true/false
- * @since 11.1.003 (2010-10-05)
  */
 function F_isAuthorizedEditorForUser($user_id)
 {
@@ -893,7 +885,6 @@ function F_isAuthorizedEditorForUser($user_id)
  * Return the SQL selection query for user groups
  * @param $where (string) filters to add on WHERE clause
  * @return sql selection string
- * @since 11.1.003 (2010-10-05)
  */
 function F_user_group_select_sql($where = '')
 {
@@ -985,7 +976,6 @@ function F_get_user_groups($user_id)
 /**
  * Return the user ID from registration number.
  * @return (int) User ID or 0 in case of error.
- * @since 11.3.005 (2012-07-31)
  */
 function F_getUIDfromRegnum($regnum)
 {

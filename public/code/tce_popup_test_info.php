@@ -18,7 +18,6 @@
  * Output test information using popup page headers.
  * @package com.tecnick.tcexam.public
  * @author Nicola Asuni
- * @since 2004-05-28
  */
 
 require_once '../config/tce_config.php';

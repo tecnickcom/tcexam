@@ -96,7 +96,6 @@
     /**
      * UNDO
      * Restore the text previous to the last tag insert.
-     * @since 3.0.008 (2006-05-13)
      * @param editText textarea element to be edited
      */
     function FJ_undo(editText) {
@@ -109,7 +108,6 @@
     /**
      * REDO
      * Redo the last tag insert.
-     * @since 3.0.008 (2006-05-13)
      * @param editText textarea element to be edited
      */
     function FJ_redo(editText) {

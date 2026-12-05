@@ -17,7 +17,6 @@
  * Functions for XHTML pages.
  * @package com.tecnick.tcexam.shared
  * @author Nicola Asuni
- * @since 2002-03-21
  */
 
 /**

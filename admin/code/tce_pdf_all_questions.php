@@ -17,7 +17,6 @@
  * Creates a PDF document containing exported questions.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2005-07-06
  * @param $_REQUEST['subject_id'] (int) topic ID
  */
 

@@ -28,7 +28,6 @@
  * @package com.tecnick.tcexam.shared
  * @brief TCExam Shared Area
  * @author Nicola Asuni
- * @since 2001-09-26
  */
 
 require_once '../config/tce_config.php';

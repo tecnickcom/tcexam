@@ -20,7 +20,6 @@
  * Backup and Restore TCExam Database (works only on POSIX systems with MySQL or PostgreSQL).
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2010-02-12
  */
 
 require_once '../config/tce_config.php';

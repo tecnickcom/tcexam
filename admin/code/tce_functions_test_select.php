@@ -17,7 +17,6 @@
  * Functions to display and select tests.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2012-12-02
  */
 
 /**
@@ -322,7 +321,6 @@ function F_show_select_test($order_field, $orderdir, $firstrow, $rowsperpage, $a
 /**
  * Display user selection XHTML table (popup mode).
  * @author Nicola Asuni
- * @since 2012-04-14
  * @param $order_field (string) Order by column name.
  * @param $orderdir (int) Order direction.
  * @param $firstrow (int) Number of first row to display.
@@ -571,7 +569,6 @@ function F_show_select_test_popup(
  * @param $test_id (int) test ID
  * @param $ssl_id (int) SSL Certificate ID
  * @return boolean true/false
- * @since 12.1.000 (2013-07-09)
  */
 function F_isTestOnSSLCerts($test_id, $ssl_id)
 {

@@ -17,7 +17,6 @@
  * Display user registration form.
  * @package com.tecnick.tcexam.public
  * @author Nicola Asuni
- * @since 2008-03-30
  */
 
 require_once '../config/tce_config.php';

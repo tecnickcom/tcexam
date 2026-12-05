@@ -1,6 +1,5 @@
 # Makefile
 #
-# @since       2004-05-26
 # @category    Application
 # @package     TCExam
 # @author      Nicola Asuni <info@tecnick.com>

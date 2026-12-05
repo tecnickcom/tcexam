@@ -20,7 +20,6 @@
  * Class to import questions from a custom file.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2000-12-01
  */
 
 require_once '../config/tce_config.php';

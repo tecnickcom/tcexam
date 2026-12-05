@@ -21,7 +21,6 @@
  * Configuration file: define access levels for each public page.
  * @package com.tecnick.tcexam.public.cfg
  * @author Nicola Asuni
- * @since 2010-09-17
  */
 
 // ************************************************************

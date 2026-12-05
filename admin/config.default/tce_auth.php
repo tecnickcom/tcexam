@@ -21,7 +21,6 @@
  * Configuration file: define access levels for each admin page.
  * @package com.tecnick.tcexam.admin.cfg
  * @author Nicola Asuni
- * @since 2002-09-02
  */
 
 // ************************************************************

@@ -18,7 +18,6 @@
  * @package com.tecnick.tcexam.admin.cfg
  * @brief TCExam Configuration for Administration Area
  * @author Nicola Asuni
- * @since 2001-09-02
  */
 
 // --- INCLUDE FILES -----------------------------------------------------------

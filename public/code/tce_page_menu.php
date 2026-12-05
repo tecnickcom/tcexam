@@ -17,7 +17,6 @@
  * Output XHTML unordered list menu.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2010-09-16
  */
 
 require_once '../../shared/code/tce_functions_menu.php';

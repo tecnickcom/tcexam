@@ -17,7 +17,6 @@
  * Configuration file for MIME types.
  * @package com.tecnick.tcexam.shared.cfg
  * @author Nicola Asuni
- * @since 2005-03-04
  */
 
 /**

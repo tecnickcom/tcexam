@@ -17,7 +17,6 @@
  * Outputs default XHTML page header.
  * @package com.tecnick.tcexam.public
  * @author Nicola Asuni
- * @since 2001-09-18
  */
 
 require_once 'tce_xhtml_header.php';

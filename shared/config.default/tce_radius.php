@@ -17,7 +17,6 @@
  * Configuration file for RADIUS Render Class.
  * @package com.tecnick.tcexam.shared.cfg
  * @author Nicola Asuni
- * @since 2008-01-15
  */
 
 /**

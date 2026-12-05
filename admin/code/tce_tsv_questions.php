@@ -18,7 +18,6 @@
  * Display all questions grouped by topic in TSV format.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2012-12-31
  */
 
 require_once '../config/tce_config.php';

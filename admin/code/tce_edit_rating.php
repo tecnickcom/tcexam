@@ -17,7 +17,6 @@
  * Display form to manually rate free-text questions.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2004-06-09
  */
 
 require_once '../config/tce_config.php';

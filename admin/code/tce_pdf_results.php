@@ -18,7 +18,6 @@
  * Create PDF document to display users' tests results.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2004-06-11
  * @param $_REQUEST['mode'] (int) document mode: 1=all users results, 3=detailed report for single user; 4=detailed report for all users; 5=detailed report for all users with only TEXT questions.
  * @param $_REQUEST['test_id'] (int) test ID
  * @param $_REQUEST['user_id'] (int) user ID

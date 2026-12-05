@@ -17,7 +17,6 @@
  * Display all questions grouped by topic in XML or JSON format.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2006-03-11
  */
 
 require_once '../config/tce_config.php';
@@ -101,7 +100,6 @@ switch ($output_format) {
 /**
  * Export all questions of the selected subject to XML.
  * @author Nicola Asuni
- * @since 2006-03-06
  * @param $module_id (int)  module ID
  * @param $subject_id (int) topic ID
  * @param $expmode (int) export mode: 1 = selected topic; 2 = selected module; 3 = all modules.

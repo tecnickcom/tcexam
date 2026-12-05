@@ -17,7 +17,6 @@
  * Configuration file for PDF documents (tc-lib-pdf).
  * @author Nicola Asuni
  * @package com.tecnick.tcexam.shared.cfg
- * @since 2004-06-11
  */
 
 // PLEASE SET THE FOLLOWING CONSTANTS:

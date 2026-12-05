@@ -20,7 +20,6 @@
  * The database type is defined by K_DATABASE_TYPE constant on /shared/config/tce_db_config.php configuration file.
  * @package com.tecnick.tcexam.shared
  * @author Nicola Asuni
- * @since 2003-10-12
  */
 
 match (K_DATABASE_TYPE) {

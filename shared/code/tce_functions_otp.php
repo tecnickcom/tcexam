@@ -17,7 +17,6 @@
  * Functions for One Time Password (OTP).
  * @package com.tecnick.tcexam.shared
  * @author Nicola Asuni
- * @since 2012-01-09
  */
 
 /**

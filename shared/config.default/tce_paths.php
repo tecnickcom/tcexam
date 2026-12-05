@@ -18,7 +18,6 @@
  * Configuration file for files and directories paths.
  * @package com.tecnick.tcexam.shared.cfg
  * @author Nicola Asuni
- * @since 2002-01-15
  */
 
 /**

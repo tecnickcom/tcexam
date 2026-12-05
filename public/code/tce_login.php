@@ -18,7 +18,6 @@
  * Display Login interface and redirect to main page.
  * @package com.tecnick.tcexam.public
  * @author Nicola Asuni
- * @since 2002-03-21
  */
 
 require_once '../config/tce_config.php';

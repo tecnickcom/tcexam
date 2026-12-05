@@ -18,7 +18,6 @@
  * @package com.tecnick.tcexam.shared.cfg
  * @brief TCExam Main Configuration
  * @author Nicola Asuni
- * @since 2002-02-24
  */
 
 /**

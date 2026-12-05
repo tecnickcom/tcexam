@@ -18,7 +18,6 @@
  * If support for SSL Authentication is enabled, TCExam trusts this mechanism and replicates any authenticated user into the TCExam database.
  * @package com.tecnick.tcexam.shared.cfg
  * @author Nicola Asuni
- * @since 2013-03-27
  */
 
 /**

@@ -20,7 +20,6 @@
  * The TCExam code is compatible to the common BBCode.
  * @package com.tecnick.tcexam.shared
  * @author Nicola Asuni
- * @since 2002-01-09
  */
 
 /**

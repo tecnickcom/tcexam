@@ -17,7 +17,6 @@
  * Functions to upload files.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2001-11-19
  */
 
 require_once __DIR__ . '/tce_functions_svg_check.php';
@@ -152,7 +151,6 @@ function F_get_allowed_upload_extensions(): array
  * When $extensions is null (media uploads), active content extensions other than 'svg' are also
  * rejected; otherwise the extension must be listed in $extensions.
  * @author Nicola Asuni
- * @since 2001-11-19
  *
  * @param string            $filename   File name.
  * @param list<string>|null $extensions Extensions accepted by the calling context, or null for media uploads.
@@ -264,7 +262,6 @@ function F_get_uploaded_file_entry(string $fieldname): ?array
  * The file name is sanitized, the extension and content are checked and existing files are
  * never overwritten.
  * @author Nicola Asuni
- * @since 2010-06-12
  *
  * @param string $fieldname Form field name containing the source file path.
  * @param string $uploaddir Upload directory.
@@ -341,7 +338,6 @@ function F_get_uploaded_tmp_file(string $fieldname, array $extensions): array|fa
 /**
  * returns the file size in bytes
  * @author Nicola Asuni
- * @since 2001-11-19
  * @param $filetocheck (string) file to check (local path or URL)
  * @return mixed file size in bytes or false in case of error
  */

@@ -17,7 +17,6 @@
  * Destroy user's session (logout).
  * @package com.tecnick.tcexam.public
  * @author Nicola Asuni
- * @since 2001-09-28
  */
 
 require_once '../config/tce_config.php';

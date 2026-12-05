@@ -18,7 +18,6 @@
  * @package PHPMailer
  * @brief PHP email transport class
  * @author Nicola Asuni
- * @since 2005-02-24
  */
 
 require_once '../config/tce_config.php';
@@ -37,7 +36,6 @@ require_once '../../vendor/autoload.php';
  * PHPMailer class extension.
  * @author Nicola Asuni
  * @package PHPMailer
- * @since 2005-02-24
  */
 class C_mailer extends PHPMailer\PHPMailer\PHPMailer
 {

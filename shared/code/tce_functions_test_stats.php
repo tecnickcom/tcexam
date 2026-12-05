@@ -17,7 +17,6 @@
  * Statistical functions for test results.
  * @package com.tecnick.tcexam.shared
  * @author Nicola Asuni
- * @since 2004-06-10
  */
 
 /**

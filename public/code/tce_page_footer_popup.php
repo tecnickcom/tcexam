@@ -17,7 +17,6 @@
  * Outputs default XHTML popup page footer.
  * @package com.tecnick.tcexam.public
  * @author Nicola Asuni
- * @since 2001-11-01
  */
 
 echo K_NEWLINE;

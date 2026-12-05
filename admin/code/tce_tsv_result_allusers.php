@@ -19,7 +19,6 @@
  * (Tab Delimited Text File)
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2006-03-30
  */
 
 require_once '../config/tce_config.php';

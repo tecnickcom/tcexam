@@ -17,7 +17,6 @@
  * Renders TCExam code using popup headers.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2002-01-30
  */
 
 require_once '../config/tce_config.php';

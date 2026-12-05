@@ -17,7 +17,6 @@
  * Outputs TCExam information page.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2004-05-21
  */
 
 require_once '../config/tce_config.php';

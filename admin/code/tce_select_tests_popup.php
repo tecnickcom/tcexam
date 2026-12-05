@@ -17,7 +17,6 @@
  * Display user selection table on popup window.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2012-12-02
  */
 
 require_once '../config/tce_config.php';

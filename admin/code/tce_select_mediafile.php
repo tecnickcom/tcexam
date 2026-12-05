@@ -17,7 +17,6 @@
  * Select media file for questions or answer description
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2010-09-22
  */
 
 require_once '../config/tce_config.php';

@@ -33,7 +33,6 @@
  * WARNING: On logout, TCExam automatically disable the HTTP Basic Authentication. To restore the HTTP Basic Authentication the user must clear the cache of the browser.
  * @package com.tecnick.tcexam.shared.cfg
  * @author Matthias Wolf,2026 Nicola Asuni
- * @since 2010-09-16
  */
 
 /**

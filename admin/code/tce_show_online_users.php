@@ -17,7 +17,6 @@
  * Display online user's data.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2001-10-18
  */
 
 require_once '../config/tce_config.php';

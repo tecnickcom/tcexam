@@ -19,7 +19,6 @@
  * @package com.tecnick.tcexam.public.cfg
  * @brief TCExam Configuration for Public Area
  * @author Nicola Asuni
- * @since 2001-10-23
  */
 
 // --- INCLUDE FILES -----------------------------------------------------------

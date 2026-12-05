@@ -20,7 +20,6 @@
  * TCExam PDF report base class built on tc-lib-pdf.
  * @package com.tecnick.tcexam.shared
  * @author Nicola Asuni
- * @since 2026-06-22
  */
 
 require_once __DIR__ . '/../../vendor/autoload.php';

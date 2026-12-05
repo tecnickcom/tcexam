@@ -18,7 +18,6 @@
  * Export question stats in XML or JSON format.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2010-05-10
  */
 
 // check user's authorization
@@ -88,7 +87,6 @@ if (isset($_REQUEST['testid']) && $_REQUEST['testid'] > 0) {
 /**
  * Export all question statistics of the selected test to XML.
  * @author Nicola Asuni
- * @since 2010-05-10
  * @param $test_id (int) test ID
  * @return XML data
  */

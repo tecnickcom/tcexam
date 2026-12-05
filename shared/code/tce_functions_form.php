@@ -17,7 +17,6 @@
  * Functions to handle XHTML Form Fields.
  * @package com.tecnick.tcexam.shared
  * @author Nicola Asuni
- * @since 2001-11-07
  */
 
 $formstatus = true; //reset form status

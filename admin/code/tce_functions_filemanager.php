@@ -17,7 +17,6 @@
  * Functions for TCExam file manager.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2010-09-20
  */
 
 /**

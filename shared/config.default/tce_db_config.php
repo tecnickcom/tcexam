@@ -17,7 +17,6 @@
  * Database congiguration file.
  * @package com.tecnick.tcexam.shared.cfg
  * @author Nicola Asuni
- * @since 2001-09-02
  */
 
 /**

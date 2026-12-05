@@ -17,7 +17,6 @@
  * Configuration file for LaTeX Render Class.
  * @package com.tecnick.tcexam.shared.cfg
  * @author Nicola Asuni
- * @since 2007-05-18
  */
 
 /*

@@ -17,7 +17,6 @@
  * Display form to edit modules.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2008-11-28
  */
 
 require_once '../config/tce_config.php';

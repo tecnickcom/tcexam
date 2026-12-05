@@ -16,7 +16,6 @@
  * Function to build the PDF document of test results.
  * @package com.tecnick.tcexam.shared
  * @author Nicola Asuni
- * @since 2026-11-02
  */
 
 /**

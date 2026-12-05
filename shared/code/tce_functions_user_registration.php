@@ -17,7 +17,6 @@
  * Support functions for user registration.
  * @package com.tecnick.tcexam.shared
  * @author Nicola Asuni
- * @since 2003-03-31
  */
 
 /**

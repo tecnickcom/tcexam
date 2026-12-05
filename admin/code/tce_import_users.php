@@ -18,7 +18,6 @@
  * Import users from an XML file or TSV (Tab delimited text file).
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2006-03-17
  */
 
 require_once '../config/tce_config.php';

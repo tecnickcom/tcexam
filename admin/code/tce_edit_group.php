@@ -17,7 +17,6 @@
  * Display form to edit users' groups.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2006-03-11
  */
 
 require_once '../config/tce_config.php';

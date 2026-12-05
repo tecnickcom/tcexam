@@ -17,7 +17,6 @@
  * Functions to check that uploaded SVG files contain only static graphics.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2026-10-17
  */
 
 /**

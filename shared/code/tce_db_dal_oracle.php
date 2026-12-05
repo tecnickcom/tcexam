@@ -21,7 +21,6 @@
  * This abstraction layer uses the same SQL syntax of MySQL.
  * @package com.tecnick.tcexam.shared
  * @author Nicola Asuni
- * @since 2009-10-09
  */
 
 /**
@@ -195,7 +194,6 @@ function F_db_datetime_diff_seconds($start_date_field, $end_date_field)
  * @param $str (string) The string that is to be escaped.
  * @param $stripslashes (boolean) if true strip slashes from string
  * @return string Returns the escaped string, or FALSE on error.
- * @since 5.0.005 2007-12-05
  */
 function F_escape_sql($link_identifier, $str, $stripslashes = true)
 {

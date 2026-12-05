@@ -17,7 +17,6 @@
  * Create an SVG graph for user results.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2012-04-15
  */
 
 require_once '../../shared/code/tce_functions_svg_graph.php';

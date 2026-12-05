@@ -17,7 +17,6 @@
  * Import questions from an XML file to a selected subject.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2006-03-12
  */
 
 require_once '../config/tce_config.php';

@@ -20,7 +20,6 @@
  * Check http://www.php.net/manual/en/ref.ldap.php for requirements and installation.
  * @package com.tecnick.tcexam.shared.cfg
  * @author Nicola Asuni
- * @since 2008-03-28
  */
 
 /**

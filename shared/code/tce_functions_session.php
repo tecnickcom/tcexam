@@ -20,7 +20,6 @@
  * NOTE: This script automatically starts the user's session.
  * @package com.tecnick.tcexam.shared
  * @author Nicola Asuni
- * @since 2001-09-26
  */
 
 // PHP session settings
@@ -207,7 +206,6 @@ class TCExamSessionHandler implements SessionHandlerInterface
 /**
  * Convert encoded session string data to array.
  * @author Nicola Asuni
- * @since 2001-10-18
  * @param $sd (string) input data string
  * @return array
  */
@@ -228,7 +226,6 @@ function F_session_string_to_array($sd)
 /**
  * Generate a client fingerprint (unique ID for the client browser)
  * @author Nicola Asuni
- * @since 2010-10-04
  * @return string client ID
  */
 function getClientFingerprint()
@@ -264,7 +261,6 @@ function getClientFingerprint()
 /**
  * Generate and return a new session ID.
  * @author Nicola Asuni
- * @since 2010-10-04
  * @return string PHPSESSID
  */
 function getNewSessionID()

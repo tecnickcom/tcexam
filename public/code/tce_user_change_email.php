@@ -17,7 +17,6 @@
  * Form to change user email
  * @package com.tecnick.tcexam.public
  * @author Nicola Asuni
- * @since 2010-09-17
  */
 
 require_once '../config/tce_config.php';

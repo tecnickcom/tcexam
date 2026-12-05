@@ -17,7 +17,6 @@
  * Outputs default XHTML header (doctype + head).
  * @package com.tecnick.tcexam.public
  * @author Nicola Asuni
- * @since 2004-04-24
  * int $pagelevel page access level (0-10), default 0
  * string $thispage_title page title, default K_SITE_TITLE
  * string $thispage_description page description, default K_SITE_DESCRIPTION

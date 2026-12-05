@@ -18,7 +18,6 @@
  * Functions to import test data from scanned OMR (Optical Mark Recognition) sheets.
  * @package com.tecnick.tcexam.shared
  * @author Nicola Asuni
- * @since 2011-05-17
  */
 
 /**

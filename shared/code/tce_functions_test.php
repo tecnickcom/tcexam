@@ -18,7 +18,6 @@
  * Functions to handle test generation, status and user access.
  * @package com.tecnick.tcexam.shared
  * @author Nicola Asuni
- * @since 2004-05-28
  */
 
 /**
@@ -440,7 +439,6 @@ function F_isValidTestUser($test_id, $user_ip, $test_ip)
 /**
  * Terminate user's test<br>
  * @param $test_id (int) test ID
- * @since 4.0.000 (2006-09-27)
  */
 function F_terminateUserTest($test_id)
 {
@@ -2729,7 +2727,6 @@ function F_getNumOmittedQuestions($test_id)
  * Display a textarea for user's comment.<br>
  * @param $test_id (int) test ID
  * @return string XHTML code
- * @since 4.0.000 (2006-10-01)
  */
 function F_testComment($test_id)
 {
@@ -2784,7 +2781,6 @@ function F_testComment($test_id)
  * @param $test_id (int) test ID
  * @param $testcomment (string) user comment.
  * @return string XHTML code
- * @since 4.0.000 (2006-10-01)
  */
 function F_updateTestComment($test_id, $testcomment)
 {

@@ -18,7 +18,6 @@
  * Display all users in XML or JSON format.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2006-03-17
  */
 
 // check user's authorization
@@ -74,7 +73,6 @@ switch ($output_format) {
 /**
  * Export all users to XML grouped by users' groups.
  * @author Nicola Asuni
- * @since 2006-03-17
  * @return XML data
  */
 function F_xml_export_users()

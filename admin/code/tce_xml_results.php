@@ -17,7 +17,6 @@
  * Export all users' results in XML or JSON format.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2004-06-11
  */
 
 require_once '../config/tce_config.php';

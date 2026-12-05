@@ -18,7 +18,6 @@
  * Check user authorization against alternative systems (HTTP-BASIC, CAS, SHIBBOLETH, RADIUS, LDAP)
  * @package com.tecnick.tcexam.shared
  * @author Nicola Asuni
- * @since 2008-03-28
  */
 
 /**
@@ -26,7 +25,6 @@
  * (SSL, HTTP-BASIC, CAS, SHIBBOLETH, RADIUS, LDAP, CUSTOM)
  * The 'sso' key is true for SSL, CAS and Shibboleth logins, which use a generated password.
  * @return array of user's data for successful login, false otherwise
- * @since 2012-06-05
  */
 function F_altLogin()
 {

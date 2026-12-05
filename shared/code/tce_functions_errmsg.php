@@ -23,7 +23,6 @@
  * </ul>
  * @package com.tecnick.tcexam.shared
  * @author Nicola Asuni
- * @since 2001-09-17
  */
 
 /**

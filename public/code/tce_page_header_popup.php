@@ -17,7 +17,6 @@
  * Outputs default XHTML popup page header.
  * @package com.tecnick.tcexam.public
  * @author Nicola Asuni
- * @since 2001-11-01
  */
 
 require_once 'tce_xhtml_header.php';

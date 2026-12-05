@@ -19,7 +19,6 @@
  * Import in bulk test answers using OMR (Optical Mark Recognition) technique applied to images of scanned answer sheets.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2012-07-31
  */
 
 require_once '../config/tce_config.php';

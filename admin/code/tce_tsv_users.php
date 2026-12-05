@@ -18,7 +18,6 @@
  * (Tab Delimited Text File)
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2006-03-30
  */
 
 // check user's authorization
@@ -46,7 +45,6 @@ echo F_tsv_export_users();
 /**
  * Export all users to TSV grouped by users' groups.
  * @author Nicola Asuni
- * @since 2006-03-30
  * @return TSV data
  */
 function F_tsv_export_users()

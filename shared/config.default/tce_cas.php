@@ -23,7 +23,6 @@
  * WARNING: TCExam trusts CAS mechanism and replicates any authenticated user into the TCExam database. Passwords are set to the username string, therefore, TCExam authentication is not secure for replicated users if CAS Authentication is turned off again.
  * @package com.tecnick.tcexam.shared.cfg
  * @author Tim Gebhardt
- * @since 2009-02-06
  */
 
 /**

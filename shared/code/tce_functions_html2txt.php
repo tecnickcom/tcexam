@@ -17,7 +17,6 @@
  * Function to convert HTML code to Text string.
  * @package com.tecnick.tcexam.shared
  * @author Nicola Asuni
- * @since 2003-03-31
  */
 
 /**

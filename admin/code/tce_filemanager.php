@@ -17,7 +17,6 @@
  * File manager for media files.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2010-09-21
  */
 
 require_once '../config/tce_config.php';

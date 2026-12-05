@@ -18,7 +18,6 @@
  * Email configuration file.
  * @package com.tecnick.tcexam.shared.cfg
  * @author Nicola Asuni
- * @since 2005-02-24
  */
 
 // Email priority (1 = High, 3 = Normal, 5 = Low). Default value is 3.

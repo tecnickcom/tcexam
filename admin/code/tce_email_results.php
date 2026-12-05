@@ -18,7 +18,6 @@
  * Interface to send email test reports to users.
  * @package com.tecnick.tcexam.admin
  * @author Nicola Asuni
- * @since 2005-02-24
  */
 
 // Use the generated tc-lib-pdf fonts for the attached reports (set before the config defines the legacy default).
