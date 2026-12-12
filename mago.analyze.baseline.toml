@@ -6165,8 +6165,14 @@ count = 6
 [[issues]]
 file = "admin/code/tce_logout.php"
 code = "mixed-operand"
+message = "Invalid left operand: type `mixed` cannot be reliably used in string concatenation."
+count = 1
+
+[[issues]]
+file = "admin/code/tce_logout.php"
+code = "mixed-operand"
 message = "Invalid left operand: type `nonnull` cannot be reliably used in string concatenation."
-count = 2
+count = 1
 
 [[issues]]
 file = "admin/code/tce_logout.php"
@@ -6867,13 +6873,13 @@ count = 1
 [[issues]]
 file = "admin/code/tce_pdf_testgen.php"
 code = "possibly-undefined-int-array-index"
-message = "Possibly undefined array key `positive-int` accessed on `array{0: int, ...<positive-int, array{0: mixed, 1: array<positive-int, mixed>}>}`."
+message = "Possibly undefined array key `positive-int` accessed on `array{0: int, 1?: array{0: mixed, 1: array<positive-int, mixed>|array{1: mixed}}, ...<positive-int, array{0: mixed, 1: array<positive-int, mixed>|array{1?: mixed}}>}`."
 count = 1
 
 [[issues]]
 file = "admin/code/tce_pdf_testgen.php"
 code = "possibly-undefined-int-array-index"
-message = "Possibly undefined array key `positive-int` accessed on `array{0: int}`."
+message = "Possibly undefined array key `positive-int` accessed on `array{0: int, 1?: array{0: mixed, 1: array<positive-int, mixed>}}`."
 count = 1
 
 [[issues]]
@@ -15640,7 +15646,13 @@ count = 1
 file = "shared/code/tce_functions_pdf_results.php"
 code = "mixed-array-access"
 message = "Unsafe array access on type `mixed`."
-count = 10
+count = 9
+
+[[issues]]
+file = "shared/code/tce_functions_pdf_results.php"
+code = "mixed-array-access"
+message = "Unsafe array access on type `nonnull`."
+count = 1
 
 [[issues]]
 file = "shared/code/tce_functions_pdf_results.php"
@@ -16612,7 +16624,7 @@ count = 1
 file = "shared/code/tce_functions_tcecode.php"
 code = "reference-to-undefined-variable"
 message = "Reference created from a previously undefined variable `$out`."
-count = 1
+count = 2
 
 [[issues]]
 file = "shared/code/tce_functions_tcecode.php"
@@ -20026,24 +20038,6 @@ count = 1
 file = "shared/config.default/tce_config.php"
 code = "possibly-undefined-string-array-index"
 message = "Possibly undefined array key `string('lang')` accessed on `array<int|non-empty-string, non-empty-array<int|non-empty-string, array<int|non-empty-string, mixed>|string>|string>`."
-count = 1
-
-[[issues]]
-file = "shared/config.default/tce_paths.php"
-code = "no-value"
-message = "Argument #1 passed to function `strlen` has type `never`, meaning it cannot produce a value."
-count = 1
-
-[[issues]]
-file = "shared/config.default/tce_paths.php"
-code = "no-value"
-message = "Argument #3 passed to function `str_replace` has type `never`, meaning it cannot produce a value."
-count = 1
-
-[[issues]]
-file = "shared/config.default/tce_paths.php"
-code = "possibly-invalid-argument"
-message = "Possible argument type mismatch for argument #1 of `substr`: expected `string`, but possibly received `array<never, string>|string`."
 count = 1
 
 [[issues]]
