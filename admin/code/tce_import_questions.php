@@ -185,7 +185,10 @@ function F_TSVQuestionImporter($tsvfile)
             case 'M':
                 { // MODULE
                     $current_module_id = 0;
-                    if (!isset($qdata[2]) || empty($qdata[2])) {
+                    $current_subject_id = 0;
+                    $current_question_id = 0;
+                    if (!isset($qdata[2]) || $qdata[2] === '') {
+                        F_print_error('ERROR', 'Missing module name');
                         break;
                     }
 
@@ -200,7 +203,7 @@ function F_TSVQuestionImporter($tsvfile)
                         if ($m = F_db_fetch_array($r)) {
                             // get existing module ID
                             if (!F_isAuthorizedUser(K_TABLE_MODULES, 'module_id', $m['module_id'], 'module_user_id')) {
-                                // unauthorized user
+                                F_print_error('ERROR', $l['m_authorization_denied'] . ': ' . F_tsv_to_text($qdata[2]));
                                 $current_module_id = 0;
                             } else {
                                 $current_module_id = $m['module_id'];
@@ -241,11 +244,14 @@ function F_TSVQuestionImporter($tsvfile)
             case 'S':
                 { // SUBJECT
                     $current_subject_id = 0;
+                    $current_question_id = 0;
                     if ($current_module_id === 0) {
-                        return;
+                        // rows of a skipped module
+                        break;
                     }
 
-                    if (!isset($qdata[2]) || empty($qdata[2])) {
+                    if (!isset($qdata[2]) || $qdata[2] === '') {
+                        F_print_error('ERROR', 'Missing topic name');
                         break;
                     }
 
@@ -315,10 +321,12 @@ function F_TSVQuestionImporter($tsvfile)
                 { // QUESTION
                     $current_question_id = 0;
                     if ($current_module_id === 0 || $current_subject_id === 0) {
-                        return;
+                        // rows of a skipped module or topic
+                        break;
                     }
 
                     if (!isset($qdata[5])) {
+                        F_print_error('ERROR', 'Incomplete question row: ' . F_tsv_to_text($qdata[2] ?? ''));
                         break;
                     }
 
@@ -478,6 +486,7 @@ function F_TSVQuestionImporter($tsvfile)
                     }
 
                     if (!isset($qdata[4])) {
+                        F_print_error('ERROR', 'Incomplete answer row: ' . F_tsv_to_text($qdata[2] ?? ''));
                         break;
                     }
 

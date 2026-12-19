@@ -1076,6 +1076,62 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         $this->importWithInvalidQuestion("Q\t1\tq out of range difficulty\t\tS\t99999\t0\t0\t0\t0\t0\n");
     }
 
+    public function testTsvQuestionImportSkipsRowsOfInvalidParentsAndContinues(): void
+    {
+        $cookies = $this->login();
+        $module = 'itest_tsvparent_' . uniqid();
+        $orphan = 'q orphan ' . uniqid();
+        $tsv =
+            "M\t1\t\n"
+            . "S\t1\tsubject\n"
+            . "Q\t1\t"
+            . $orphan
+            . " 1\t\tS\t1\t0\t0\t0\t0\t0\n"
+            . "A\t1\ta orphan\t\t1\t0\t\n"
+            . "M\t1\t"
+            . $module
+            . "\n"
+            . "S\t1\t\n"
+            . "Q\t1\t"
+            . $orphan
+            . " 2\t\tS\t1\t0\t0\t0\t0\t0\n"
+            . "S\t1\tsubject\n"
+            . "Q\t1\tq valid\t\tS\t1\t0\t0\t0\t0\t0\n"
+            . "A\t1\ta incomplete\n"
+            . "A\t1\ta valid\t\t1\t0\t\n";
+        try {
+            $body = $this->importQuestionsTsv($cookies, $tsv);
+            $this->assertStringContainsString('Missing module name', $body);
+            $this->assertStringContainsString('Missing topic name', $body);
+            $this->assertStringContainsString('Incomplete answer row: a incomplete', $body);
+            $this->assertSame(
+                0,
+                $this->countRows(
+                    "SELECT COUNT(*) FROM tce_questions WHERE question_description LIKE '" . $orphan . "%'",
+                ),
+                'rows of a skipped module or topic must not be imported',
+            );
+            $mid = $this->moduleIdByName($module);
+            $this->assertGreaterThan(0, $mid, 'the valid module after the invalid one must be imported');
+            $this->assertSame(1, $this->countRows(
+                'SELECT COUNT(*) FROM tce_questions, tce_subjects WHERE question_subject_id=subject_id AND subject_module_id='
+                . $mid
+                . " AND question_description='q valid'",
+            ));
+            $this->assertSame(
+                'a valid',
+                $this->dbScalar(
+                    'SELECT answer_description FROM tce_answers, tce_questions, tce_subjects WHERE answer_question_id=question_id'
+                    . ' AND question_subject_id=subject_id AND subject_module_id='
+                    . $mid,
+                ),
+                'only the complete answer row must be imported',
+            );
+        } finally {
+            $this->dbExec("DELETE FROM tce_modules WHERE module_name='" . $module . "'");
+        }
+    }
+
     /**
      * Upload a TSV file through the question importer and return the response body.
      *
