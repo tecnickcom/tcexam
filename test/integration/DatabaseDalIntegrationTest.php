@@ -147,7 +147,7 @@ final class DatabaseDalIntegrationTest extends TestCase
         // A value with the characters SQL injection relies on; after escaping it must survive a
         // round-trip through the server unchanged (proving the escaping matches the dialect).
         $raw = "O'Brien \"quote\" \\ end";
-        $escaped = \F_escape_sql($this->db, $raw, false);
+        $escaped = \F_escape_sql($this->db, $raw);
 
         $res = \F_db_query("SELECT '" . $escaped . "' AS v", $this->db);
         $this->assertNotFalse($res, 'a query embedding the escaped value should be valid SQL');
@@ -213,7 +213,7 @@ final class DatabaseDalIntegrationTest extends TestCase
         // emoji (U+1F600) and mathematical italic small alpha (U+1D6FC) need 4 bytes in UTF-8
         $name = self::ROW_PREFIX . "utf8_a\u{1F600}b\u{1D6FC}";
         $ins = \F_db_query(
-            'INSERT INTO ' . \K_TABLE_GROUPS . " (group_name) VALUES ('" . \F_escape_sql($this->db, $name, false) . "')",
+            'INSERT INTO ' . \K_TABLE_GROUPS . " (group_name) VALUES ('" . \F_escape_sql($this->db, $name) . "')",
             $this->db
         );
         $this->assertNotFalse($ins, 'a 4-byte character must be accepted');

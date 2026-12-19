@@ -1076,6 +1076,31 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         $this->importWithInvalidQuestion("Q\t1\tq out of range difficulty\t\tS\t99999\t0\t0\t0\t0\t0\n");
     }
 
+    public function testGroupNameKeepsBackslash(): void
+    {
+        $cookies = $this->login();
+        $prefix = 'itestbs_' . uniqid();
+        $name = $prefix . '\\grp';
+        [, $body] = $this->http('GET', '/admin/code/tce_edit_group.php', $cookies);
+        $token = self::extractCsrfToken($body);
+        $this->assertNotNull($token);
+        try {
+            [$status] = $this->http('POST', '/admin/code/tce_edit_group.php', $cookies, [
+                'add' => '1',
+                'group_name' => $name,
+                'csrf_token' => $token,
+            ]);
+            $this->assertSame(200, $status);
+            $this->assertSame(
+                $name,
+                $this->dbScalar("SELECT group_name FROM tce_user_groups WHERE group_name LIKE '" . $prefix . "%'"),
+                'the group name must be stored as entered',
+            );
+        } finally {
+            $this->dbExec("DELETE FROM tce_user_groups WHERE group_name LIKE '" . $prefix . "%'");
+        }
+    }
+
     public function testTsvQuestionImportSkipsRowsOfInvalidParentsAndContinues(): void
     {
         $cookies = $this->login();

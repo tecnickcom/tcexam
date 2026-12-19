@@ -193,7 +193,7 @@ function F_TSVQuestionImporter($tsvfile)
                     }
 
                     $module_enabled = (int) $qdata[1];
-                    $module_name = F_escape_sql($db, F_tsv_to_text($qdata[2]), false);
+                    $module_name = F_escape_sql($db, F_tsv_to_text($qdata[2]));
                     // check if this module already exist
                     $sql = 'SELECT module_id
 					FROM ' . K_TABLE_MODULES . '
@@ -256,7 +256,7 @@ function F_TSVQuestionImporter($tsvfile)
                     }
 
                     $subject_enabled = (int) $qdata[1];
-                    $subject_name = F_escape_sql($db, F_tsv_to_text($qdata[2]), false);
+                    $subject_name = F_escape_sql($db, F_tsv_to_text($qdata[2]));
                     $subject_description = F_empty_to_null(F_tsv_to_text($qdata[3] ?? ''));
 
                     // check if this subject already exist
@@ -336,7 +336,7 @@ function F_TSVQuestionImporter($tsvfile)
                     }
 
                     $question_enabled = (int) $qdata[1];
-                    $question_description = F_escape_sql($db, F_tsv_to_text($qdata[2]), false);
+                    $question_description = F_escape_sql($db, F_tsv_to_text($qdata[2]));
                     $question_explanation = F_empty_to_null(F_tsv_to_text($qdata[3]));
                     $question_type = $qtype[$qdata[4]];
                     $question_difficulty = (int) $qdata[5];
@@ -491,7 +491,7 @@ function F_TSVQuestionImporter($tsvfile)
                     }
 
                     $answer_enabled = (int) $qdata[1];
-                    $answer_description = F_escape_sql($db, F_tsv_to_text($qdata[2]), false);
+                    $answer_description = F_escape_sql($db, F_tsv_to_text($qdata[2]));
                     $answer_explanation = F_empty_to_null(F_tsv_to_text($qdata[3]));
                     $answer_isright = (int) $qdata[4];
                     $answer_position = F_zero_to_null($qdata[5] ?? 0);

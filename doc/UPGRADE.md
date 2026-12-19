@@ -268,6 +268,15 @@ below, note the following one-time changes.
   with an error. Move the data to MySQL/MariaDB or PostgreSQL before updating, or keep using
   17.6.x.
 
+### Backslashes in stored text
+
+- From 17.7.0 text is stored as entered. Earlier versions removed backslashes from most values
+  saved through the web forms (for example `[tex]\frac{1}{2}[/tex]` was saved as
+  `[tex]frac{1}{2}[/tex]`), while the TSV and XML question imports kept them.
+- Existing data is not changed. A value that was entered with a backslash before the update was
+  stored without it, so it now matches only when typed without the backslash (for example a user
+  name or group name). Re-enter LaTeX formulas and other text that lost their backslashes.
+
 ### Converting a MySQL database to utf8mb4
 
 1. Back up the database.

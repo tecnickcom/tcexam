@@ -255,7 +255,6 @@ class XMLQuestionImporter
                         $this->level_data[$this->level][$this->current_element] = F_escape_sql(
                             $db,
                             $this->level_data[$this->level][$this->current_element],
-                            false,
                         );
                     }
 
