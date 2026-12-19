@@ -81,6 +81,22 @@ function F_empty_to_null($str)
 }
 
 /**
+ * Prepare an already SQL-escaped field value for SQL query.<br>
+ * Returns the value in single quotes if not empty, NULL otherwise. The value is not escaped again.
+ * @param $str (string) SQL-escaped string; NULL is treated as an empty string.
+ * @return string $str quoted if not empty, NULL otherwise
+ */
+function F_quoted_or_null(mixed $str): string
+{
+    $str = (string) $str;
+    if ($str === '') {
+        return 'NULL';
+    }
+
+    return "'" . $str . "'";
+}
+
+/**
  * Prepare integer field value for SQL query.<br>
  * Accepts an int, or a string of decimal digits with an optional leading plus sign and surrounding whitespace.
  * Strings above PHP_INT_MAX are treated as zero.

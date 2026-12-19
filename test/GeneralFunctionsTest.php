@@ -103,6 +103,14 @@ final class GeneralFunctionsTest extends TestCase
         }
     }
 
+    public function testQuotedOrNull(): void
+    {
+        $this->assertSame("'O\\'Neil'", \F_quoted_or_null("O\\'Neil"));
+        $this->assertSame("'0'", \F_quoted_or_null('0'));
+        $this->assertSame('NULL', \F_quoted_or_null(''));
+        $this->assertSame('NULL', \F_quoted_or_null(null));
+    }
+
     public function testFormatFloat(): void
     {
         $this->assertSame('1.235', \F_formatFloat(1.23456));
