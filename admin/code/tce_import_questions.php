@@ -578,5 +578,6 @@ function F_TSVQuestionImporter($tsvfile)
     }
 
     // end of while
+    fclose($tsvfp);
     return true;
 }
