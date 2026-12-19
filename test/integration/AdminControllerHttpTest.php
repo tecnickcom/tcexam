@@ -60,7 +60,7 @@ final class AdminControllerHttpTest extends AppHttpTestCase
             (string) getenv('TCEXAM_DB_PORT'),
             (string) getenv('TCEXAM_DB_USER'),
             (string) getenv('TCEXAM_DB_PASSWORD'),
-            (string) getenv('TCEXAM_DB_NAME')
+            (string) getenv('TCEXAM_DB_NAME'),
         );
     }
 
@@ -134,9 +134,14 @@ final class AdminControllerHttpTest extends AppHttpTestCase
     /** True when the given user is linked to the given group. */
     private function userInGroup(int $userId, int $groupId): bool
     {
-        $n = (int) ($this->dbScalar(
-            'SELECT COUNT(*) FROM tce_usrgroups WHERE usrgrp_user_id=' . $userId . ' AND usrgrp_group_id=' . $groupId
-        ) ?? '0');
+        $n = (int) (
+            $this->dbScalar(
+                'SELECT COUNT(*) FROM tce_usrgroups WHERE usrgrp_user_id='
+                . $userId
+                . ' AND usrgrp_group_id='
+                . $groupId,
+            ) ?? '0'
+        );
 
         return $n > 0;
     }
@@ -189,7 +194,11 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         [$status, $body] = $this->http('GET', '/admin/code/index.php', $cookies);
 
         $this->assertSame(200, $status);
-        $this->assertStringNotContainsString('form_login', $body, 'an authenticated session should not see the login form');
+        $this->assertStringNotContainsString(
+            'form_login',
+            $body,
+            'an authenticated session should not see the login form',
+        );
     }
 
     /**
@@ -200,11 +209,24 @@ final class AdminControllerHttpTest extends AppHttpTestCase
     public static function convertedAdminControllers(): array
     {
         $files = [
-            'tce_edit_answer.php', 'tce_edit_group.php', 'tce_edit_module.php', 'tce_edit_question.php',
-            'tce_edit_subject.php', 'tce_edit_sslcerts.php', 'tce_filemanager.php', 'tce_select_mediafile.php',
-            'tce_edit_backup.php', 'tce_edit_user.php', 'tce_edit_test.php', 'tce_edit_rating.php',
-            'tce_import_users.php', 'tce_select_users.php', 'tce_select_tests.php', 'tce_show_all_questions.php',
-            'tce_show_result_allusers.php', 'tce_show_result_user.php',
+            'tce_edit_answer.php',
+            'tce_edit_group.php',
+            'tce_edit_module.php',
+            'tce_edit_question.php',
+            'tce_edit_subject.php',
+            'tce_edit_sslcerts.php',
+            'tce_filemanager.php',
+            'tce_select_mediafile.php',
+            'tce_edit_backup.php',
+            'tce_edit_user.php',
+            'tce_edit_test.php',
+            'tce_edit_rating.php',
+            'tce_import_users.php',
+            'tce_select_users.php',
+            'tce_select_tests.php',
+            'tce_show_all_questions.php',
+            'tce_show_result_allusers.php',
+            'tce_show_result_user.php',
         ];
         $cases = [];
         foreach ($files as $f) {
@@ -223,9 +245,21 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         // A converted controller's explicit $_POST reads run at load time; a fatal there (e.g. a
         // bad conversion) would surface as a 500 (display_errors is off) or a PHP error in the body.
         $this->assertLessThan(500, $status, $path . ' should load without a server error');
-        $this->assertStringNotContainsStringIgnoringCase('Parse error', $body, $path . ' should have no PHP parse error');
-        $this->assertStringNotContainsStringIgnoringCase('Fatal error', $body, $path . ' should have no PHP fatal error');
-        $this->assertStringNotContainsStringIgnoringCase('Uncaught', $body, $path . ' should have no uncaught exception');
+        $this->assertStringNotContainsStringIgnoringCase(
+            'Parse error',
+            $body,
+            $path . ' should have no PHP parse error',
+        );
+        $this->assertStringNotContainsStringIgnoringCase(
+            'Fatal error',
+            $body,
+            $path . ' should have no PHP fatal error',
+        );
+        $this->assertStringNotContainsStringIgnoringCase(
+            'Uncaught',
+            $body,
+            $path . ' should have no uncaught exception',
+        );
         // Authenticated: the page must not have bounced us back to the login form.
         $this->assertStringNotContainsString('form_login', $body, $path . ' should be reachable while authenticated');
     }
@@ -266,7 +300,11 @@ final class AdminControllerHttpTest extends AppHttpTestCase
             'csrf_token' => $token,
         ]);
         $this->assertSame(200, $status);
-        $this->assertSame(1, preg_match('/name="forcedelete"[^>]*value="([^"]+)"/', $body, $m), 'the confirm form should render a forcedelete button');
+        $this->assertSame(
+            1,
+            preg_match('/name="forcedelete"[^>]*value="([^"]+)"/', $body, $m),
+            'the confirm form should render a forcedelete button',
+        );
         $forceValue = $m[1];
 
         // 3) Confirm the deletion (menu_mode 'forcedelete' → runs the converted $_POST read).
@@ -276,7 +314,11 @@ final class AdminControllerHttpTest extends AppHttpTestCase
             'csrf_token' => $token,
         ]);
         $this->assertSame(200, $status, 'the forcedelete submission should be accepted');
-        $this->assertSame(0, $this->groupIdByName($name), 'the group should have been deleted via the forcedelete POST');
+        $this->assertSame(
+            0,
+            $this->groupIdByName($name),
+            'the group should have been deleted via the forcedelete POST',
+        );
     }
 
     /**
@@ -314,7 +356,7 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         $this->assertGreaterThan(0, $userId, 'the user should have been created');
         $this->assertTrue(
             $this->userInGroup($userId, $groupId),
-            'the user_groups[] array must be read and persisted (Stage 8.2 array bug fix)'
+            'the user_groups[] array must be read and persisted (Stage 8.2 array bug fix)',
         );
 
         // Cleanup.
@@ -337,8 +379,12 @@ final class AdminControllerHttpTest extends AppHttpTestCase
 
         $hash = password_hash('x', PASSWORD_DEFAULT);
         $this->dbExec(
-            "INSERT INTO tce_users (user_regdate,user_ip,user_name,user_password,user_level) "
-            . "VALUES ('2020-01-01 00:00:00','1.2.3.4','" . $name . "','" . $hash . "',1)"
+            'INSERT INTO tce_users (user_regdate,user_ip,user_name,user_password,user_level) '
+            . "VALUES ('2020-01-01 00:00:00','1.2.3.4','"
+            . $name
+            . "','"
+            . $hash
+            . "',1)",
         );
         $id = $this->userIdByName($name);
         $this->assertGreaterThan(0, $id);
@@ -361,10 +407,26 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         ]);
         $this->assertSame(200, $status);
 
-        $this->assertSame($newName, $this->dbScalar('SELECT user_name FROM tce_users WHERE user_id=' . $id), 'user_name should be updated');
-        $this->assertStringStartsWith('2020-01-01', (string) $this->dbScalar('SELECT user_regdate FROM tce_users WHERE user_id=' . $id), 'user_regdate must be preserved');
-        $this->assertSame('1.2.3.4', $this->dbScalar('SELECT user_ip FROM tce_users WHERE user_id=' . $id), 'user_ip must be preserved');
-        $this->assertSame($hash, $this->dbScalar('SELECT user_password FROM tce_users WHERE user_id=' . $id), 'user_password must be preserved');
+        $this->assertSame(
+            $newName,
+            $this->dbScalar('SELECT user_name FROM tce_users WHERE user_id=' . $id),
+            'user_name should be updated',
+        );
+        $this->assertStringStartsWith(
+            '2020-01-01',
+            (string) $this->dbScalar('SELECT user_regdate FROM tce_users WHERE user_id=' . $id),
+            'user_regdate must be preserved',
+        );
+        $this->assertSame(
+            '1.2.3.4',
+            $this->dbScalar('SELECT user_ip FROM tce_users WHERE user_id=' . $id),
+            'user_ip must be preserved',
+        );
+        $this->assertSame(
+            $hash,
+            $this->dbScalar('SELECT user_password FROM tce_users WHERE user_id=' . $id),
+            'user_password must be preserved',
+        );
 
         $this->deleteUserByName($newName);
         $this->deleteUserByName($name);
@@ -376,7 +438,13 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         $this->deleteUserByName($name);
         $this->dbExec(
             'INSERT INTO tce_users (user_regdate,user_ip,user_name,user_password,user_level,user_otpkey) '
-            . "VALUES ('2020-01-01 00:00:00','1.2.3.4','" . $name . "','" . $hash . "',1,'" . $otpkey . "')"
+            . "VALUES ('2020-01-01 00:00:00','1.2.3.4','"
+            . $name
+            . "','"
+            . $hash
+            . "',1,'"
+            . $otpkey
+            . "')",
         );
 
         return $this->userIdByName($name);
@@ -393,7 +461,11 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         $cookies = $this->login();
         [$status, $body] = $this->http('GET', '/admin/code/tce_edit_user.php?user_id=' . $id, $cookies);
         $this->assertSame(200, $status);
-        $this->assertStringNotContainsString('name="user_password"', $body, 'the password hash must not be sent to the browser');
+        $this->assertStringNotContainsString(
+            'name="user_password"',
+            $body,
+            'the password hash must not be sent to the browser',
+        );
         $token = self::extractCsrfToken($body);
         $this->assertNotNull($token);
 
@@ -475,7 +547,10 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         [$status] = $this->postUserUpdate($id, $name, ['user_otpkey' => ' jbsw y3dp ehpk 3pxp ']);
         $this->assertSame(200, $status);
 
-        $this->assertSame('JBSWY3DPEHPK3PXP', $this->dbScalar('SELECT user_otpkey FROM tce_users WHERE user_id=' . $id));
+        $this->assertSame(
+            'JBSWY3DPEHPK3PXP',
+            $this->dbScalar('SELECT user_otpkey FROM tce_users WHERE user_id=' . $id),
+        );
         $this->assertSame($hash, $this->dbScalar('SELECT user_password FROM tce_users WHERE user_id=' . $id));
 
         $this->deleteUserByName($name);
@@ -532,7 +607,10 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         [$status] = $this->postUserUpdate($id, $name, ['user_firstname' => 'Rejected', 'user_otpkey' => 'abc!']);
         $this->assertSame(200, $status);
 
-        $this->assertNotSame('Rejected', $this->dbScalarOrNull('SELECT user_firstname FROM tce_users WHERE user_id=' . $id));
+        $this->assertNotSame(
+            'Rejected',
+            $this->dbScalarOrNull('SELECT user_firstname FROM tce_users WHERE user_id=' . $id),
+        );
         $this->assertSame($otp, $this->dbScalar('SELECT user_otpkey FROM tce_users WHERE user_id=' . $id));
         $this->assertSame($hash, $this->dbScalar('SELECT user_password FROM tce_users WHERE user_id=' . $id));
 
@@ -582,7 +660,11 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         $this->assertSame(200, $status, 'the add-test submission should be accepted');
 
         $id = (int) ($this->dbScalar("SELECT test_id FROM tce_tests WHERE test_name='" . $name . "'") ?? '0');
-        $this->assertGreaterThan(0, $id, 'edit_test add must create the test (converted form fields read from $_REQUEST)');
+        $this->assertGreaterThan(
+            0,
+            $id,
+            'edit_test add must create the test (converted form fields read from $_REQUEST)',
+        );
 
         $this->dbExec('DELETE FROM tce_tests WHERE test_id=' . $id);
     }
@@ -601,8 +683,12 @@ final class AdminControllerHttpTest extends AppHttpTestCase
 
         $hash = password_hash('x', PASSWORD_DEFAULT);
         $this->dbExec(
-            "INSERT INTO tce_users (user_regdate,user_ip,user_name,user_password,user_level) "
-            . "VALUES ('2020-01-01 00:00:00','0.0.0.0','" . $userName . "','" . $hash . "',1)"
+            'INSERT INTO tce_users (user_regdate,user_ip,user_name,user_password,user_level) '
+            . "VALUES ('2020-01-01 00:00:00','0.0.0.0','"
+            . $userName
+            . "','"
+            . $hash
+            . "',1)",
         );
         $userId = $this->userIdByName($userName);
         $this->assertGreaterThan(0, $userId);
@@ -622,7 +708,7 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         $this->assertSame(200, $status);
         $this->assertTrue(
             $this->userInGroup($userId, $groupId),
-            'addgroup must read the userid<N> selection ($_POST[$keyname]) and the self-ref $new_group_id'
+            'addgroup must read the userid<N> selection ($_POST[$keyname]) and the self-ref $new_group_id',
         );
 
         $this->deleteUserByName($userName);
@@ -641,18 +727,28 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         // A real test row is required (testuser_test_id has a FK to tce_tests); none are seeded.
         // Owned by admin so the results page is authorized to render.
         $this->dbExec(
-            "INSERT INTO tce_tests (test_name,test_description,test_user_id) VALUES ('itest_res_test','d'," . $adminId . ')'
+            "INSERT INTO tce_tests (test_name,test_description,test_user_id) VALUES ('itest_res_test','d',"
+            . $adminId
+            . ')',
         );
         $testId = (int) ($this->dbScalar("SELECT test_id FROM tce_tests WHERE test_name='itest_res_test'") ?? '0');
         $this->assertGreaterThan(0, $testId);
 
         $this->dbExec(
-            "INSERT INTO tce_tests_users (testuser_test_id,testuser_user_id,testuser_creation_time) "
-            . 'VALUES (' . $testId . ',' . $adminId . ",'2020-01-01 00:00:00')"
+            'INSERT INTO tce_tests_users (testuser_test_id,testuser_user_id,testuser_creation_time) '
+            . 'VALUES ('
+            . $testId
+            . ','
+            . $adminId
+            . ",'2020-01-01 00:00:00')",
         );
-        $tid = (int) ($this->dbScalar(
-            'SELECT testuser_id FROM tce_tests_users WHERE testuser_test_id=' . $testId . ' ORDER BY testuser_id DESC'
-        ) ?? '0');
+        $tid = (int) (
+            $this->dbScalar(
+                'SELECT testuser_id FROM tce_tests_users WHERE testuser_test_id='
+                . $testId
+                . ' ORDER BY testuser_id DESC',
+            ) ?? '0'
+        );
         $this->assertGreaterThan(0, $tid);
 
         // CSRF token is entry-script-bound: fetch it from this controller's own results page.
@@ -671,7 +767,7 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         $this->assertSame(
             '0',
             $this->dbScalar('SELECT COUNT(*) FROM tce_tests_users WHERE testuser_id=' . $tid),
-            'delete must read $itemcount and the testuserid<N> selection'
+            'delete must read $itemcount and the testuserid<N> selection',
         );
     }
 
@@ -732,7 +828,10 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         $name = 'itest_grp_nocsrf';
 
         foreach ([[], ['csrf_token' => 'invalid']] as $token) {
-            [$status, $body] = $this->http('POST', '/admin/code/tce_edit_group.php', $cookies, ['add' => '1', 'group_name' => $name] + $token);
+            [$status, $body] = $this->http('POST', '/admin/code/tce_edit_group.php', $cookies, [
+                'add' => '1',
+                'group_name' => $name,
+            ] + $token);
             $this->assertSame(403, $status);
             $this->assertStringNotContainsString('form_groupeditor', $body, 'the page must stop at the CSRF check');
             $this->assertSame(0, $this->groupIdByName($name), 'the group must not be created without a valid token');
@@ -778,7 +877,10 @@ final class AdminControllerHttpTest extends AppHttpTestCase
             'csrf_token' => $token,
         ]);
         $this->assertSame(200, $status);
-        $this->assertNull(self::headerValue($headers, 'Content-Disposition'), 'the backup must not be downloaded without the password');
+        $this->assertNull(
+            self::headerValue($headers, 'Content-Disposition'),
+            'the backup must not be downloaded without the password',
+        );
         $this->assertStringContainsString('form_editor', $body);
 
         [$status, , , $headers] = $this->http('POST', '/admin/code/tce_edit_backup.php', $cookies, [
@@ -850,7 +952,11 @@ final class AdminControllerHttpTest extends AppHttpTestCase
 
         [$status, $body] = $this->http(
             'GET',
-            '/admin/code/tce_filemanager.php?d=' . urlencode(self::APP_CACHE) . '&f=' . urlencode(self::APP_CACHE . $filename) . '&v=0',
+            '/admin/code/tce_filemanager.php?d='
+            . urlencode(self::APP_CACHE)
+            . '&f='
+            . urlencode(self::APP_CACHE . $filename)
+            . '&v=0',
             $cookies,
         );
         $this->assertSame(200, $status);
@@ -868,7 +974,11 @@ final class AdminControllerHttpTest extends AppHttpTestCase
             'csrf_token' => $this->tokenFor('/admin/code/tce_filemanager.php', $cookies),
         ]);
 
-        [, $body] = $this->http('GET', '/admin/code/tce_filemanager.php?d=' . urlencode(self::APP_CACHE) . '&v=1', $cookies);
+        [, $body] = $this->http(
+            'GET',
+            '/admin/code/tce_filemanager.php?d=' . urlencode(self::APP_CACHE) . '&v=1',
+            $cookies,
+        );
         $this->assertStringNotContainsString($marker, $body, 'the directory must not be created');
     }
 
@@ -879,7 +989,11 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         [$status] = $this->httpMultipart(
             '/admin/code/tce_import_users.php',
             $cookies,
-            ['upload' => '1', 'file_type' => '2', 'csrf_token' => $this->tokenFor('/admin/code/tce_import_users.php', $cookies)],
+            [
+                'upload' => '1',
+                'file_type' => '2',
+                'csrf_token' => $this->tokenFor('/admin/code/tce_import_users.php', $cookies),
+            ],
             ['userfile' => [$filename, "header\n"]],
         );
         $this->assertSame(200, $status);

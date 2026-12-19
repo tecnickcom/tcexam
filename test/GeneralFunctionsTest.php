@@ -26,7 +26,7 @@ final class GeneralFunctionsTest extends TestCase
     {
         $this->assertTrue(\F_getBoolean(true));
         $this->assertFalse(\F_getBoolean(false));
-        $this->assertTrue(\F_getBoolean('t'));    // PostgreSQL boolean text
+        $this->assertTrue(\F_getBoolean('t')); // PostgreSQL boolean text
         $this->assertTrue(\F_getBoolean('true'));
         $this->assertTrue(\F_getBoolean('1'));
         $this->assertFalse(\F_getBoolean('f'));
@@ -80,9 +80,9 @@ final class GeneralFunctionsTest extends TestCase
 
     public function testFormatPercentage(): void
     {
-        $this->assertSame('(&nbsp;50%)', \F_formatPercentage(0.5));       // ratio 0..1, space-padded
+        $this->assertSame('(&nbsp;50%)', \F_formatPercentage(0.5)); // ratio 0..1, space-padded
         $this->assertSame('(&nbsp;50%)', \F_formatPercentage(50, false)); // percentage 0..100
-        $this->assertSame('(100%)', \F_formatPercentage(1.0));            // 3 digits => no padding
+        $this->assertSame('(100%)', \F_formatPercentage(1.0)); // 3 digits => no padding
     }
 
     public function testFormatPdfAndXmlPercentage(): void
@@ -146,7 +146,7 @@ final class GeneralFunctionsTest extends TestCase
 
     public function testBcdechex(): void
     {
-        if (! \extension_loaded('bcmath')) {
+        if (!\extension_loaded('bcmath')) {
             $this->markTestSkipped('bcmath extension not available');
         }
 
