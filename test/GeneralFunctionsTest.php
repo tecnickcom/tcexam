@@ -61,6 +61,8 @@ final class GeneralFunctionsTest extends TestCase
         $this->assertSame('a&lt;b&gt; &amp; c', $xml);
         $this->assertSame($text, \F_xml_to_text($xml));
         $this->assertSame('', \F_text_to_xml(''));
+        $this->assertSame('0', \F_text_to_xml('0'));
+        $this->assertSame('0', \F_xml_to_text('0'));
     }
 
     public function testTextTsvRoundTrip(): void
@@ -69,6 +71,10 @@ final class GeneralFunctionsTest extends TestCase
         $tsv = \F_text_to_tsv($text);
         $this->assertSame('col1\tcol2\nrow2', $tsv); // tab/newline escaped to literal sequences
         $this->assertSame($text, \F_tsv_to_text($tsv));
+        $this->assertSame('0', \F_text_to_tsv('0'));
+        $this->assertSame('0', \F_tsv_to_text('0'));
+        $this->assertSame('', \F_text_to_tsv(null));
+        $this->assertSame('', \F_tsv_to_text(null));
     }
 
     public function testFormatFloat(): void
