@@ -325,6 +325,11 @@ function F_TSVQuestionImporter($tsvfile)
                         break;
                     }
 
+                    if (!isset($qtype[$qdata[4]])) {
+                        F_print_error('ERROR', 'Unknown question type: ' . (string) $qdata[4]);
+                        break;
+                    }
+
                     $question_enabled = (int) $qdata[1];
                     $question_description = F_escape_sql($db, F_tsv_to_text($qdata[2]), false);
                     $question_explanation = F_empty_to_null(F_tsv_to_text($qdata[3]));
@@ -385,7 +390,7 @@ function F_TSVQuestionImporter($tsvfile)
 
                         if ($stop == 0) {
                             F_print_error('ERROR', 'Unable to get unique question ID');
-                            return;
+                            break;
                         }
                     }
 
@@ -447,6 +452,7 @@ function F_TSVQuestionImporter($tsvfile)
 					)';
                     if (!($r = F_db_query($sql, $db))) {
                         F_display_db_error(false);
+                        F_db_query('ROLLBACK', $db);
                     } else {
                         // get new question ID
                         $current_question_id = F_db_insert_id($db, K_TABLE_QUESTIONS, 'question_id');
@@ -457,11 +463,11 @@ function F_TSVQuestionImporter($tsvfile)
                                 $strkeylimit,
                             )));
                         }
-                    }
 
-                    $sql = 'COMMIT';
-                    if (!($r = F_db_query($sql, $db))) {
-                        F_display_db_error();
+                        $sql = 'COMMIT';
+                        if (!($r = F_db_query($sql, $db))) {
+                            F_display_db_error();
+                        }
                     }
 
                     break;
@@ -470,7 +476,8 @@ function F_TSVQuestionImporter($tsvfile)
                 { // ANSWER
                     $current_answer_id = 0;
                     if ($current_module_id === 0 || $current_subject_id === 0 || $current_question_id === 0) {
-                        return;
+                        // rows of a skipped module, topic or question
+                        break;
                     }
 
                     if (!isset($qdata[4])) {
@@ -549,11 +556,10 @@ function F_TSVQuestionImporter($tsvfile)
                             } else {
                                 // get new answer ID
                                 $current_answer_id = F_db_insert_id($db, K_TABLE_ANSWERS, 'answer_id');
-                            }
-
-                            $sql = 'COMMIT';
-                            if (!($r = F_db_query($sql, $db))) {
-                                F_display_db_error();
+                                $sql = 'COMMIT';
+                                if (!($r = F_db_query($sql, $db))) {
+                                    F_display_db_error();
+                                }
                             }
                         }
                     } else {

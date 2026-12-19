@@ -1000,4 +1000,105 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         [$status] = $this->http('GET', '/cache/' . $filename);
         $this->assertSame(404, $status, 'import files must not be stored in the public cache');
     }
+
+    public function testTsvQuestionImportSkipsUnknownQuestionTypeAndContinues(): void
+    {
+        $body = $this->importWithInvalidQuestion("Q\t1\tq unknown type\t\tX\t1\t0\t0\t0\t0\t0\n");
+        $this->assertStringContainsString('Unknown question type: X', $body);
+    }
+
+    public function testTsvQuestionImportSkipsFailedQuestionInsertAndContinues(): void
+    {
+        if (
+            (string) getenv('TCEXAM_DB_TYPE') !== 'POSTGRESQL'
+            && !str_contains((string) $this->dbScalar('SELECT @@GLOBAL.sql_mode'), 'STRICT_')
+        ) {
+            $this->markTestSkipped('An out-of-range value fails the insert only in MySQL strict SQL mode.');
+        }
+
+        // question_difficulty is a SMALLINT column
+        $this->importWithInvalidQuestion("Q\t1\tq out of range difficulty\t\tS\t99999\t0\t0\t0\t0\t0\n");
+    }
+
+    /**
+     * Upload a TSV file through the question importer and return the response body.
+     *
+     * @param array<string,string> $cookies Session cookies.
+     */
+    private function importQuestionsTsv(array $cookies, string $tsv): string
+    {
+        [$status, $body] = $this->httpMultipart(
+            '/admin/code/tce_import_questions.php',
+            $cookies,
+            [
+                'upload' => '1',
+                'type' => '2',
+                'csrf_token' => $this->tokenFor('/admin/code/tce_import_questions.php', $cookies),
+            ],
+            ['userfile' => ['itest_' . uniqid() . '.tsv', $tsv]],
+        );
+        $this->assertSame(200, $status);
+
+        return $body;
+    }
+
+    /**
+     * Import a module whose first question row is invalid, followed by a valid question.
+     * Asserts that only the valid question and its answer are imported; returns the response body.
+     */
+    private function importWithInvalidQuestion(string $invalidQuestionRow): string
+    {
+        $cookies = $this->login();
+        $module = 'itest_tsvskip_' . uniqid();
+        $tsv =
+            "M\t1\t"
+            . $module
+            . "\n"
+            . "S\t1\tsubject\tdescription\n"
+            . $invalidQuestionRow
+            . "A\t1\ta of invalid question\t\t1\t0\t\n"
+            . "Q\t1\tq valid\t\tS\t1\t0\t0\t0\t0\t0\n"
+            . "A\t1\ta valid\t\t1\t0\t\n";
+        try {
+            $body = $this->importQuestionsTsv($cookies, $tsv);
+            $mid = $this->moduleIdByName($module);
+            $this->assertGreaterThan(0, $mid, 'the module must be imported');
+            $this->assertSame(
+                1,
+                $this->countRows('SELECT COUNT(*) FROM tce_questions, tce_subjects WHERE question_subject_id=subject_id AND subject_module_id='
+                . $mid),
+                'only the valid question must be imported',
+            );
+            $this->assertSame(1, $this->countRows(
+                'SELECT COUNT(*) FROM tce_questions, tce_subjects WHERE question_subject_id=subject_id AND subject_module_id='
+                . $mid
+                . " AND question_description='q valid'",
+            ));
+            $this->assertSame(
+                1,
+                $this->countRows(
+                    'SELECT COUNT(*) FROM tce_answers, tce_questions, tce_subjects WHERE answer_question_id=question_id'
+                    . ' AND question_subject_id=subject_id AND subject_module_id='
+                    . $mid,
+                ),
+                'only the answer of the valid question must be imported',
+            );
+        } finally {
+            $this->dbExec("DELETE FROM tce_modules WHERE module_name='" . $module . "'");
+        }
+
+        return $body;
+    }
+
+    /** Return the id of the module with the given name, or 0 if absent. */
+    private function moduleIdByName(string $name): int
+    {
+        return (int) ($this->dbScalar("SELECT module_id FROM tce_modules WHERE module_name='" . $name . "'") ?? '0');
+    }
+
+    /** Return the integer result of a COUNT query. */
+    private function countRows(string $sql): int
+    {
+        return (int) ($this->dbScalar($sql) ?? '0');
+    }
 }
