@@ -147,8 +147,8 @@ if (isset($_POST['forceinstall']) AND ($_POST['forceinstall'] == 1)) {
 		) {
 			$start_installation = TRUE;
 			// replace backslashes on paths
-			$_REQUEST['path_tcexam'] = str_replace('\\', '/', stripslashes($_REQUEST['path_tcexam']));
-			$_REQUEST['path_main'] = str_replace('\\', '/', stripslashes($_REQUEST['path_main']));
+			$_REQUEST['path_tcexam'] = str_replace('\\', '/', $_REQUEST['path_tcexam']);
+			$_REQUEST['path_main'] = str_replace('\\', '/', $_REQUEST['path_main']);
 		} else {
 			echo '<p style="color:#CC0000"><b>ERROR:</b> Some fields are missing. Please fill all form fields with the right values.</p>';
 		}
