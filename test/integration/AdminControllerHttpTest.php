@@ -1101,6 +1101,19 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         }
     }
 
+    public function testTcecodePreviewKeepsBackslashAndPercentSequences(): void
+    {
+        $cookies = $this->login();
+        $text = 'itestpreview a\\b 50%41 1+1';
+        [$status, $body] = $this->http(
+            'GET',
+            '/admin/code/tce_preview_tcecode.php?tcexamcode=' . rawurlencode($text),
+            $cookies,
+        );
+        $this->assertSame(200, $status);
+        $this->assertStringContainsString('itestpreview a\\b 50%41 1+1', $body);
+    }
+
     public function testTsvQuestionImportSkipsRowsOfInvalidParentsAndContinues(): void
     {
         $cookies = $this->login();

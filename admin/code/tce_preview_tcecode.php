@@ -29,9 +29,7 @@ require_once '../../shared/code/tce_functions_form.php';
 require_once '../code/tce_page_header_popup.php';
 
 require_once '../../shared/code/tce_functions_tcecode.php';
-$tcexamcode = str_replace('+', '~#PLUS#~', $_REQUEST['tcexamcode']);
-$tcexamcode = stripslashes(urldecode($tcexamcode));
-$tcexamcode = str_replace('~#PLUS#~', '+', $tcexamcode);
+$tcexamcode = isset($_REQUEST['tcexamcode']) && is_string($_REQUEST['tcexamcode']) ? $_REQUEST['tcexamcode'] : '';
 echo F_decode_tcecode($tcexamcode);
 
 echo '<hr />' . K_NEWLINE;
