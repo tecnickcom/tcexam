@@ -141,7 +141,7 @@ function F_db_num_rows($result)
  * @param $link_identifier (resource) database link identifier.
  * @param $tablename (string) Table name.
  * @param $fieldname (string) Field name (column name).
- * @return int ID generated from the last INSERT operation.
+ * @return int ID generated from the last INSERT operation, or 0 on failure.
  */
 function F_db_insert_id($link_identifier, $tablename = '', $fieldname = '')
 {
@@ -151,7 +151,7 @@ function F_db_insert_id($link_identifier, $tablename = '', $fieldname = '')
             "SELECT CURRVAL('" . $tablename . '_' . $fieldname . "_seq')",
         )) && ($m = pg_fetch_row($r, 0))
     ) {
-        return $m[0];
+        return (int) $m[0];
     }
 
     return 0;
