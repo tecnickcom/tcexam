@@ -30,10 +30,6 @@ function F_install_database($db_type, $db_host, $db_port, $db_user, $db_password
 	define ('K_DATABASE_TYPE', $db_type); // database type (for Database Abstraction Layer)
 	// Load the Database Abstraction Layer for selected DATABASE type
 	switch (K_DATABASE_TYPE) {
-		case 'ORACLE': {
-			require_once('../shared/code/tce_db_dal_oracle.php');
-			break;
-		}
 		case 'POSTGRESQL': {
 			require_once('../shared/code/tce_db_dal_postgresql.php');
 			break;
@@ -139,7 +135,6 @@ function F_execute_sql_queries($db, $sql_file, $search, $replace, $progress_log)
 
 /**
  * Create new database. Existing database will be dropped.
- * Oracle databases must be created manually (create the tcexam user and set the database name equal to user name)
  * @param string $host Database server path. It can also include a port number. e.g. "hostname:port" or a path to a local socket e.g. ":/path/to/socket" for the localhost. Note: Whenever you specify "localhost" or "localhost:port" as server, the MySQL client library will override this and try to connect to a local socket (named pipe on Windows). If you want to use TCP/IP, use "127.0.0.1" instead of "localhost". If the MySQL client library tries to connect to the wrong local socket, you should set the correct path as mysql.default_host in your PHP configuration and leave the server field blank.
  * @param string $dbtype database type ('MYSQL' or 'POSTGREQL')
  * @param string $host database host
@@ -156,59 +151,28 @@ function F_create_database($dbtype, $host, $port, $user, $password, $database, $
 	// open default connection
 	if ($drop OR $create) {
 		if ($db = @F_db_connect($host, $port, $user, $password)) {
-			if ($dbtype == 'ORACLE') {
-				if ($drop) {
-					$table_prefix = strtoupper($table_prefix);
-					// DROP sequences
-					$sql = 'select \'DROP SEQUENCE \'||sequence_name||\'\' from user_sequences where sequence_name like \''.$table_prefix.'%\'';
-					if($r = @F_db_query($sql, $db)) {
-						while($m = @F_db_fetch_array($r)) {
-							@F_db_query($m[0], $db);
-						}
-					}
-					// DROP triggers
-					$sql = 'select \'DROP TRIGGER \'||trigger_name||\'\' from user_triggers where trigger_name like \''.$table_prefix.'%\'';
-					if($r = @F_db_query($sql, $db)) {
-						while($m = @F_db_fetch_array($r)) {
-							@F_db_query($m[0], $db);
-						}
-					}
-					// DROP tables
-					$sql = 'select \'DROP TABLE \'||table_name||\' CASCADE CONSTRAINTS\' from user_tables where table_name like \''.$table_prefix.'%\'';
-					if($r = @F_db_query($sql, $db)) {
-						while($m = @F_db_fetch_array($r)) {
-							@F_db_query($m[0], $db);
-						}
-					}
-				} else {
-					echo '<span style="color:#000080">[SKIP DROP]</span> ';
-				}
-				// Note: Oracle Database automatically creates a schema when you create a user,
-				//       so you have to create a tcexam user before calling this.
+			if ($drop) {
+				// DROP existing database (if exist)
+				@F_db_query('DROP DATABASE '.$database.'', $db);
 			} else {
-				if ($drop) {
-					// DROP existing database (if exist)
-					@F_db_query('DROP DATABASE '.$database.'', $db);
-				} else {
-					echo '<span style="color:#000080">[SKIP DROP]</span> ';
+				echo '<span style="color:#000080">[SKIP DROP]</span> ';
+			}
+			if($create) {
+				// create database
+				$sql = 'CREATE DATABASE '.$database.'';
+				if ($dbtype == 'MYSQL') {
+					$sql .= ' CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci';
+				} elseif ($dbtype == 'POSTGRESQL') {
+					$sql .= ' ENCODING=\'UNICODE\'';
 				}
-				if($create) {
-					// create database
-					$sql = 'CREATE DATABASE '.$database.'';
-					if ($dbtype == 'MYSQL') {
-						$sql .= ' CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci';
-					} elseif ($dbtype == 'POSTGRESQL') {
-						$sql .= ' ENCODING=\'UNICODE\'';
-					}
-					if(!$r = @F_db_query($sql, $db)) {
-						// Not fatal: the database may already exist, or the user may lack the global
-						// CREATE privilege while still owning a pre-created database (typical on managed,
-						// hosted and Docker setups). Warn and fall through to connect to it below.
-						echo '<span style="color:#ff8000">[WARNING: could not create database, will try to use an existing one] '.F_db_error($db).'</span> ';
-					}
-				} else {
-					echo '<span style="color:#000080">[SKIP CREATE]</span> ';
+				if(!$r = @F_db_query($sql, $db)) {
+					// Not fatal: the database may already exist, or the user may lack the global
+					// CREATE privilege while still owning a pre-created database (typical on managed,
+					// hosted and Docker setups). Warn and fall through to connect to it below.
+					echo '<span style="color:#ff8000">[WARNING: could not create database, will try to use an existing one] '.F_db_error($db).'</span> ';
 				}
+			} else {
+				echo '<span style="color:#000080">[SKIP CREATE]</span> ';
 			}
 			@F_db_close($db);
 		} else {

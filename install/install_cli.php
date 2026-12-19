@@ -20,9 +20,9 @@
 //
 //   Settings are read from these environment variables (defaults in brackets):
 //
-//     TCEXAM_DB_TYPE        MYSQL | POSTGRESQL | ORACLE                   [MYSQL]
+//     TCEXAM_DB_TYPE        MYSQL | POSTGRESQL                            [MYSQL]
 //     TCEXAM_DB_HOST        database host                                [localhost]
-//     TCEXAM_DB_PORT        database port            [3306 / 5432 / 1521 by type]
+//     TCEXAM_DB_PORT        database port                   [3306 / 5432 by type]
 //     TCEXAM_DB_NAME        database name                                [tcexam]
 //     TCEXAM_DB_USER        database user                                [root]
 //     TCEXAM_DB_PASSWORD    database password                            ['']
@@ -88,7 +88,7 @@ function F_cli_err($msg) {
 
 // --- collect settings from the environment -----------------------------------------------------
 $db_type = strtoupper(F_cli_env('TCEXAM_DB_TYPE', 'MYSQL'));
-$valid_types = array('MYSQL', 'POSTGRESQL', 'ORACLE');
+$valid_types = array('MYSQL', 'POSTGRESQL');
 if (!in_array($db_type, $valid_types, true)) {
     F_cli_err('unsupported TCEXAM_DB_TYPE "'.$db_type.'" (expected one of: '.implode(', ', $valid_types).')');
     exit(2);
@@ -96,7 +96,6 @@ if (!in_array($db_type, $valid_types, true)) {
 
 switch ($db_type) {
     case 'POSTGRESQL': $default_port = '5432'; break;
-    case 'ORACLE':     $default_port = '1521'; break;
     default:           $default_port = '3306';
 }
 
@@ -143,7 +142,6 @@ if (!defined('K_DATABASE_TYPE')) {
     define('K_DATABASE_TYPE', $db_type);
 }
 switch (K_DATABASE_TYPE) {
-    case 'ORACLE':          require_once('../shared/code/tce_db_dal_oracle.php'); break;
     case 'POSTGRESQL':      require_once('../shared/code/tce_db_dal_postgresql.php'); break;
     default:                require_once('../shared/code/tce_db_dal_mysqli.php');
 }
