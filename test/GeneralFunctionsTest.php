@@ -163,4 +163,34 @@ final class GeneralFunctionsTest extends TestCase
         $this->assertSame([], \F_normalize_id_list(null));
         $this->assertSame([], \F_normalize_id_list([]));
     }
+
+    public function testZeroToNull(): void
+    {
+        $this->assertSame('3', \F_zero_to_null(3));
+        $this->assertSame('3', \F_zero_to_null('3'));
+        $this->assertSame('3', \F_zero_to_null(' 3 '));
+        $this->assertSame('4', \F_zero_to_null('+4'));
+        $this->assertSame('7', \F_zero_to_null('007'));
+        $this->assertSame((string) PHP_INT_MAX, \F_zero_to_null((string) PHP_INT_MAX));
+        $this->assertSame((string) PHP_INT_MAX, \F_zero_to_null('000' . PHP_INT_MAX));
+        $this->assertSame('NULL', \F_zero_to_null('9223372036854775808'));
+        $this->assertSame('NULL', \F_zero_to_null('000'));
+        $this->assertSame('NULL', \F_zero_to_null('+'));
+        $this->assertSame('NULL', \F_zero_to_null(''));
+        $this->assertSame('NULL', \F_zero_to_null(' '));
+        $this->assertSame('NULL', \F_zero_to_null('abc'));
+        $this->assertSame('NULL', \F_zero_to_null('1abc'));
+        $this->assertSame('NULL', \F_zero_to_null('1 OR 1=1'));
+        $this->assertSame('NULL', \F_zero_to_null('0'));
+        $this->assertSame('NULL', \F_zero_to_null(0));
+        $this->assertSame('NULL', \F_zero_to_null(-2));
+        $this->assertSame('NULL', \F_zero_to_null('-2'));
+        $this->assertSame('NULL', \F_zero_to_null('1.5'));
+        $this->assertSame('NULL', \F_zero_to_null('1e3'));
+        $this->assertSame('NULL', \F_zero_to_null(1.5));
+        $this->assertSame('NULL', \F_zero_to_null(null));
+        $this->assertSame('NULL', \F_zero_to_null(true));
+        $this->assertSame('NULL', \F_zero_to_null(false));
+        $this->assertSame('NULL', \F_zero_to_null(['3']));
+    }
 }

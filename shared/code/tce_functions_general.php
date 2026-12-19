@@ -80,20 +80,22 @@ function F_empty_to_null($str)
 }
 
 /**
- * Prepare field value for SQL query.<br>
- * Returns the num if different from zero, NULL otherwise.
- * @param $num (string) string to check.
- * @return string $num if != 0, NULL otherwise
+ * Prepare integer field value for SQL query.<br>
+ * Accepts an int, or a string of decimal digits with an optional leading plus sign and surrounding whitespace.
+ * Strings above PHP_INT_MAX are treated as zero.
+ * @param $num (mixed) value to convert.
+ * @return string the value as decimal digits if it is a positive integer, NULL otherwise
  */
-function F_zero_to_null($num)
+function F_zero_to_null(mixed $num): string
 {
-    global $db;
-    require_once '../../shared/code/tce_db_dal.php';
-    if ($num == 0) {
-        return 'NULL';
+    $int = 0;
+    if (is_int($num)) {
+        $int = $num;
+    } elseif (is_string($num) && preg_match('/^\+?[0-9]+$/D', trim($num)) === 1) {
+        $int = (int) filter_var(ltrim(trim($num), '+0'), FILTER_VALIDATE_INT, ['options' => ['default' => 0]]);
     }
 
-    return F_escape_sql($db, $num);
+    return $int > 0 ? (string) $int : 'NULL';
 }
 
 /**
