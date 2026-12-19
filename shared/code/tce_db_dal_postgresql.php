@@ -31,7 +31,7 @@
  * @param $username (string) Name of the user that owns the server process.
  * @param $password (string) Password of the user that owns the server process.
  * @param $database (string) Database name.
- * @return PostgreSQL link identifier on success, or FALSE on failure.
+ * @return \PgSql\Connection|false PostgreSQL link identifier on success, or FALSE on failure.
  */
 function F_db_connect(
     $host = 'localhost',
@@ -84,7 +84,7 @@ function F_db_error($link_identifier = null)
  * NOTE: Convert MySQL RAND() function to PostgreSQL RANDOM() on ORDER BY clause of selection queries.
  * @param $query (string) The query tosend. The query string should not end with a semicolon.
  * @param $link_identifier (resource) database link identifier.
- * @return false in case of error, TRUE or resource-identifier in case of success.
+ * @return \PgSql\Result|false result on success, FALSE on error.
  */
 function F_db_query($query, $link_identifier)
 {
@@ -97,7 +97,7 @@ function F_db_query($query, $link_identifier)
  * Fetch a result row as an associative and numeric array.
  * Note: This function sets NULL fields to PHP NULL value.
  * @param $result (resource) result resource to the query result.
- * @return Returns an array that corresponds to the fetched row, or FALSE if there are no more rows.
+ * @return array<int|string, mixed>|false array that corresponds to the fetched row, or FALSE if there are no more rows.
  */
 function F_db_fetch_array($result)
 {
@@ -108,7 +108,7 @@ function F_db_fetch_array($result)
  * Fetch a result row as an associative array.
  * Note: This function sets NULL fields to PHP NULL value.
  * @param $result (resource) result resource to the query result.
- * @return Returns an array that corresponds to the fetched row, or FALSE if there are no more rows.
+ * @return array<int|string, mixed>|false array that corresponds to the fetched row, or FALSE if there are no more rows.
  */
 function F_db_fetch_assoc($result)
 {
@@ -119,7 +119,7 @@ function F_db_fetch_assoc($result)
  * Returns number of rows (tuples) affected by the last INSERT, UPDATE or DELETE query associated with link_identifier.
  * @param $link_identifier (resource) database link identifier [UNUSED].
  * @param $result (resource) result resource to the query result.
- * @return Number of rows.
+ * @return int number of affected rows.
  */
 function F_db_affected_rows($link_identifier, $result)
 {
@@ -129,7 +129,7 @@ function F_db_affected_rows($link_identifier, $result)
 /**
  * Get number of rows in result.
  * @param $result (resource) result resource to the query result.
- * @return Number of affected rows.
+ * @return int number of rows.
  */
 function F_db_num_rows($result)
 {
@@ -159,7 +159,7 @@ function F_db_insert_id($link_identifier, $tablename = '', $fieldname = '')
 
 /**
  * Returns the SQL string to calculate the difference in seconds between to datetime fields.
- * @return SQL query string
+ * @return string SQL expression.
  */
 function F_db_datetime_diff_seconds($start_date_field, $end_date_field)
 {
