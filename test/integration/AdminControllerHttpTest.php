@@ -1379,6 +1379,60 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         }
     }
 
+    public function testTsvUserImportUsesExistingGroupWithQuote(): void
+    {
+        $cookies = $this->login();
+        $name = 'itest_tsvuser_' . uniqid();
+        $prefix = 'itest_grpq_' . uniqid();
+        $group = $prefix . " O'Neil";
+        $this->dbExec("INSERT INTO tce_user_groups (group_name) VALUES ('" . $prefix . " O''Neil')");
+        $tsv =
+            "header\n"
+            . "0\t"
+            . $name
+            . "\tpw-"
+            . uniqid()
+            . "\t\t\t\tfirst\tlast\t\t\t"
+            . $name
+            . "\t"
+            . $name
+            . "\t1\t\t\t"
+            . $group
+            . "\n";
+        try {
+            [$status] = $this->httpMultipart(
+                '/admin/code/tce_import_users.php',
+                $cookies,
+                [
+                    'upload' => '1',
+                    'file_type' => '2',
+                    'csrf_token' => $this->tokenFor('/admin/code/tce_import_users.php', $cookies),
+                ],
+                ['userfile' => ['itest_' . uniqid() . '.tsv', $tsv]],
+            );
+            $this->assertSame(200, $status);
+            $this->assertSame(
+                1,
+                $this->countRows("SELECT COUNT(*) FROM tce_user_groups WHERE group_name LIKE '" . $prefix . "%'"),
+                'the existing group must be used, not a new one',
+            );
+            $this->assertSame($group, $this->dbScalar(
+                'SELECT group_name FROM tce_user_groups, tce_usrgroups, tce_users WHERE group_id=usrgrp_group_id'
+                . " AND usrgrp_user_id=user_id AND user_name='"
+                . $name
+                . "'",
+            ));
+        } finally {
+            $this->dbExec(
+                "DELETE FROM tce_usrgroups WHERE usrgrp_user_id IN (SELECT user_id FROM tce_users WHERE user_name='"
+                . $name
+                . "')",
+            );
+            $this->dbExec("DELETE FROM tce_users WHERE user_name='" . $name . "'");
+            $this->dbExec("DELETE FROM tce_user_groups WHERE group_name LIKE '" . $prefix . "%'");
+        }
+    }
+
     /**
      * Upload a TSV file through the question importer and return the response body.
      *

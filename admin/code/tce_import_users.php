@@ -598,6 +598,30 @@ class XMLUserImporter
 } // END OF CLASS
 
 /**
+ * Return the IDs of the existing groups with the given names.
+ * @param list<string> $names group names
+ * @return list<mixed> group IDs
+ */
+function F_get_group_ids_by_name(array $names): array
+{
+    global $db;
+    $ids = [];
+    foreach ($names as $name) {
+        $sql =
+            'SELECT group_id FROM ' . K_TABLE_GROUPS . " WHERE group_name='" . F_escape_sql($db, $name) . "' LIMIT 1";
+        if ($r = F_db_query($sql, $db)) {
+            if ($m = F_db_fetch_array($r)) {
+                $ids[] = $m['group_id'];
+            }
+        } else {
+            F_display_db_error();
+        }
+    }
+
+    return $ids;
+}
+
+/**
  * Import users from TSV file (tab delimited text).
  * The format of TSV is the same obtained by exporting data from Users Selection Form.
  * @param $tsvfile (string) TSV (tab delimited text) file name
@@ -640,13 +664,16 @@ function F_import_tsv_users($tsvfile)
             $userdata[12] = min(max(0, $_SESSION['session_user_level'] - 1), $userdata[12]);
             // non-administrator can access only to his/her groups
             if (empty($userdata[15])) {
-                break;
+                continue;
             }
 
-            $usrgroups = explode(',', addslashes($userdata[15]));
+            $usrgroups = F_get_group_ids_by_name(explode(
+                ',',
+                (string) preg_replace("/[\r\n]+/", '', (string) $userdata[15]),
+            ));
             $common_groups = array_intersect(F_get_user_groups($_SESSION['session_user_id']), $usrgroups);
             if ($common_groups === []) {
-                break;
+                continue;
             }
         }
 
@@ -809,8 +836,8 @@ function F_import_tsv_users($tsvfile)
 
         // user's groups
         if (!empty($userdata[15])) {
-            $groups = preg_replace("/[\r\n]+/", '', $userdata[15]);
-            $groups = explode(',', addslashes($groups));
+            $groups = preg_replace("/[\r\n]+/", '', (string) $userdata[15]);
+            $groups = explode(',', (string) $groups);
             foreach ($groups as $key => $group_name) {
                 $group_name = F_escape_sql($db, $group_name);
                 // check if group already exist
