@@ -98,7 +98,7 @@ function F_check_required_fields($formfields)
                 $fieldname = htmlspecialchars($label, ENT_NOQUOTES, $l['a_meta_charset']);
             }
 
-            $missing_fields .= ', ' . stripslashes($fieldname);
+            $missing_fields .= ', ' . $fieldname;
         }
     }
 

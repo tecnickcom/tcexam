@@ -45,7 +45,6 @@ if (isset($_REQUEST['group_id'])) {
 }
 
 $group_name = $_REQUEST['group_name'] ?? '';
-$group_name_sl = stripslashes($group_name);
 $group_name_db = F_escape_sql($db, $group_name);
 
 // comma separated list of required fields
@@ -72,7 +71,7 @@ switch ($menu_mode) { // process submitted data
             echo '<input type="hidden" name="group_id" id="group_id" value="' . $group_id . '" />' . K_NEWLINE;
             echo
                 '<input type="hidden" name="group_name" id="group_name" value="'
-                    . htmlspecialchars((string) $group_name_sl, ENT_QUOTES, $l['a_meta_charset'])
+                    . htmlspecialchars((string) $group_name, ENT_QUOTES, $l['a_meta_charset'])
                     . '" />'
                     . K_NEWLINE;
             F_submit_button('forcedelete', $l['w_delete'], $l['h_delete']);
@@ -98,7 +97,7 @@ switch ($menu_mode) { // process submitted data
                     F_display_db_error(false);
                 } else {
                     $group_id = false;
-                    F_print_error('MESSAGE', '[' . $group_name_sl . '] ' . $l['m_group_deleted']);
+                    F_print_error('MESSAGE', '[' . $group_name . '] ' . $l['m_group_deleted']);
                 }
             }
 
@@ -139,7 +138,7 @@ switch ($menu_mode) { // process submitted data
                 if (!($r = F_db_query($sql, $db))) {
                     F_display_db_error(false);
                 } else {
-                    F_print_error('MESSAGE', '[' . $group_name_sl . '] ' . $l['m_group_updated']);
+                    F_print_error('MESSAGE', '[' . $group_name . '] ' . $l['m_group_updated']);
                 }
             }
 
@@ -193,7 +192,6 @@ switch ($menu_mode) { // process submitted data
     case 'clear':
         { // Clear form fields
             $group_name = '';
-            $group_name_sl = '';
             $group_name_db = '';
             break;
         }
@@ -209,7 +207,6 @@ if ($formstatus && $menu_mode != 'clear') {
     if (!isset($group_id) || $group_id === 0) {
         $group_id = 0;
         $group_name = '';
-        $group_name_sl = '';
         $group_name_db = '';
     } else {
         $sql = F_user_group_select_sql('group_id=' . $group_id) . ' LIMIT 1';
@@ -219,7 +216,6 @@ if ($formstatus && $menu_mode != 'clear') {
                 $group_name = $m['group_name'];
             } else {
                 $group_name = '';
-                $group_name_sl = '';
                 $group_name_db = '';
             }
         } else {

@@ -128,7 +128,7 @@ switch ($menu_mode) { // process submitted data
         <div>
         <input type="hidden" name="user_id" id="user_id" value="<?php echo $user_id; ?>" />
         <input type="hidden" name="user_name" id="user_name" value="<?php echo htmlspecialchars(
-            stripslashes((string) $user_name),
+            (string) $user_name,
             ENT_QUOTES,
             $l['a_meta_charset'],
         ); ?>" />
@@ -167,7 +167,7 @@ switch ($menu_mode) { // process submitted data
                         F_display_db_error(false);
                     } else {
                         $user_id = false;
-                        F_print_error('MESSAGE', '[' . stripslashes($user_name) . '] ' . $l['m_user_deleted']);
+                        F_print_error('MESSAGE', '[' . $user_name . '] ' . $l['m_user_deleted']);
                     }
                 }
             }
@@ -314,7 +314,7 @@ switch ($menu_mode) { // process submitted data
                 if (!($r = F_db_query($sql, $db))) {
                     F_display_db_error(false);
                 } else {
-                    F_print_error('MESSAGE', stripslashes($user_name) . ': ' . $l['m_user_updated']);
+                    F_print_error('MESSAGE', $user_name . ': ' . $l['m_user_updated']);
                 }
 
                 // remove old groups

@@ -86,7 +86,7 @@ switch ($menu_mode) { // process submitted data
                 echo '<div>' . K_NEWLINE;
                 echo
                     '<input type="hidden" name="backup_file" id="backup_file" value="'
-                        . stripslashes($backup_file)
+                        . htmlspecialchars($backup_file, ENT_QUOTES, $l['a_meta_charset'])
                         . '" />'
                         . K_NEWLINE;
                 if (F_has_current_user_password()) {
