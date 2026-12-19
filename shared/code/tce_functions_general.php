@@ -65,18 +65,19 @@ function F_normalize_id_list(mixed $value): array
 /**
  * Prepare field value for SQL query.<br>
  * Returns the quoted string if not empty, NULL otherwise.
- * @param $str (string) string to check.
+ * @param $str (string) string to check; NULL is treated as an empty string.
  * @return string $str quoted if not empty, NULL otherwise
  */
 function F_empty_to_null($str)
 {
-    global $db;
-    require_once '../../shared/code/tce_db_dal.php';
-    if (strlen($str) > 0) {
-        return "'" . F_escape_sql($db, $str) . "'";
+    $str = (string) $str;
+    if ($str === '') {
+        return 'NULL';
     }
 
-    return 'NULL';
+    global $db;
+    require_once '../../shared/code/tce_db_dal.php';
+    return "'" . F_escape_sql($db, $str) . "'";
 }
 
 /**

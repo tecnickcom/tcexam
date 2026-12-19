@@ -193,4 +193,10 @@ final class GeneralFunctionsTest extends TestCase
         $this->assertSame('NULL', \F_zero_to_null(false));
         $this->assertSame('NULL', \F_zero_to_null(['3']));
     }
+
+    public function testEmptyToNullForEmptyValues(): void
+    {
+        $this->assertSame('NULL', \F_empty_to_null(null));
+        $this->assertSame('NULL', \F_empty_to_null(''));
+    }
 }
