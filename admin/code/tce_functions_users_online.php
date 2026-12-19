@@ -84,18 +84,7 @@ function F_list_online_users($wherequery, $order_field, $orderdir, $firstrow, $r
         $sql = 'SELECT * FROM ' . K_TABLE_SESSIONS . ' ' . $wherequery . ' ORDER BY ' . $full_order_field . '';
     }
 
-    if (K_DATABASE_TYPE == 'ORACLE') {
-        $sql =
-            'SELECT * FROM ('
-            . $sql
-            . ') WHERE rownum BETWEEN '
-            . $firstrow
-            . ' AND '
-            . ($firstrow + $rowsperpage)
-            . '';
-    } else {
-        $sql .= ' LIMIT ' . $rowsperpage . ' OFFSET ' . $firstrow . '';
-    }
+    $sql .= ' LIMIT ' . $rowsperpage . ' OFFSET ' . $firstrow . '';
 
     echo '<div class="container">' . K_NEWLINE;
     echo '<table class="userselect">' . K_NEWLINE;

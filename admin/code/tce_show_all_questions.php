@@ -64,11 +64,7 @@ require_once 'tce_functions_questions.php';
 // set default values
 $wherequery = '';
 $order_field = 'question_enabled DESC, question_position,';
-if (K_DATABASE_TYPE == 'ORACLE') {
-    $order_field .= ' CAST(question_description as varchar2(100))';
-} else {
-    $order_field .= ' question_description';
-}
+$order_field .= ' question_description';
 
 if (!isset($orderdir)) {
     $orderdir = 0;
@@ -99,11 +95,7 @@ if (isset($changemodule) && $changemodule > 0 || isset($changecategory) && $chan
     $firstrow = 0;
     $orderdir = 0;
     $order_field = 'question_enabled DESC, question_position,';
-    if (K_DATABASE_TYPE == 'ORACLE') {
-        $order_field .= ' CAST(question_description as varchar2(100))';
-    } else {
-        $order_field .= ' question_description';
-    }
+    $order_field .= ' question_description';
 }
 
 if (isset($subject_module_id)) {
@@ -531,7 +523,6 @@ function F_show_select_questions(
             'question_fullscreen',
             'question_inline_answers',
             'question_auto_next',
-            'question_enabled DESC, question_position, CAST(question_description as varchar2(100))',
             'question_enabled DESC, question_position, question_description',
         ])
     ) {
@@ -562,18 +553,7 @@ function F_show_select_questions(
 		FROM ' . K_TABLE_QUESTIONS . '
 		' . $wherequery . '
 		ORDER BY ' . $full_order_field;
-    if (K_DATABASE_TYPE == 'ORACLE') {
-        $sql =
-            'SELECT * FROM ('
-            . $sql
-            . ') WHERE rownum BETWEEN '
-            . $firstrow
-            . ' AND '
-            . ($firstrow + $rowsperpage)
-            . '';
-    } else {
-        $sql .= ' LIMIT ' . $rowsperpage . ' OFFSET ' . $firstrow . '';
-    }
+    $sql .= ' LIMIT ' . $rowsperpage . ' OFFSET ' . $firstrow . '';
 
     if ($r = F_db_query($sql, $db)) {
         $questlist = '';

@@ -348,10 +348,7 @@ switch ($menu_mode) {
                 }
 
                 // check if alternate key is unique
-                if (K_DATABASE_TYPE == 'ORACLE') {
-                    $chksql =
-                        "dbms_lob.instr(question_description,'" . F_escape_sql($db, $question_description) . "',1,1)>0";
-                } elseif (K_DATABASE_TYPE === 'MYSQL' && K_MYSQL_QA_BIN_UNIQUITY) {
+                if (K_DATABASE_TYPE === 'MYSQL' && K_MYSQL_QA_BIN_UNIQUITY) {
                     $chksql =
                         "question_description='"
                         . F_escape_sql($db, $question_description)
@@ -501,10 +498,7 @@ switch ($menu_mode) {
         { // Add
             if ($formstatus = F_check_form_fields()) {
                 // check if alternate key is unique
-                if (K_DATABASE_TYPE == 'ORACLE') {
-                    $chksql =
-                        "dbms_lob.instr(question_description,'" . F_escape_sql($db, $question_description) . "',1,1)>0";
-                } elseif (K_DATABASE_TYPE === 'MYSQL' && K_MYSQL_QA_BIN_UNIQUITY) {
+                if (K_DATABASE_TYPE === 'MYSQL' && K_MYSQL_QA_BIN_UNIQUITY) {
                     $chksql =
                         "question_description='"
                         . F_escape_sql($db, $question_description)
@@ -858,11 +852,7 @@ $sql =
     . ' WHERE question_subject_id='
     . (int) $question_subject_id
     . ' ORDER BY question_enabled DESC, question_position,';
-if (K_DATABASE_TYPE == 'ORACLE') {
-    $sql .= 'CAST(question_description as varchar2(100))';
-} else {
-    $sql .= 'question_description';
-}
+$sql .= 'question_description';
 
 if ($r = F_db_query($sql, $db)) {
     $countitem = 1;

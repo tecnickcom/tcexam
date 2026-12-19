@@ -161,18 +161,7 @@ function F_show_select_user(
     }
 
     $sql = 'SELECT * FROM ' . K_TABLE_USERS . $wherequery . ' ORDER BY ' . $full_order_field;
-    if (K_DATABASE_TYPE == 'ORACLE') {
-        $sql =
-            'SELECT * FROM ('
-            . $sql
-            . ') WHERE rownum BETWEEN '
-            . $firstrow
-            . ' AND '
-            . ($firstrow + $rowsperpage)
-            . '';
-    } else {
-        $sql .= ' LIMIT ' . $rowsperpage . ' OFFSET ' . $firstrow . '';
-    }
+    $sql .= ' LIMIT ' . $rowsperpage . ' OFFSET ' . $firstrow . '';
 
     if ($r = F_db_query($sql, $db)) {
         if ($m = F_db_fetch_array($r)) {
@@ -564,18 +553,7 @@ function F_show_select_user_popup(
     }
 
     $sql = 'SELECT * FROM ' . K_TABLE_USERS . $wherequery . ' ORDER BY ' . $full_order_field;
-    if (K_DATABASE_TYPE == 'ORACLE') {
-        $sql =
-            'SELECT * FROM ('
-            . $sql
-            . ') WHERE rownum BETWEEN '
-            . $firstrow
-            . ' AND '
-            . ($firstrow + $rowsperpage)
-            . '';
-    } else {
-        $sql .= ' LIMIT ' . $rowsperpage . ' OFFSET ' . $firstrow . '';
-    }
+    $sql .= ' LIMIT ' . $rowsperpage . ' OFFSET ' . $firstrow . '';
 
     if ($r = F_db_query($sql, $db)) {
         if ($m = F_db_fetch_array($r)) {

@@ -397,11 +397,7 @@ for ($item = 1; $item <= $test_num; ++$item) {
                 $sqlq .= $sql_questions_order_by;
             }
 
-            if (K_DATABASE_TYPE == 'ORACLE') {
-                $sqlq = 'SELECT * FROM (' . $sqlq . ') WHERE rownum <= ' . $m['tsubset_quantity'];
-            } else {
-                $sqlq .= ' LIMIT ' . $m['tsubset_quantity'];
-            }
+            $sqlq .= ' LIMIT ' . $m['tsubset_quantity'];
 
             if ($rq = F_db_query($sqlq, $db)) {
                 while ($mq = F_db_fetch_array($rq)) {

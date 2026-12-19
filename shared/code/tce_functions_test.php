@@ -1027,11 +1027,7 @@ function F_selectAnswers(
     }
 
     if ($limit > 0) {
-        if (K_DATABASE_TYPE == 'ORACLE') {
-            $sql = 'SELECT * FROM (' . $sql . ') WHERE rownum <= ' . $limit . '';
-        } else {
-            $sql .= ' LIMIT ' . $limit . '';
-        }
+        $sql .= ' LIMIT ' . $limit . '';
     }
 
     if ($r = F_db_query($sql, $db)) {
@@ -1504,11 +1500,7 @@ function F_createTest($test_id, $user_id)
                     $sqlq .= $sql_questions_order_by;
                 }
 
-                if (K_DATABASE_TYPE == 'ORACLE') {
-                    $sqlq = 'SELECT * FROM (' . $sqlq . ') WHERE rownum <= ' . $m['tsubset_quantity'] . '';
-                } else {
-                    $sqlq .= ' LIMIT ' . $m['tsubset_quantity'] . '';
-                }
+                $sqlq .= ' LIMIT ' . $m['tsubset_quantity'] . '';
 
                 if ($rq = F_db_query($sqlq, $db)) {
                     while ($mq = F_db_fetch_array($rq)) {

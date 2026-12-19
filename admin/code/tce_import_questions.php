@@ -344,9 +344,7 @@ function F_TSVQuestionImporter($tsvfile)
                     $sql = 'SELECT question_id
 					FROM ' . K_TABLE_QUESTIONS . '
 					WHERE ';
-                    if (K_DATABASE_TYPE == 'ORACLE') {
-                        $sql .= "dbms_lob.instr(question_description,'" . $question_description . "',1,1)>0";
-                    } elseif (K_DATABASE_TYPE === 'MYSQL' && K_MYSQL_QA_BIN_UNIQUITY) {
+                    if (K_DATABASE_TYPE === 'MYSQL' && K_MYSQL_QA_BIN_UNIQUITY) {
                         $sql .=
                             "question_description='"
                             . $question_description
@@ -493,9 +491,7 @@ function F_TSVQuestionImporter($tsvfile)
                     $sql = 'SELECT answer_id
 					FROM ' . K_TABLE_ANSWERS . '
 					WHERE ';
-                    if (K_DATABASE_TYPE == 'ORACLE') {
-                        $sql .= "dbms_lob.instr(answer_description, '" . $answer_description . "',1,1)>0";
-                    } elseif (K_DATABASE_TYPE === 'MYSQL' && K_MYSQL_QA_BIN_UNIQUITY) {
+                    if (K_DATABASE_TYPE === 'MYSQL' && K_MYSQL_QA_BIN_UNIQUITY) {
                         $sql .=
                             "answer_description='" . $answer_description . "' COLLATE " . F_db_mysql_bin_collation();
                     } else {

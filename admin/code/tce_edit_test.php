@@ -438,11 +438,7 @@ switch ($menu_mode) {
                 }
 
                 $sqlq .= $sql_questions_position;
-                if (K_DATABASE_TYPE == 'ORACLE') {
-                    $sqlq = 'SELECT * FROM (' . $sqlq . ') WHERE rownum <= ' . $tsubset_quantity . '';
-                } else {
-                    $sqlq .= ' LIMIT ' . $tsubset_quantity . '';
-                }
+                $sqlq .= ' LIMIT ' . $tsubset_quantity . '';
 
                 $numofrows = 0;
                 if ($rq = F_db_query($sqlq, $db)) {
