@@ -276,6 +276,9 @@ below, note the following one-time changes.
 - Existing data is not changed. A value that was entered with a backslash before the update was
   stored without it, so it now matches only when typed without the backslash (for example a user
   name or group name). Re-enter LaTeX formulas and other text that lost their backslashes.
+- The TSV question export writes a backslash as `\\`, and the import reads `\\` as one backslash.
+  A TSV file created by an earlier version that contains two consecutive backslashes is imported
+  with one.
 
 ### Converting a MySQL database to utf8mb4
 

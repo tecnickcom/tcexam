@@ -82,6 +82,7 @@ final class GeneralFunctionsTest extends TestCase
         $this->assertSame('plain', \F_text_to_tsv_field('plain'));
         $this->assertSame('"""Yes"" is correct"', \F_text_to_tsv_field('"Yes" is correct'));
         $this->assertSame('', \F_text_to_tsv_field(null));
+        $this->assertSame('C:\\\\dir\\t', \F_text_to_tsv_field("C:\\dir\t"));
         $texts = [
             '"Yes" is correct',
             'a\"b',
@@ -91,7 +92,9 @@ final class GeneralFunctionsTest extends TestCase
             "tab\there",
             '0',
             'it\'s',
+            '[tex]\theta \neq \rho[/tex]',
             '\\',
+            "a\\\tb",
         ];
         foreach ($texts as $text) {
             $row = str_getcsv('Q' . "\t" . \F_text_to_tsv_field($text) . "\t" . 'end', "\t", '"', '');

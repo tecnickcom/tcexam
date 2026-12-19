@@ -316,14 +316,14 @@ function F_text_to_tsv($str)
 
 /**
  * Convert a string to a TSV field readable by fgetcsv() with a double quote enclosure and no escape character.
- * Special characters are escaped as in F_text_to_tsv(); a value containing double quotes is enclosed in double
- * quotes, and each inner double quote is doubled.
+ * Backslashes are doubled and special characters are escaped as in F_text_to_tsv(), so F_tsv_to_text() restores
+ * the string; a value containing double quotes is enclosed in double quotes, and each inner double quote is doubled.
  * @param $str (string) input string to convert
  * @return string TSV field
  */
 function F_text_to_tsv_field(mixed $str): string
 {
-    $str = F_text_to_tsv((string) $str);
+    $str = F_text_to_tsv(str_replace('\\', '\\\\', (string) $str));
     if (!str_contains($str, '"')) {
         return $str;
     }
@@ -332,7 +332,7 @@ function F_text_to_tsv_field(mixed $str): string
 }
 
 /**
- * Unescape some special characters from TSV format.
+ * Unescape the \t, \n, \r and \\ sequences of TSV format.
  * @param $str (string) input string to convert
  * @return string converted string
  */
@@ -344,6 +344,7 @@ function F_tsv_to_text($str)
     }
 
     $replaceTable = [
+        '\\\\' => '\\',
         '\t' => "\t",
         '\n' => "\n",
         '\r' => "\r",

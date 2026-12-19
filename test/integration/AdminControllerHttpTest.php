@@ -1076,6 +1076,88 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         $this->importWithInvalidQuestion("Q\t1\tq out of range difficulty\t\tS\t99999\t0\t0\t0\t0\t0\n");
     }
 
+    public function testTsvQuestionExportCanBeImportedAgain(): void
+    {
+        $cookies = $this->login();
+        $module = 'itest_tsvround_' . uniqid();
+        $question = '"Quoted" [tex]\\theta \\neq \\rho[/tex] in C:\\dir';
+        $answer = 'answer with \\" and "quotes"';
+        $tsv =
+            "M\t1\t"
+            . $module
+            . "\n"
+            . "S\t1\tsubject\tdescription\n"
+            . "Q\t1\t"
+            . \F_text_to_tsv_field($question)
+            . "\t\tS\t1\t\t0\t0\t0\t0\n"
+            . "A\t1\t"
+            . \F_text_to_tsv_field($answer)
+            . "\t\t1\t\t\n";
+        try {
+            $this->importQuestionsTsv($cookies, $tsv);
+            $mid = $this->moduleIdByName($module);
+            $this->assertGreaterThan(0, $mid, 'the module must be imported');
+            $sid = (int) (
+                $this->dbScalar('SELECT subject_id FROM tce_subjects WHERE subject_module_id=' . $mid) ?? '0'
+            );
+            $this->assertSame(
+                $question,
+                $this->dbScalar('SELECT question_description FROM tce_questions WHERE question_subject_id=' . $sid),
+            );
+
+            [$status, $export] = $this->http(
+                'GET',
+                '/admin/code/tce_tsv_questions.php?expmode=2&module_id=' . $mid . '&subject_id=' . $sid,
+                $cookies,
+            );
+            $this->assertSame(200, $status);
+            $rows = [];
+            foreach (explode("\n", $export) as $line) {
+                $fields = explode("\t", $line);
+                $rows[$fields[0]] = $fields;
+            }
+
+            $this->assertSame('0', $rows['Q'][6] ?? null, 'a missing question position must be exported as 0');
+            $this->assertSame('0', $rows['A'][5] ?? null, 'a missing answer position must be exported as 0');
+
+            $this->dbExec('DELETE FROM tce_modules WHERE module_id=' . $mid);
+            $this->importQuestionsTsv($cookies, $export);
+            $mid = $this->moduleIdByName($module);
+            $this->assertGreaterThan(0, $mid, 'the exported module must be imported again');
+            $this->assertSame(1, $this->countRows(
+                'SELECT COUNT(*) FROM tce_questions, tce_subjects WHERE question_subject_id=subject_id AND subject_module_id='
+                . $mid
+                . ' AND question_position IS NULL',
+            ));
+            $this->assertSame(1, $this->countRows(
+                'SELECT COUNT(*) FROM tce_answers, tce_questions, tce_subjects WHERE answer_question_id=question_id'
+                . ' AND question_subject_id=subject_id AND subject_module_id='
+                . $mid
+                . ' AND answer_position IS NULL',
+            ));
+            $this->assertSame(
+                $question,
+                $this->dbScalar(
+                    'SELECT question_description FROM tce_questions, tce_subjects WHERE question_subject_id=subject_id'
+                    . ' AND subject_module_id='
+                    . $mid,
+                ),
+                'quotes and backslashes must survive the export and import',
+            );
+            $this->assertSame(
+                $answer,
+                $this->dbScalar(
+                    'SELECT answer_description FROM tce_answers, tce_questions, tce_subjects WHERE answer_question_id=question_id'
+                    . ' AND question_subject_id=subject_id AND subject_module_id='
+                    . $mid,
+                ),
+                'quotes and backslashes must survive the export and import',
+            );
+        } finally {
+            $this->dbExec("DELETE FROM tce_modules WHERE module_name='" . $module . "'");
+        }
+    }
+
     public function testGroupNameKeepsBackslash(): void
     {
         $cookies = $this->login();
