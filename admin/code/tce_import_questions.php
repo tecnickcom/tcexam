@@ -251,10 +251,7 @@ function F_TSVQuestionImporter($tsvfile)
 
                     $subject_enabled = (int) $qdata[1];
                     $subject_name = F_escape_sql($db, F_tsv_to_text($qdata[2]), false);
-                    $subject_description = '';
-                    if (isset($qdata[3])) {
-                        $subject_description = F_empty_to_null(F_tsv_to_text($qdata[3]));
-                    }
+                    $subject_description = F_empty_to_null(F_tsv_to_text($qdata[3] ?? ''));
 
                     // check if this subject already exist
                     $sql =

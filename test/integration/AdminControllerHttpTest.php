@@ -1001,6 +1001,62 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         $this->assertSame(404, $status, 'import files must not be stored in the public cache');
     }
 
+    public function testTsvQuestionImportStoresEmptyAndInvalidPositionsAsNull(): void
+    {
+        $cookies = $this->login();
+        $module = 'itest_tsvpos_' . uniqid();
+        $tsv =
+            "M\t1\t"
+            . $module
+            . "\n"
+            . "S\t1\tsubject\n"
+            . "Q\t1\tq empty position\t\tS\t1\t\t0\t0\t0\t0\n"
+            . "A\t1\ta empty position\t\t1\t\t\n"
+            . "Q\t1\tq text position\t\tS\t1\tabc\t0\t0\t0\t0\n"
+            . "A\t1\ta text position\t\t1\t1 OR 1=1\t\n"
+            . "Q\t1\tq numeric position\t\tS\t1\t2\t0\t0\t0\t0\n"
+            . "A\t1\ta numeric position\t\t1\t3\t\n";
+        try {
+            $body = $this->importQuestionsTsv($cookies, $tsv);
+            $this->assertStringNotContainsString('fgetcsv', $body, 'reading the TSV file must not raise notices');
+            $mid = $this->moduleIdByName($module);
+            $this->assertGreaterThan(0, $mid, 'the module must be imported');
+            $this->assertSame(
+                1,
+                $this->countRows(
+                    'SELECT COUNT(*) FROM tce_subjects WHERE subject_module_id='
+                    . $mid
+                    . ' AND subject_description IS NULL',
+                ),
+                'a subject row without description must be imported with a NULL description',
+            );
+            $this->assertSame(2, $this->countRows(
+                'SELECT COUNT(*) FROM tce_questions, tce_subjects WHERE question_subject_id=subject_id AND subject_module_id='
+                . $mid
+                . ' AND question_position IS NULL',
+            ));
+            $this->assertSame(1, $this->countRows(
+                'SELECT COUNT(*) FROM tce_questions, tce_subjects WHERE question_subject_id=subject_id AND subject_module_id='
+                . $mid
+                . ' AND question_position=2',
+            ));
+            $this->assertSame(2, $this->countRows(
+                'SELECT COUNT(*) FROM tce_answers, tce_questions, tce_subjects WHERE answer_question_id=question_id'
+                . ' AND question_subject_id=subject_id AND subject_module_id='
+                . $mid
+                . ' AND answer_position IS NULL',
+            ));
+            $this->assertSame(1, $this->countRows(
+                'SELECT COUNT(*) FROM tce_answers, tce_questions, tce_subjects WHERE answer_question_id=question_id'
+                . ' AND question_subject_id=subject_id AND subject_module_id='
+                . $mid
+                . ' AND answer_position=3',
+            ));
+        } finally {
+            $this->dbExec("DELETE FROM tce_modules WHERE module_name='" . $module . "'");
+        }
+    }
+
     public function testTsvQuestionImportSkipsUnknownQuestionTypeAndContinues(): void
     {
         $body = $this->importWithInvalidQuestion("Q\t1\tq unknown type\t\tX\t1\t0\t0\t0\t0\t0\n");
