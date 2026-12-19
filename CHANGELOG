@@ -1,3 +1,26 @@
+17.7.0 (2026-12-17)
+	- Removed Oracle database support, and bug fixes for the TSV question import and export and for backslashes in stored text. Please read the "Oracle database support removed" and "Backslashes in stored text" sections of UPGRADE.md before updating an existing installation.
+	- Removed the Oracle database driver (K_DATABASE_TYPE 'ORACLE'), the Oracle installer option, install/oracle_db_structure.sql and install/upgrade/oracle/.
+	- An empty or non-numeric question_position or answer_position column in a TSV question import is stored as no position instead of causing an SQL syntax error (issue #471); only positive integers are stored as positions.
+	- The TSV question export writes 0 for a missing question or answer position.
+	- A question that cannot be imported from a TSV file (for example, one with an unknown question type) is skipped together with its answers, and the import continues with the next question.
+	- A TSV topic row without a description column is imported with an empty description.
+	- The TSV question export encloses text containing double quotes in double quotes, and the import reads fields as RFC 4180 (no backslash escape), so quotes and backslashes are kept on export and import.
+	- A module or topic named 0 is imported, and a TSV question row with fewer than 6 columns is reported as an error.
+	- The TSV question import no longer raises a PHP 8.4 fgetcsv() deprecation warning for each row.
+	- F_empty_to_null() accepts NULL without a deprecation warning, and the TSV and XML text helpers keep the text 0.
+	- Text is stored as entered: F_escape_sql() no longer removes backslashes (its $stripslashes parameter has been removed), so LaTeX formulas and other text with backslashes saved through the web forms are kept. HTML to text and TSV conversion, the user and group editor messages and the web installer paths keep backslashes too.
+	- The TCExam code preview shows the text as typed; backslashes and percent sequences are no longer changed.
+	- The TSV question import reports a module or topic row without a name, a module the user is not authorized for and an answer row with fewer than 5 columns, and continues with the next module, topic or question instead of stopping; the imported file is closed.
+	- A TSV module row resets the current topic and question, so question rows are never added to a topic of the previous module.
+	- F_db_insert_id() returns an integer on PostgreSQL, as on MySQL.
+	- The TSV question export writes a backslash as \\, so text such as [tex]\theta[/tex] is no longer read back as a tab; the import reads \\ as one backslash.
+	- The XML question and user imports no longer escape text twice, so descriptions and explanations with quotes or backslashes are stored as written in the file.
+	- The XML user import hashes the password as written in the file.
+	- A question exported to XML can be imported again: elements with the value 0 (for example the question timer) are kept, and a question that cannot be inserted no longer causes SQL errors for its answers.
+	- The CSV user import keeps quotes and backslashes in group names; for users without the K_AUTH_ADMIN_USERS level, the group check uses the group IDs and skips a user without allowed groups instead of stopping the import.
+	- utrim() keeps the value 0.
+
 17.6.0 (2026-11-21)
 	- Bug fixes for the user editor, user registration, test IP ranges, the MySQL character set and PHP 8.4/8.5. Please read the "User editor, registration, IP ranges and MySQL character set" section of UPGRADE.md before updating an existing installation.
 	- Saving a user in the user editor without a new password keeps the stored password and OTP key (issue #467); the password hash is no longer sent to the browser; an empty OTP key field removes the key, and a changed key must be a base32 key of at least 16 characters (white space and '=' padding are removed).
