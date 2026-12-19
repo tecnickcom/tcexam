@@ -64,4 +64,48 @@ final class SessionFunctionsTest extends TestCase
         $this->assertFalse(\checkCSRFToken(null));
         \session_id($previous);
     }
+
+    /**
+     * The handler provides create_sid() and validateId(), which PHP 8.6 expects from every
+     * SessionHandlerInterface implementation.
+     */
+    public function testSessionHandlerImplementsIdInterfaces(): void
+    {
+        $handler = (new \ReflectionClass('TCExamSessionHandler'))->newInstance();
+        $this->assertInstanceOf(\SessionHandlerInterface::class, $handler);
+        $this->assertInstanceOf(\SessionIdInterface::class, $handler);
+        $this->assertInstanceOf(\SessionUpdateTimestampHandlerInterface::class, $handler);
+    }
+
+    public function testSessionHandlerCreatesWellFormedIds(): void
+    {
+        $handler = self::newSessionHandler();
+        $first = $handler->create_sid();
+        $this->assertMatchesRegularExpression('/^[0-9a-f]{32}$/D', $first);
+        $this->assertNotSame($first, $handler->create_sid());
+        $this->assertTrue($handler->validateId($first));
+    }
+
+    public function testSessionHandlerRejectsMalformedIds(): void
+    {
+        $handler = self::newSessionHandler();
+        $this->assertTrue($handler->validateId(\str_repeat('0', 32)));
+        $this->assertFalse($handler->validateId(''));
+        $this->assertFalse($handler->validateId(\str_repeat('a', 31)));
+        $this->assertFalse($handler->validateId(\str_repeat('a', 33)));
+        $this->assertFalse($handler->validateId(\str_repeat('A', 32)));
+        $this->assertFalse($handler->validateId(\str_repeat('g', 32)));
+        $this->assertFalse($handler->validateId(\str_repeat('a', 32) . "\n"));
+    }
+
+    /**
+     * Instantiate TCExamSessionHandler by name, typed by the session interfaces it implements.
+     */
+    private static function newSessionHandler(): \SessionIdInterface&\SessionUpdateTimestampHandlerInterface
+    {
+        $handler = (new \ReflectionClass('TCExamSessionHandler'))->newInstance();
+        self::assertInstanceOf(\SessionIdInterface::class, $handler);
+        self::assertInstanceOf(\SessionUpdateTimestampHandlerInterface::class, $handler);
+        return $handler;
+    }
 }

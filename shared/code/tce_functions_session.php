@@ -39,7 +39,10 @@ ini_set('session.cookie_samesite', K_COOKIE_SAMESITE);
  * Session Handler Class implementing SessionHandlerInterface
  * @package com.tecnick.tcexam.shared
  */
-class TCExamSessionHandler implements SessionHandlerInterface
+class TCExamSessionHandler implements
+    SessionHandlerInterface,
+    SessionIdInterface,
+    SessionUpdateTimestampHandlerInterface
 {
     /**
      * Open session.
@@ -200,6 +203,38 @@ class TCExamSessionHandler implements SessionHandlerInterface
         }
 
         return F_db_affected_rows($db, $r);
+    }
+
+    /**
+     * Create a new session ID.
+     * @return string 32 lowercase hexadecimal characters.
+     * @throws \Random\RandomException if no source of randomness is available.
+     */
+    public function create_sid(): string
+    {
+        return bin2hex(random_bytes(16));
+    }
+
+    /**
+     * Check the session ID format (32 lowercase hexadecimal characters).<br>
+     * Session IDs are assigned by the application before session_start(), so an ID without a stored session is valid.
+     * @param string $id session ID.
+     * @return bool true if the ID is well formed.
+     */
+    public function validateId(string $id): bool
+    {
+        return preg_match('/^[0-9a-f]{32}$/D', $id) === 1;
+    }
+
+    /**
+     * Update the session expiry time by rewriting the session data.
+     * @param string $id session ID.
+     * @param string $data session data.
+     * @return bool true on success, false on failure.
+     */
+    public function updateTimestamp(string $id, string $data): bool
+    {
+        return $this->write($id, $data);
     }
 }
 
