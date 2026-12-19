@@ -706,8 +706,7 @@ function F_html_to_TSV($str)
     $str = unhtmlentities($str, false);
     $str = str_replace($dollar_replacement, "\$", $str); //restore special character
     $str = rtrim($str);
-    $str = ltrim($str, " \r\n\0\x0B");
-    return stripslashes($str);
+    return ltrim($str, " \r\n\0\x0B");
 }
 
 /**

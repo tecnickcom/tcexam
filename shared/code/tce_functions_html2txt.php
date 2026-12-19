@@ -127,5 +127,5 @@ function F_html_to_text($str, $preserve_newlines = false, $display_links = false
 
     $str = str_replace($dollar_replacement, "\$", $str); //restore special character
 
-    return stripslashes(trim($str));
+    return trim($str);
 }
