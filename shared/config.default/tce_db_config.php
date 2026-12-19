@@ -20,7 +20,7 @@
  */
 
 /**
- * database type (MYSQL, POSTGRESQL, ORACLE)
+ * database type (MYSQL, POSTGRESQL)
  */
 define('K_DATABASE_TYPE', '');
 
@@ -30,7 +30,7 @@ define('K_DATABASE_TYPE', '');
 define('K_DATABASE_HOST', '');
 
 /**
- * database port (eg: 3306, 5432, 1521)
+ * database port (eg: 3306, 5432)
  *
  * NOTE: For MYSQL database type, set this constant to NULL to be able to use the MySQL socket path defined by the
  * mysqli.default_socket PHP value. For example, in Apache:
