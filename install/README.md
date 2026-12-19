@@ -205,18 +205,18 @@ First, copy each `config.default` directory to `config` inside `admin`, `public`
 then edit the essential parameters:
 
 - **shared/config/tce_db_config.php**
-  - `K_DATABASE_TYPE` — database type (e.g. *MYSQL*, *POSTGRESQL* or *ORACLE*)
-  - `K_DATABASE_HOST` — database host (usually *localhost*)
-  - `K_DATABASE_PORT` — database port
-  - `K_DATABASE_NAME` — database name
-  - `K_DATABASE_USER_NAME` — database user
-  - `K_DATABASE_USER_PASSWORD` — database password
-  - `K_TABLE_PREFIX` — table-name prefix (usually *tce_*)
+  - `K_DATABASE_TYPE`: database type (e.g. *MYSQL*, *POSTGRESQL* or *ORACLE*)
+  - `K_DATABASE_HOST`: database host (usually *localhost*)
+  - `K_DATABASE_PORT`: database port
+  - `K_DATABASE_NAME`: database name
+  - `K_DATABASE_USER_NAME`: database user
+  - `K_DATABASE_USER_PASSWORD`: database password
+  - `K_TABLE_PREFIX`: table-name prefix (usually *tce_*)
 - **shared/config/tce_paths.php**
-  - `K_PATH_HOST` — the domain of your site (e.g. *https://www.yoursite.com*)
-  - `K_PATH_TCEXAM` — relative path from the web-server root (usually */* or */tcexam_folder/*)
-  - `K_PATH_MAIN` — full server path to the installation folder (e.g. */var/www/tcexam/*)
-  - `K_STANDARD_PORT` — HTTP/HTTPS port (usually 80 or 443)
+  - `K_PATH_HOST`: the domain of your site (e.g. *https://www.yoursite.com*)
+  - `K_PATH_TCEXAM`: relative path from the web-server root (usually */* or */tcexam_folder/*)
+  - `K_PATH_MAIN`: full server path to the installation folder (e.g. */var/www/tcexam/*)
+  - `K_STANDARD_PORT`: HTTP/HTTPS port (usually 80 or 443)
 
 You must also set a unique `K_RANDOM_SECURITY` in `shared/config/tce_general_constants.php`.
 Generate one with:
