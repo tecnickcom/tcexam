@@ -23,7 +23,7 @@ installation? Read [doc/UPGRADE.md](../doc/UPGRADE.md) first.
 
 The instructions below assume a working web server. These are the minimum requirements:
 
-- **PHP 8.2 or newer** (tested on 8.2, 8.3, 8.4 and 8.5, see [php.net](https://www.php.net/)), with the
+- **PHP 8.2 or newer** (tested on 8.2, 8.3, 8.4, 8.5 and 8.6, see [php.net](https://www.php.net/)), with the
   following extensions enabled: `mysqli` and/or `pgsql`, `gd`, `intl`, `bcmath`, `mbstring`,
   `zip`, `curl`, `xml`, `openssl` and `posix` (Oracle additionally needs `oci8`).
 - **Composer** ([getcomposer.org](https://getcomposer.org/)) to install the PHP dependencies — the
