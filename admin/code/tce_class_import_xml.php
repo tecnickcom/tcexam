@@ -525,18 +525,18 @@ class XMLQuestionImporter
 			\''
             . $this->qtype[$this->level_data['question']['question_type']]
             . '\',
-			\''
-            . $this->level_data['question']['question_difficulty']
-            . '\',
+			'
+            . (int) $this->level_data['question']['question_difficulty']
+            . ',
 			\''
             . $this->boolval[$this->level_data['question']['question_enabled']]
             . '\',
 			'
             . F_zero_to_null((int) $this->level_data['question']['question_position'])
             . ',
-			\''
-            . $this->level_data['question']['question_timer']
-            . '\',
+			'
+            . (int) $this->level_data['question']['question_timer']
+            . ',
 			\''
             . $this->boolval[$this->level_data['question']['question_fullscreen']]
             . '\',
@@ -580,6 +580,10 @@ class XMLQuestionImporter
         }
 
         if ($this->level_data['subject']['subject_id'] === false) {
+            return;
+        }
+
+        if (empty($this->level_data['question']['question_id'])) {
             return;
         }
 

@@ -1252,6 +1252,77 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         }
     }
 
+    public function testXmlQuestionExportCanBeImportedAgain(): void
+    {
+        $cookies = $this->login();
+        $module = 'itest_xmlround_' . uniqid();
+        $description = "O'Brien's topic \\x";
+        $explanation = "it's [tex]\\theta \\neq \\rho[/tex]";
+        $tsv =
+            "M\t1\t"
+            . $module
+            . "\n"
+            . "S\t1\tsubject\t"
+            . \F_text_to_tsv_field($description)
+            . "\n"
+            . "Q\t1\tq xml\t"
+            . \F_text_to_tsv_field($explanation)
+            . "\tS\t1\t\t0\t0\t0\t0\n"
+            . "A\t1\ta xml\t"
+            . \F_text_to_tsv_field($explanation)
+            . "\t1\t\t\n";
+        try {
+            $this->importQuestionsTsv($cookies, $tsv);
+            $mid = $this->moduleIdByName($module);
+            $this->assertGreaterThan(0, $mid, 'the module must be imported');
+            $sid = (int) (
+                $this->dbScalar('SELECT subject_id FROM tce_subjects WHERE subject_module_id=' . $mid) ?? '0'
+            );
+            $this->assertSame(
+                $explanation,
+                $this->dbScalar('SELECT question_explanation FROM tce_questions WHERE question_subject_id=' . $sid),
+                'the TSV import must store the explanation',
+            );
+            [$status, $xml] = $this->http(
+                'GET',
+                '/admin/code/tce_xml_questions.php?expmode=2&module_id=' . $mid . '&subject_id=' . $sid,
+                $cookies,
+            );
+            $this->assertSame(200, $status);
+
+            $this->dbExec('DELETE FROM tce_modules WHERE module_id=' . $mid);
+            [$status] = $this->httpMultipart(
+                '/admin/code/tce_import_questions.php',
+                $cookies,
+                [
+                    'upload' => '1',
+                    'type' => '1',
+                    'csrf_token' => $this->tokenFor('/admin/code/tce_import_questions.php', $cookies),
+                ],
+                ['userfile' => ['itest_' . uniqid() . '.xml', $xml]],
+            );
+            $this->assertSame(200, $status);
+            $mid = $this->moduleIdByName($module);
+            $this->assertGreaterThan(0, $mid, 'the exported module must be imported again');
+            $this->assertSame(
+                $description,
+                $this->dbScalar('SELECT subject_description FROM tce_subjects WHERE subject_module_id=' . $mid),
+            );
+            $this->assertSame($explanation, $this->dbScalar(
+                'SELECT question_explanation FROM tce_questions, tce_subjects WHERE question_subject_id=subject_id'
+                . ' AND subject_module_id='
+                . $mid,
+            ));
+            $this->assertSame($explanation, $this->dbScalar(
+                'SELECT answer_explanation FROM tce_answers, tce_questions, tce_subjects WHERE answer_question_id=question_id'
+                . ' AND question_subject_id=subject_id AND subject_module_id='
+                . $mid,
+            ));
+        } finally {
+            $this->dbExec("DELETE FROM tce_modules WHERE module_name='" . $module . "'");
+        }
+    }
+
     public function testXmlUserImportStoresTextAndPasswordAsEntered(): void
     {
         $cookies = $this->login();
