@@ -220,15 +220,6 @@ function F_cfg_quote_value($value) {
  * @return boolean true in case of success, false otherwise
  */
 function F_update_config_files($db_type, $db_host, $db_port, $db_user, $db_password, $database_name, $table_prefix, $path_host, $path_tcexam, $path_main, $standard_port, $progress_log) {
-
-	if(!defined('PHP_VERSION_ID')) {
-		$version = PHP_VERSION;
-		define('PHP_VERSION_ID', (($version[0] * 10000) + ($version[2] * 100) + $version[4]));
-	}
-	if (PHP_VERSION_ID < 50300) {
-		@set_magic_quotes_runtime(0);
-	}
-
 	// initialize configuration directories with default values (idempotent, volume-safe copy)
 	F_copy_config_dir('../shared/config.default', '../shared/config');
 	F_copy_config_dir('../admin/config.default', '../admin/config');
@@ -365,9 +356,6 @@ function F_update_config_files($db_type, $db_host, $db_port, $db_user, $db_passw
 		echo "\n".'</li>';
 		echo "\n".'<li>end process <i>'.basename($file_name).'</i> file</li>';
 		error_log('  [END] process file: '.basename($file_name)."\n", 3, $progress_log); //log info
-	}
-	if (PHP_VERSION_ID < 50300) {
-		set_magic_quotes_runtime(get_magic_quotes_gpc()); //restore magic quotes settings
 	}
 	flush(); // force browser output
 	return TRUE;
