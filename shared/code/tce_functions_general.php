@@ -357,13 +357,18 @@ function showRequiredField($mode = 1)
  */
 function utrim($txt)
 {
-    if (empty($txt)) {
+    if (!is_scalar($txt)) {
         return '';
     }
 
-    $txt = preg_replace('/\xA0/u', ' ', $txt);
-    $txt = preg_replace('/^([\s]+)/u', '', $txt);
-    return preg_replace('/([\s]+)$/u', '', $txt);
+    $txt = (string) $txt;
+    if ($txt === '') {
+        return '';
+    }
+
+    $txt = (string) preg_replace('/\xA0/u', ' ', $txt);
+    $txt = (string) preg_replace('/^([\s]+)/u', '', $txt);
+    return (string) preg_replace('/([\s]+)$/u', '', $txt);
 }
 
 /**

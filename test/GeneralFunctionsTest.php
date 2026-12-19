@@ -148,6 +148,9 @@ final class GeneralFunctionsTest extends TestCase
     {
         $this->assertSame('hi there', \utrim('   hi there   '));
         $this->assertSame('', \utrim(''));
+        $this->assertSame('0', \utrim(' 0 '));
+        $this->assertSame('0', \utrim(0));
+        $this->assertSame('', \utrim(null));
     }
 
     public function testBcdechex(): void
