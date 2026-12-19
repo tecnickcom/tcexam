@@ -25,12 +25,12 @@ The instructions below assume a working web server. These are the minimum requir
 
 - **PHP 8.2 or newer** (tested on 8.2, 8.3, 8.4, 8.5 and 8.6, see [php.net](https://www.php.net/)), with the
   following extensions enabled: `mysqli` and/or `pgsql`, `gd`, `intl`, `bcmath`, `mbstring`,
-  `zip`, `curl`, `xml`, `openssl` and `posix` (Oracle additionally needs `oci8`).
+  `zip`, `curl`, `xml`, `openssl` and `posix`.
 - **Composer** ([getcomposer.org](https://getcomposer.org/)) to install the PHP dependencies — the
   bundled libraries (PDF engine, mailer, CAS, RADIUS) are **no longer shipped** in the source tree
   and must be installed with `composer install`.
-- A **DBMS**: MySQL 5.7.7+ / MariaDB 10.2.2+ ([mariadb.org](https://mariadb.org/)),
-  PostgreSQL ([postgresql.org](https://www.postgresql.org/)) or Oracle.
+- A **DBMS**: MySQL 5.7.7+ / MariaDB 10.2.2+ ([mariadb.org](https://mariadb.org/))
+  or PostgreSQL ([postgresql.org](https://www.postgresql.org/)).
 - A **web server**. Apache with `mod_php` is recommended because TCExam ships `.htaccess`
   access-control rules; on other web servers you must replicate those restrictions manually
   (see [Access and security](#5-access-and-security-post-installation)).
@@ -205,7 +205,7 @@ First, copy each `config.default` directory to `config` inside `admin`, `public`
 then edit the essential parameters:
 
 - **shared/config/tce_db_config.php**
-  - `K_DATABASE_TYPE`: database type (e.g. *MYSQL*, *POSTGRESQL* or *ORACLE*)
+  - `K_DATABASE_TYPE`: database type (*MYSQL* or *POSTGRESQL*)
   - `K_DATABASE_HOST`: database host (usually *localhost*)
   - `K_DATABASE_PORT`: database port
   - `K_DATABASE_NAME`: database name
@@ -231,7 +231,6 @@ The `install/` folder contains the SQL files with the database structure and dat
 
 - **mysql_db_structure.sql** — MySQL/MariaDB database structure.
 - **postgresql_db_structure.sql** — PostgreSQL database structure.
-- **oracle_db_structure.sql** — Oracle database structure.
 - **db_data.sql** — default database data.
 
 To use a different table prefix, search-and-replace `tce_` in these files: replace

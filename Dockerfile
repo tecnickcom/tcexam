@@ -23,7 +23,7 @@ RUN apt-get update \
 # install-php-extensions resolves the system libraries each extension needs (mlocati/php-ext).
 # The app's DAL talks to MySQL/MariaDB (mysqli) and PostgreSQL (pgsql) directly; gd/intl/bcmath/
 # mbstring/zip back the PDF, i18n, scoring and import/export code. curl/xml/openssl/posix ship
-# with the base image. Oracle (oci8) is intentionally omitted — see the docs for enabling it.
+# with the base image.
 COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
 RUN install-php-extensions \
         mysqli \

@@ -29,9 +29,9 @@ generation and persistence notes).
 
 1. **Install the prerequisites:**
    - PHP **>= 8.2** with the extensions: `mysqli` and/or `pgsql`, `gd`, `intl`, `bcmath`,
-     `mbstring`, `zip`, `curl`, `xml`, `openssl`, `posix` (Oracle additionally needs `oci8`).
+     `mbstring`, `zip`, `curl`, `xml`, `openssl`, `posix`.
    - [Composer](https://getcomposer.org/).
-   - A database server: MySQL 5.7.7+ / MariaDB 10.2.2+, PostgreSQL or Oracle.
+   - A database server: MySQL 5.7.7+ / MariaDB 10.2.2+ or PostgreSQL.
    - A web server (Apache + `mod_php` recommended — the app ships `.htaccess` access controls).
 
 2. **Install dependencies and build the bundled assets:**

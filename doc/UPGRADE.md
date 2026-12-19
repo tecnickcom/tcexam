@@ -261,6 +261,13 @@ below, note the following one-time changes.
 - **`F_file_exists()`** returns `false` for URLs and stream wrapper paths; it checks local files
   only. This affects custom code that called it with `http://` or `https://` URLs.
 
+### Oracle database support removed
+
+- From 17.7.0 TCExam supports MySQL/MariaDB and PostgreSQL only. The Oracle driver, the Oracle
+  schema and the Oracle upgrade scripts have been removed, and `K_DATABASE_TYPE` `'ORACLE'` stops
+  with an error. Move the data to MySQL/MariaDB or PostgreSQL before updating, or keep using
+  17.6.x.
+
 ### Converting a MySQL database to utf8mb4
 
 1. Back up the database.
@@ -308,7 +315,6 @@ This is the general upgrade process for any TCExam version.
    ```
    install/upgrade/mysql/mysql_db_upgrade_XtoY.sql
    install/upgrade/postgresql/postgresql_db_upgrade_XtoY.sql
-   install/upgrade/oracle/oracle_db_upgrade_XtoY.sql
    ```
 
 3. **Rename the current folder** (e.g. `/var/www/tcexam` → `/var/www/tcexam.old`).
