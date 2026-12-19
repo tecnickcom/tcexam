@@ -82,8 +82,8 @@ class XMLQuestionImporter
 
     /**
      * Class constructor.
+     * Dies on XML parsing errors.
      * @param $xmlfile (string) xml (XML) file name
-     * @return true or die for parsing error
      */
     public function __construct(
         /**
@@ -112,7 +112,6 @@ class XMLQuestionImporter
 
         // release the parser (its handlers reference this object)
         $this->parser = null;
-        return true;
     }
 
     public function __destruct()
