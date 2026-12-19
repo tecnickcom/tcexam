@@ -1252,6 +1252,62 @@ final class AdminControllerHttpTest extends AppHttpTestCase
         }
     }
 
+    public function testXmlUserImportStoresTextAndPasswordAsEntered(): void
+    {
+        $cookies = $this->login();
+        $name = 'itest_xmluser_' . uniqid();
+        $lastname = "D'Angelo \\x";
+        $password = "pa'ss\\word-" . uniqid();
+        $xml =
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            . "\n"
+            . '<tcexamusers><body><user>'
+            . '<name>'
+            . $name
+            . '</name>'
+            . '<password>'
+            . htmlspecialchars($password, ENT_XML1)
+            . '</password>'
+            . '<email></email><regdate></regdate><ip></ip><firstname>first</firstname>'
+            . '<lastname>'
+            . htmlspecialchars($lastname, ENT_XML1)
+            . '</lastname>'
+            . '<birthdate></birthdate><birthplace></birthplace>'
+            . '<regnumber>'
+            . $name
+            . '</regnumber><ssn>'
+            . $name
+            . '</ssn>'
+            . '<level>1</level><verifycode></verifycode><otpkey></otpkey>'
+            . '</user></body></tcexamusers>';
+        try {
+            [$status] = $this->httpMultipart(
+                '/admin/code/tce_import_users.php',
+                $cookies,
+                [
+                    'upload' => '1',
+                    'file_type' => '1',
+                    'csrf_token' => $this->tokenFor('/admin/code/tce_import_users.php', $cookies),
+                ],
+                ['userfile' => ['itest_' . uniqid() . '.xml', $xml]],
+            );
+            $this->assertSame(200, $status);
+            $this->assertSame(
+                $lastname,
+                $this->dbScalar("SELECT user_lastname FROM tce_users WHERE user_name='" . $name . "'"),
+            );
+            $hash = (string) $this->dbScalar("SELECT user_password FROM tce_users WHERE user_name='" . $name . "'");
+            $this->assertTrue(password_verify($password, $hash), 'the stored hash must match the password in the file');
+        } finally {
+            $this->dbExec(
+                "DELETE FROM tce_usrgroups WHERE usrgrp_user_id IN (SELECT user_id FROM tce_users WHERE user_name='"
+                . $name
+                . "')",
+            );
+            $this->dbExec("DELETE FROM tce_users WHERE user_name='" . $name . "'");
+        }
+    }
+
     /**
      * Upload a TSV file through the question importer and return the response body.
      *

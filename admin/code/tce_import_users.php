@@ -284,7 +284,12 @@ class XMLUserImporter
             case 'verifycode':
             case 'otpkey':
                 {
-                    $this->current_data = F_escape_sql($db, F_xml_to_text($this->current_data));
+                    $this->current_data = F_xml_to_text($this->current_data);
+                    if ($this->current_element !== 'user_password') {
+                        // the password is hashed before it is stored
+                        $this->current_data = F_escape_sql($db, $this->current_data);
+                    }
+
                     $this->user_data[$this->current_element] = $this->current_data;
                     $this->current_element = '';
                     $this->current_data = '';
@@ -396,7 +401,7 @@ class XMLUserImporter
                                         . $this->user_data['user_name']
                                         . '\',
 									user_email='
-                                        . F_empty_to_null($this->user_data['user_email'])
+                                        . F_quoted_or_null($this->user_data['user_email'])
                                         . ',';
                                     // update password only if it is specified
                                     if (!empty($this->user_data['user_password'])) {
@@ -409,31 +414,31 @@ class XMLUserImporter
                                     $sqlu .=
                                         '
 									user_regnumber='
-                                        . F_empty_to_null($this->user_data['user_regnumber'])
+                                        . F_quoted_or_null($this->user_data['user_regnumber'])
                                         . ',
 									user_firstname='
-                                        . F_empty_to_null($this->user_data['user_firstname'])
+                                        . F_quoted_or_null($this->user_data['user_firstname'])
                                         . ',
 									user_lastname='
-                                        . F_empty_to_null($this->user_data['user_lastname'])
+                                        . F_quoted_or_null($this->user_data['user_lastname'])
                                         . ',
 									user_birthdate='
-                                        . F_empty_to_null($this->user_data['user_birthdate'])
+                                        . F_quoted_or_null($this->user_data['user_birthdate'])
                                         . ',
 									user_birthplace='
-                                        . F_empty_to_null($this->user_data['user_birthplace'])
+                                        . F_quoted_or_null($this->user_data['user_birthplace'])
                                         . ',
 									user_ssn='
-                                        . F_empty_to_null($this->user_data['user_ssn'])
+                                        . F_quoted_or_null($this->user_data['user_ssn'])
                                         . ',
 									user_level=\''
                                         . $this->user_data['user_level']
                                         . '\',
 									user_verifycode='
-                                        . F_empty_to_null($this->user_data['user_verifycode'])
+                                        . F_quoted_or_null($this->user_data['user_verifycode'])
                                         . ',
 									user_otpkey='
-                                        . F_empty_to_null($this->user_data['user_otpkey'])
+                                        . F_quoted_or_null($this->user_data['user_otpkey'])
                                         . '
 									WHERE user_id='
                                         . $user_id
@@ -468,7 +473,7 @@ class XMLUserImporter
 								user_otpkey
 								) VALUES (
 								'
-                                    . F_empty_to_null($this->user_data['user_regdate'])
+                                    . F_quoted_or_null($this->user_data['user_regdate'])
                                     . ',
 								\''
                                     . $this->user_data['user_ip']
@@ -477,37 +482,37 @@ class XMLUserImporter
                                     . $this->user_data['user_name']
                                     . '\',
 								'
-                                    . F_empty_to_null($this->user_data['user_email'])
+                                    . F_quoted_or_null($this->user_data['user_email'])
                                     . ',
 								\''
                                     . F_escape_sql($db, getPasswordHash($this->user_data['user_password']))
                                     . '\',
 								'
-                                    . F_empty_to_null($this->user_data['user_regnumber'])
+                                    . F_quoted_or_null($this->user_data['user_regnumber'])
                                     . ',
 								'
-                                    . F_empty_to_null($this->user_data['user_firstname'])
+                                    . F_quoted_or_null($this->user_data['user_firstname'])
                                     . ',
 								'
-                                    . F_empty_to_null($this->user_data['user_lastname'])
+                                    . F_quoted_or_null($this->user_data['user_lastname'])
                                     . ',
 								'
-                                    . F_empty_to_null($this->user_data['user_birthdate'])
+                                    . F_quoted_or_null($this->user_data['user_birthdate'])
                                     . ',
 								'
-                                    . F_empty_to_null($this->user_data['user_birthplace'])
+                                    . F_quoted_or_null($this->user_data['user_birthplace'])
                                     . ',
 								'
-                                    . F_empty_to_null($this->user_data['user_ssn'])
+                                    . F_quoted_or_null($this->user_data['user_ssn'])
                                     . ',
 								\''
                                     . $this->user_data['user_level']
                                     . '\',
 								'
-                                    . F_empty_to_null($this->user_data['user_verifycode'])
+                                    . F_quoted_or_null($this->user_data['user_verifycode'])
                                     . ',
 								'
-                                    . F_empty_to_null($this->user_data['user_otpkey'])
+                                    . F_quoted_or_null($this->user_data['user_otpkey'])
                                     . '
 								)';
                                 if (!($ru = F_db_query($sqlu, $db))) {
