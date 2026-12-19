@@ -77,6 +77,29 @@ final class GeneralFunctionsTest extends TestCase
         $this->assertSame('', \F_tsv_to_text(null));
     }
 
+    public function testTextToTsvFieldRoundTrip(): void
+    {
+        $this->assertSame('plain', \F_text_to_tsv_field('plain'));
+        $this->assertSame('"""Yes"" is correct"', \F_text_to_tsv_field('"Yes" is correct'));
+        $this->assertSame('', \F_text_to_tsv_field(null));
+        $texts = [
+            '"Yes" is correct',
+            'a\"b',
+            'a\b',
+            'x"',
+            '"',
+            "tab\there",
+            '0',
+            'it\'s',
+            '\\',
+        ];
+        foreach ($texts as $text) {
+            $row = str_getcsv('Q' . "\t" . \F_text_to_tsv_field($text) . "\t" . 'end', "\t", '"', '');
+            $this->assertCount(3, $row);
+            $this->assertSame($text, \F_tsv_to_text($row[1] ?? null));
+        }
+    }
+
     public function testFormatFloat(): void
     {
         $this->assertSame('1.235', \F_formatFloat(1.23456));

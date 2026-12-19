@@ -175,7 +175,7 @@ function F_TSVQuestionImporter($tsvfile)
     $current_answer_id = 0;
     $questionhash = [];
     // for each row
-    while ($qdata = fgetcsv($tsvfp, 0, "\t", '"')) {
+    while ($qdata = fgetcsv($tsvfp, 0, "\t", '"', '')) {
         if ($qdata === null) {
             continue;
         }
