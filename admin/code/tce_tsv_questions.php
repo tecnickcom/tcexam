@@ -169,7 +169,7 @@ function F_tsv_export_questions($module_id, $subject_id, $expmode)
                             $tsv .= K_TAB . F_text_to_tsv($m['question_explanation']);
                             $tsv .= K_TAB . $qtype[$m['question_type'] - 1];
                             $tsv .= K_TAB . $m['question_difficulty'];
-                            $tsv .= K_TAB . $m['question_position'];
+                            $tsv .= K_TAB . (int) $m['question_position'];
                             $tsv .= K_TAB . $m['question_timer'];
                             $tsv .= K_TAB . (int) F_getBoolean($m['question_fullscreen']);
                             $tsv .= K_TAB . (int) F_getBoolean($m['question_inline_answers']);
@@ -192,7 +192,7 @@ function F_tsv_export_questions($module_id, $subject_id, $expmode)
                                     $tsv .= K_TAB . F_text_to_tsv($ma['answer_description']);
                                     $tsv .= K_TAB . F_text_to_tsv($ma['answer_explanation']);
                                     $tsv .= K_TAB . (int) F_getBoolean($ma['answer_isright']);
-                                    $tsv .= K_TAB . $ma['answer_position'];
+                                    $tsv .= K_TAB . (int) $ma['answer_position'];
                                     $tsv .= K_TAB . $ma['answer_keyboard_key'];
                                     $tsv .= K_NEWLINE;
                                 }
