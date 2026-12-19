@@ -87,6 +87,12 @@ count = 2
 [[issues]]
 file = "test/GeneralFunctionsTest.php"
 code = "non-existent-function"
+message = "Function `F_empty_to_null` could not be found."
+count = 2
+
+[[issues]]
+file = "test/GeneralFunctionsTest.php"
+code = "non-existent-function"
 message = "Function `F_formatFloat` could not be found."
 count = 3
 
@@ -129,6 +135,12 @@ count = 5
 [[issues]]
 file = "test/GeneralFunctionsTest.php"
 code = "non-existent-function"
+message = "Function `F_quoted_or_null` could not be found."
+count = 4
+
+[[issues]]
+file = "test/GeneralFunctionsTest.php"
+code = "non-existent-function"
 message = "Function `F_replace_angulars` could not be found."
 count = 1
 
@@ -141,26 +153,38 @@ count = 2
 [[issues]]
 file = "test/GeneralFunctionsTest.php"
 code = "non-existent-function"
+message = "Function `F_text_to_tsv_field` could not be found."
+count = 5
+
+[[issues]]
+file = "test/GeneralFunctionsTest.php"
+code = "non-existent-function"
 message = "Function `F_text_to_tsv` could not be found."
-count = 1
+count = 3
 
 [[issues]]
 file = "test/GeneralFunctionsTest.php"
 code = "non-existent-function"
 message = "Function `F_text_to_xml` could not be found."
-count = 2
+count = 3
 
 [[issues]]
 file = "test/GeneralFunctionsTest.php"
 code = "non-existent-function"
 message = "Function `F_tsv_to_text` could not be found."
-count = 1
+count = 4
 
 [[issues]]
 file = "test/GeneralFunctionsTest.php"
 code = "non-existent-function"
 message = "Function `F_xml_to_text` could not be found."
-count = 1
+count = 2
+
+[[issues]]
+file = "test/GeneralFunctionsTest.php"
+code = "non-existent-function"
+message = "Function `F_zero_to_null` could not be found."
+count = 26
 
 [[issues]]
 file = "test/GeneralFunctionsTest.php"
@@ -196,7 +220,19 @@ count = 3
 file = "test/GeneralFunctionsTest.php"
 code = "non-existent-function"
 message = "Function `utrim` could not be found."
-count = 2
+count = 5
+
+[[issues]]
+file = "test/HtmlToTextTest.php"
+code = "non-existent-function"
+message = "Function `F_html_to_TSV` could not be found."
+count = 1
+
+[[issues]]
+file = "test/HtmlToTextTest.php"
+code = "non-existent-function"
+message = "Function `F_html_to_text` could not be found."
+count = 1
 
 [[issues]]
 file = "test/MysqlCollationTest.php"
@@ -671,6 +707,12 @@ file = "test/integration/AdminControllerHttpTest.php"
 code = "non-existent-function"
 message = "Function `F_db_query` could not be found."
 count = 4
+
+[[issues]]
+file = "test/integration/AdminControllerHttpTest.php"
+code = "non-existent-function"
+message = "Function `F_text_to_tsv_field` could not be found."
+count = 5
 
 [[issues]]
 file = "test/integration/AdminControllerHttpTest.php"
