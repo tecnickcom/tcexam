@@ -27,6 +27,7 @@ final class HtmlToTextTest extends TestCase
 {
     private string $cwd = '';
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->cwd = (string) getcwd();
@@ -34,6 +35,7 @@ final class HtmlToTextTest extends TestCase
         require_once __DIR__ . '/../shared/code/tce_functions_html2txt.php';
     }
 
+    #[\Override]
     protected function tearDown(): void
     {
         chdir($this->cwd);

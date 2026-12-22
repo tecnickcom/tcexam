@@ -50,6 +50,7 @@ class TCExamSessionHandler implements
      * @param string $name name of session
      * @return bool always TRUE
      */
+    #[\Override]
     public function open(string $path, string $name): bool
     {
         return true;
@@ -60,6 +61,7 @@ class TCExamSessionHandler implements
      * Call garbage collector function to remove expired sessions.
      * @return bool always TRUE
      */
+    #[\Override]
     public function close(): bool
     {
         $this->gc(ini_get('session.gc_maxlifetime'));
@@ -71,6 +73,7 @@ class TCExamSessionHandler implements
      * @param string $id session ID.
      * @return string|false session data or false on failure.
      */
+    #[\Override]
     public function read(string $id): string|false
     {
         global $db;
@@ -104,6 +107,7 @@ class TCExamSessionHandler implements
      * @param string $data session data.
      * @return bool true on success, false on failure.
      */
+    #[\Override]
     public function write(string $id, string $data): bool
     {
         global $db;
@@ -178,6 +182,7 @@ class TCExamSessionHandler implements
      * @param string $id session ID of session to destroy.
      * @return bool true on success, false on failure.
      */
+    #[\Override]
     public function destroy(string $id): bool
     {
         global $db;
@@ -193,6 +198,7 @@ class TCExamSessionHandler implements
      * @param int $maxlifetime max session lifetime in seconds.
      * @return int|false number of deleted sessions or false on failure.
      */
+    #[\Override]
     public function gc(int $maxlifetime): int|false
     {
         global $db;
@@ -210,6 +216,7 @@ class TCExamSessionHandler implements
      * @return string 32 lowercase hexadecimal characters.
      * @throws \Random\RandomException if no source of randomness is available.
      */
+    #[\Override]
     public function create_sid(): string
     {
         return bin2hex(random_bytes(16));
@@ -221,6 +228,7 @@ class TCExamSessionHandler implements
      * @param string $id session ID.
      * @return bool true if the ID is well formed.
      */
+    #[\Override]
     public function validateId(string $id): bool
     {
         return preg_match('/^[0-9a-f]{32}$/D', $id) === 1;
@@ -232,6 +240,7 @@ class TCExamSessionHandler implements
      * @param string $data session data.
      * @return bool true on success, false on failure.
      */
+    #[\Override]
     public function updateTimestamp(string $id, string $data): bool
     {
         return $this->write($id, $data);

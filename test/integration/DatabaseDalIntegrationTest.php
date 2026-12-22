@@ -28,7 +28,7 @@ use PHPUnit\Framework\TestCase;
 final class DatabaseDalIntegrationTest extends TestCase
 {
     /** Prefix for rows created by this suite, so they can be isolated and cleaned up. */
-    private const ROW_PREFIX = 'itest_';
+    private const string ROW_PREFIX = 'itest_';
 
     /** Live database link returned by F_db_connect(). */
     private mixed $db = null;
@@ -36,6 +36,7 @@ final class DatabaseDalIntegrationTest extends TestCase
     /** Guards the one-time DAL include (the DAL declares global F_db_* functions). */
     private static bool $dalLoaded = false;
 
+    #[\Override]
     protected function setUp(): void
     {
         $type = (string) getenv('TCEXAM_DB_TYPE');
@@ -63,6 +64,7 @@ final class DatabaseDalIntegrationTest extends TestCase
         $this->assertNotFalse($this->db, 'F_db_connect() should open a live connection');
     }
 
+    #[\Override]
     protected function tearDown(): void
     {
         if (empty($this->db)) {

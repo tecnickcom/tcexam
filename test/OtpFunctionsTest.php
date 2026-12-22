@@ -24,7 +24,7 @@ use PHPUnit\Framework\TestCase;
 final class OtpFunctionsTest extends TestCase
 {
     /** Base32 encoding of the RFC 6238 SHA-1 secret "12345678901234567890". */
-    private const KEY = 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ';
+    private const string KEY = 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ';
 
     public function testGetOtpMatchesRfc6238Vectors(): void
     {

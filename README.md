@@ -61,7 +61,7 @@ GNU-AGPLv3 license. Open Source promotes Software reliability and quality by
 supporting independent peer review and rapid evolution of the source code.
 
 * **Web-based Architecture**: TCExam is a server-side PHP application that runs on a
-standard LAMP-style stack (Linux, Apache, MySQL/MariaDB or PostgreSQL, PHP 8.2+). Once it is
+standard LAMP-style stack (Linux, Apache, MySQL/MariaDB or PostgreSQL, PHP 8.3+). Once it is
 installed on a server, any device on the network can use it through a normal web browser —
 independently of the client's operating system and with no additional software or plug-in to
 install on the clients.
@@ -132,7 +132,7 @@ When the stack is up, open <http://localhost:8080/> and log in under `admin/code
 
 ### Manual install
 
-1. Install PHP **>= 8.2** with the extensions listed under *Requirements*, plus a web server
+1. Install PHP **>= 8.3** with the extensions listed under *Requirements*, plus a web server
    (Apache + mod_php recommended — the app ships `.htaccess` access controls) and a database.
 2. Install dependencies and build the bundled assets:
 
@@ -153,11 +153,14 @@ Full instructions: [install/README.md](install/README.md) and <https://tcexam.or
 
 ## Requirements
 
-* PHP **>= 8.2** (tested on 8.2 / 8.3 / 8.4 / 8.5 / 8.6) with: `mysqli` and/or `pgsql`, `gd`, `intl`,
+* PHP **>= 8.3** (tested on 8.3 / 8.4 / 8.5 / 8.6) with: `mysqli` and/or `pgsql`, `gd`, `intl`,
   `bcmath`, `mbstring`, `zip`, `curl`, `xml`, `openssl`, `posix`.
 * [Composer](https://getcomposer.org/).
 * A database server: MySQL 5.7.7+ / MariaDB 10.2.2+ or PostgreSQL.
 * A web server (Apache + mod_php recommended).
+
+Support for a PHP version is dropped when it reaches its End of Life (EOL), the date its official security support ends.
+See [PHP Supported Versions](https://www.php.net/supported-versions.php).
 
 ## Dependencies
 

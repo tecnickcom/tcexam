@@ -33,6 +33,7 @@ final class CurrentUserPasswordTest extends TestCase
     /** @var array<string,mixed> */
     private array $session = [];
 
+    #[\Override]
     public static function setUpBeforeClass(): void
     {
         self::$cwd = (string) getcwd();
@@ -44,6 +45,7 @@ final class CurrentUserPasswordTest extends TestCase
         chdir(self::$root . '/area/code');
     }
 
+    #[\Override]
     public static function tearDownAfterClass(): void
     {
         chdir(self::$cwd);
@@ -54,12 +56,14 @@ final class CurrentUserPasswordTest extends TestCase
         rmdir(self::$root);
     }
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->session = $_SESSION ?? [];
         $_SESSION = ['session_user_id' => 2];
     }
 
+    #[\Override]
     protected function tearDown(): void
     {
         $_SESSION = $this->session;

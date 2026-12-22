@@ -26,10 +26,11 @@ use PHPUnit\Framework\TestCase;
 final class UploadFunctionsTest extends TestCase
 {
     /** 1x1 PNG image. */
-    private const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+    private const string PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
 
     private static string $dir = '';
 
+    #[\Override]
     public static function setUpBeforeClass(): void
     {
         self::$dir = (string) tempnam(sys_get_temp_dir(), 'tcexam-upload-test-');
@@ -37,6 +38,7 @@ final class UploadFunctionsTest extends TestCase
         mkdir(self::$dir);
     }
 
+    #[\Override]
     public static function tearDownAfterClass(): void
     {
         $files = glob(self::$dir . '/*');

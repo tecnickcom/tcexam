@@ -31,6 +31,7 @@ final class TcecodeLatexTest extends TestCase
 
     private static string $cwd = '';
 
+    #[\Override]
     public static function setUpBeforeClass(): void
     {
         self::$cwd = (string) getcwd();
@@ -47,6 +48,7 @@ final class TcecodeLatexTest extends TestCase
         $GLOBALS['l'] = ['a_meta_charset' => 'UTF-8'];
     }
 
+    #[\Override]
     public static function tearDownAfterClass(): void
     {
         chdir(self::$cwd);

@@ -28,7 +28,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 final class AdminControllerHttpTest extends AppHttpTestCase
 {
     /** Known password seeded for the 'admin' user so the test can authenticate. */
-    private const ADMIN_PW = 'itest-admin-pw-7Q2cl8k8ec';
+    private const string ADMIN_PW = 'itest-admin-pw-7Q2cl8k8ec';
 
     /**
      * Cached authenticated cookies (log in once for the whole class).
@@ -40,6 +40,7 @@ final class AdminControllerHttpTest extends AppHttpTestCase
     /** Guard so the admin password is seeded only once. */
     private static bool $seeded = false;
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();
@@ -772,10 +773,10 @@ final class AdminControllerHttpTest extends AppHttpTestCase
     }
 
     /** 1x1 PNG image. */
-    private const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+    private const string PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
 
     /** Absolute cache directory of the app-under-test (see docker/test-app-entrypoint.sh). */
-    private const APP_CACHE = '/var/www/html/cache/';
+    private const string APP_CACHE = '/var/www/html/cache/';
 
     /**
      * Return a CSRF token rendered by the given page.
@@ -869,7 +870,7 @@ final class AdminControllerHttpTest extends AppHttpTestCase
 
         $created = array_values(array_diff($after, $before));
         $this->assertNotEmpty($created);
-        $newest = $created[0] ?? '';
+        $newest = $created[0];
         [$status, $body, , $headers] = $this->http('POST', '/admin/code/tce_edit_backup.php', $cookies, [
             'download' => '1',
             'backup_file' => $newest,

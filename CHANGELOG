@@ -1,3 +1,8 @@
+17.8.0 (2026-12-22)
+	- PHP 8.3 or later is required: support for PHP 8.2 has been dropped. Support for a PHP version is dropped when it reaches its End of Life (EOL).
+	- Requires tecnickcom/tc-lib-pdf 8.94.
+	- Updated the development dependencies (mago 1.68.0, PHPUnit 12.5 or 13.5).
+
 17.7.0 (2026-12-17)
 	- Removed Oracle database support, and bug fixes for the TSV question import and export and for backslashes in stored text. Please read the "Oracle database support removed" and "Backslashes in stored text" sections of UPGRADE.md before updating an existing installation.
 	- Removed the Oracle database driver (K_DATABASE_TYPE 'ORACLE'), the Oracle installer option, install/oracle_db_structure.sql and install/upgrade/oracle/.

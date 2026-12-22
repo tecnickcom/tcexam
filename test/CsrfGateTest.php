@@ -27,6 +27,7 @@ final class CsrfGateTest extends TestCase
 {
     private static string $script = '';
 
+    #[\Override]
     public static function setUpBeforeClass(): void
     {
         $root = var_export(realpath(__DIR__ . '/..'), true);
@@ -56,6 +57,7 @@ final class CsrfGateTest extends TestCase
         file_put_contents(self::$script, $code);
     }
 
+    #[\Override]
     public static function tearDownAfterClass(): void
     {
         unlink(self::$script);

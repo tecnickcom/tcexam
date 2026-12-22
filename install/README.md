@@ -23,7 +23,7 @@ installation? Read [doc/UPGRADE.md](../doc/UPGRADE.md) first.
 
 The instructions below assume a working web server. These are the minimum requirements:
 
-- **PHP 8.2 or newer** (tested on 8.2, 8.3, 8.4, 8.5 and 8.6, see [php.net](https://www.php.net/)), with the
+- **PHP 8.3 or newer** (tested on 8.3, 8.4, 8.5 and 8.6, see [php.net](https://www.php.net/)), with the
   following extensions enabled: `mysqli` and/or `pgsql`, `gd`, `intl`, `bcmath`, `mbstring`,
   `zip`, `curl`, `xml`, `openssl` and `posix`.
 - **Composer** ([getcomposer.org](https://getcomposer.org/)) to install the PHP dependencies — the
@@ -34,6 +34,9 @@ The instructions below assume a working web server. These are the minimum requir
 - A **web server**. Apache with `mod_php` is recommended because TCExam ships `.htaccess`
   access-control rules; on other web servers you must replicate those restrictions manually
   (see [Access and security](#5-access-and-security-post-installation)).
+
+Support for a PHP version is dropped when it reaches its End of Life (EOL), the date its official security support ends.
+See [PHP Supported Versions](https://www.php.net/supported-versions.php).
 
 ### Optional feature requirements
 

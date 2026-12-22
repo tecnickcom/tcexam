@@ -30,6 +30,7 @@ abstract class AppHttpTestCase extends TestCase
     /** Base URL of the app-under-test (no trailing slash). */
     protected string $base = '';
 
+    #[\Override]
     protected function setUp(): void
     {
         $url = (string) getenv('TCEXAM_APP_URL');

@@ -29,12 +29,13 @@ use PHPUnit\Framework\TestCase;
 final class TcecodeObjectsTest extends TestCase
 {
     /** 1x1 PNG image. */
-    private const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+    private const string PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
 
     private static string $root = '';
 
     private static string $cwd = '';
 
+    #[\Override]
     public static function setUpBeforeClass(): void
     {
         self::$cwd = (string) getcwd();
@@ -53,6 +54,7 @@ final class TcecodeObjectsTest extends TestCase
         chdir(self::$root . '/area/code');
     }
 
+    #[\Override]
     public static function tearDownAfterClass(): void
     {
         chdir(self::$cwd);

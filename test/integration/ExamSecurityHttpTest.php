@@ -26,13 +26,13 @@ namespace Test\Integration;
 final class ExamSecurityHttpTest extends AppHttpTestCase
 {
     /** Password of every seeded user. */
-    private const PW = 'itest-ex-pw-8Rt2v6Kp3z';
+    private const string PW = 'itest-ex-pw-8Rt2v6Kp3z';
 
     /** Free-text answer of examinee B. */
-    private const SECRET_ANSWER = 'ItestExSecretAnswer';
+    private const string SECRET_ANSWER = 'ItestExSecretAnswer';
 
     /** Last name of the user listed on the online users page. */
-    private const XSS_NAME = '&lt;img src=x onerror=alert(1)&gt;';
+    private const string XSS_NAME = '&lt;img src=x onerror=alert(1)&gt;';
 
     /**
      * IDs of the seeded records.
@@ -41,6 +41,7 @@ final class ExamSecurityHttpTest extends AppHttpTestCase
      */
     private static array $ids = [];
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();
@@ -49,6 +50,7 @@ final class ExamSecurityHttpTest extends AppHttpTestCase
         }
     }
 
+    #[\Override]
     public static function tearDownAfterClass(): void
     {
         if (self::$ids !== []) {

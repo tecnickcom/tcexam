@@ -5,7 +5,7 @@
 # the accompanying docker-compose-test.*.yml override, writing reports to the bind-mounted
 # target/ directory so they are copied back to the host. See docker/test-entrypoint.sh.
 #
-# PHP 8.4 matches the top of the project's CI matrix (composer requires >=8.2).
+# PHP 8.4 matches the top of the project's CI matrix (composer requires >=8.3).
 FROM php:8.4-cli
 
 # git/unzip let Composer fetch and extract packages; everything else is provided by extensions.

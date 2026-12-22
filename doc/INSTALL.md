@@ -28,7 +28,7 @@ generation and persistence notes).
 ## Manual install
 
 1. **Install the prerequisites:**
-   - PHP **>= 8.2** with the extensions: `mysqli` and/or `pgsql`, `gd`, `intl`, `bcmath`,
+   - PHP **>= 8.3** with the extensions: `mysqli` and/or `pgsql`, `gd`, `intl`, `bcmath`,
      `mbstring`, `zip`, `curl`, `xml`, `openssl`, `posix`.
    - [Composer](https://getcomposer.org/).
    - A database server: MySQL 5.7.7+ / MariaDB 10.2.2+ or PostgreSQL.

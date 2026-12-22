@@ -16,7 +16,7 @@ below, note the following one-time changes.
 
 ### PHP and dependencies
 
-- **PHP >= 8.2 is now required** (tested on 8.2 / 8.3 / 8.4).
+- **PHP >= 8.3 is now required** (tested on 8.3 / 8.4 / 8.5 / 8.6).
 - The previously bundled PHP libraries (TCPDF, PHPMailer, phpCAS, RADIUS) and the 27 MB
   `fonts/` directory have been **removed**. The app now installs them via Composer and generates
   assets on demand:

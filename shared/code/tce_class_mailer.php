@@ -44,6 +44,7 @@ class C_mailer extends PHPMailer\PHPMailer\PHPMailer
      * @param $msg (string) error message
      * @public
      */
+    #[\Override]
     public function setError($msg)
     {
         parent::setError($msg);

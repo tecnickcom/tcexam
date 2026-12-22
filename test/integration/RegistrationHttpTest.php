@@ -24,17 +24,18 @@ namespace Test\Integration;
 final class RegistrationHttpTest extends AppHttpTestCase
 {
     /** Group ID listed in K_USRREG_ALLOWED_GROUPS by the test entrypoint. */
-    private const ALLOWED_GROUP_ID = 900001;
+    private const int ALLOWED_GROUP_ID = 900001;
 
     /** Default group ID (K_USRREG_GROUP). */
-    private const DEFAULT_GROUP_ID = 1;
+    private const int DEFAULT_GROUP_ID = 1;
 
-    private const ALLOWED_GROUP_NAME = 'itest_reg_allowed';
+    private const string ALLOWED_GROUP_NAME = 'itest_reg_allowed';
 
-    private const HIDDEN_GROUP_NAME = 'itest_reg_hidden';
+    private const string HIDDEN_GROUP_NAME = 'itest_reg_hidden';
 
-    private const USER_PREFIX = 'itest_reg_';
+    private const string USER_PREFIX = 'itest_reg_';
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();
@@ -49,6 +50,7 @@ final class RegistrationHttpTest extends AppHttpTestCase
         self::dbExec("INSERT INTO tce_user_groups (group_name) VALUES ('" . self::HIDDEN_GROUP_NAME . "')");
     }
 
+    #[\Override]
     protected function tearDown(): void
     {
         if ((string) getenv('TCEXAM_APP_URL') !== '') {

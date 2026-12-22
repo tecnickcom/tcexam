@@ -322,6 +322,7 @@ class TcePdfReport extends \Com\Tecnick\Pdf\Tcpdf
      *
      * @return string Raw PDF content stream prepended to the page.
      */
+    #[\Override]
     public function defaultPageContent(int $pid = -1): string
     {
         if (!$this->renderDecoration) {

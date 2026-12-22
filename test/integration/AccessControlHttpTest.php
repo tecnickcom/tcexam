@@ -24,10 +24,10 @@ namespace Test\Integration;
 final class AccessControlHttpTest extends AppHttpTestCase
 {
     /** Password of every seeded user. */
-    private const PW = 'itest-ac-pw-4Hq9x2Lm7v';
+    private const string PW = 'itest-ac-pw-4Hq9x2Lm7v';
 
     /** Last name of the examinee whose results belong to operator B's test. */
-    private const SECRET_NAME = 'ItestAcSecretName';
+    private const string SECRET_NAME = 'ItestAcSecretName';
 
     /**
      * IDs of the seeded records.
@@ -36,6 +36,7 @@ final class AccessControlHttpTest extends AppHttpTestCase
      */
     private static array $ids = [];
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();
@@ -44,6 +45,7 @@ final class AccessControlHttpTest extends AppHttpTestCase
         }
     }
 
+    #[\Override]
     public static function tearDownAfterClass(): void
     {
         if (self::$ids !== []) {
