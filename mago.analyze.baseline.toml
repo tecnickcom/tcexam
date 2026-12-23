@@ -220,7 +220,7 @@ count = 38
 file = "admin/code/tce_class_import_xml.php"
 code = "mixed-array-assignment"
 message = "Unsafe array assignment on type `mixed`."
-count = 37
+count = 40
 
 [[issues]]
 file = "admin/code/tce_class_import_xml.php"
@@ -903,14 +903,14 @@ count = 1
 [[issues]]
 file = "admin/code/tce_edit_group.php"
 code = "docblock-type-contradiction"
-message = "This condition (type `false`) will always evaluate to false."
-count = 3
+message = "Impossible condition: variable `$group_id` (type `false|int`) can never be `null`."
+count = 1
 
 [[issues]]
 file = "admin/code/tce_edit_group.php"
-code = "impossible-null-type-comparison"
-message = "Impossible condition: variable `$group_id` (type `false|int`) can never be `null`."
-count = 1
+code = "docblock-type-contradiction"
+message = "This condition (type `false`) will always evaluate to false."
+count = 3
 
 [[issues]]
 file = "admin/code/tce_edit_group.php"
@@ -1052,7 +1052,7 @@ count = 1
 
 [[issues]]
 file = "admin/code/tce_edit_group.php"
-code = "redundant-logical-operation"
+code = "redundant-condition-given-docblock-type"
 message = "Redundant `||` operation: left operand is always false and right operand is evaluated."
 count = 1
 
@@ -1953,14 +1953,14 @@ count = 2
 [[issues]]
 file = "admin/code/tce_edit_sslcerts.php"
 code = "docblock-type-contradiction"
-message = "This condition (type `false`) will always evaluate to false."
-count = 3
+message = "Impossible condition: variable `$ssl_id` (type `false|int`) can never be `null`."
+count = 1
 
 [[issues]]
 file = "admin/code/tce_edit_sslcerts.php"
-code = "impossible-null-type-comparison"
-message = "Impossible condition: variable `$ssl_id` (type `false|int`) can never be `null`."
-count = 1
+code = "docblock-type-contradiction"
+message = "This condition (type `false`) will always evaluate to false."
+count = 3
 
 [[issues]]
 file = "admin/code/tce_edit_sslcerts.php"
@@ -2150,7 +2150,7 @@ count = 2
 
 [[issues]]
 file = "admin/code/tce_edit_sslcerts.php"
-code = "redundant-logical-operation"
+code = "redundant-condition-given-docblock-type"
 message = "Redundant `||` operation: left operand is always false and right operand is evaluated."
 count = 1
 
@@ -2415,14 +2415,14 @@ count = 1
 [[issues]]
 file = "admin/code/tce_edit_test.php"
 code = "docblock-type-contradiction"
-message = "This condition (type `false`) will always evaluate to false."
-count = 4
+message = "Impossible condition: variable `$test_id` (type `false|int`) can never be `null`."
+count = 1
 
 [[issues]]
 file = "admin/code/tce_edit_test.php"
-code = "impossible-null-type-comparison"
-message = "Impossible condition: variable `$test_id` (type `false|int`) can never be `null`."
-count = 1
+code = "docblock-type-contradiction"
+message = "This condition (type `false`) will always evaluate to false."
+count = 4
 
 [[issues]]
 file = "admin/code/tce_edit_test.php"
@@ -2960,6 +2960,12 @@ count = 2
 
 [[issues]]
 file = "admin/code/tce_edit_test.php"
+code = "redundant-condition-given-docblock-type"
+message = "Redundant `||` operation: left operand is always false and right operand is evaluated."
+count = 1
+
+[[issues]]
+file = "admin/code/tce_edit_test.php"
 code = "redundant-logical-operation"
 message = "Redundant `&&` operation: left operand is always truthy and right operand is evaluated."
 count = 2
@@ -2969,12 +2975,6 @@ file = "admin/code/tce_edit_test.php"
 code = "redundant-logical-operation"
 message = "Redundant `&&` operation: left operand is evaluated and right operand is always truthy."
 count = 2
-
-[[issues]]
-file = "admin/code/tce_edit_test.php"
-code = "redundant-logical-operation"
-message = "Redundant `||` operation: left operand is always false and right operand is evaluated."
-count = 1
 
 [[issues]]
 file = "admin/code/tce_edit_test.php"
@@ -3704,6 +3704,12 @@ count = 1
 
 [[issues]]
 file = "admin/code/tce_functions_filemanager.php"
+code = "impossible-assignment"
+message = "Invalid assignment: the right-hand side has type `never` and cannot produce a value."
+count = 3
+
+[[issues]]
+file = "admin/code/tce_functions_filemanager.php"
 code = "invalid-array-access"
 message = "Cannot perform array access on value of type `unknown-ref(an)`."
 count = 4
@@ -3719,18 +3725,6 @@ file = "admin/code/tce_functions_filemanager.php"
 code = "invalid-iterator"
 message = "The expression provided to `foreach` is not iterable. It resolved to type `mixed`, which is not iterable."
 count = 4
-
-[[issues]]
-file = "admin/code/tce_functions_filemanager.php"
-code = "invalid-operand"
-message = "Invalid type `never` for middle operand in string concatenation."
-count = 2
-
-[[issues]]
-file = "admin/code/tce_functions_filemanager.php"
-code = "invalid-operand"
-message = "Invalid type `never` for right operand in string concatenation."
-count = 2
 
 [[issues]]
 file = "admin/code/tce_functions_filemanager.php"
@@ -4138,7 +4132,7 @@ count = 7
 file = "admin/code/tce_functions_filemanager.php"
 code = "mixed-operand"
 message = "Invalid left operand: type `mixed` cannot be reliably used in string concatenation."
-count = 14
+count = 12
 
 [[issues]]
 file = "admin/code/tce_functions_filemanager.php"
@@ -4186,6 +4180,12 @@ count = 1
 file = "admin/code/tce_functions_filemanager.php"
 code = "mixed-operand"
 message = "Right operand in `==` comparison has `mixed` type."
+count = 2
+
+[[issues]]
+file = "admin/code/tce_functions_filemanager.php"
+code = "no-value"
+message = "Argument #1 passed to function `urlencode` has type `never`, meaning it cannot produce a value."
 count = 2
 
 [[issues]]
@@ -6147,12 +6147,6 @@ count = 6
 [[issues]]
 file = "admin/code/tce_import_questions.php"
 code = "invalid-operand"
-message = "Invalid type `never` for middle operand in string concatenation."
-count = 2
-
-[[issues]]
-file = "admin/code/tce_import_questions.php"
-code = "invalid-operand"
 message = "Invalid type `unknown-ref(XHTML)` for left operand in string concatenation."
 count = 1
 
@@ -6203,6 +6197,12 @@ file = "admin/code/tce_import_questions.php"
 code = "mixed-operand"
 message = "Left operand in `==` comparison has `mixed` type."
 count = 1
+
+[[issues]]
+file = "admin/code/tce_import_questions.php"
+code = "no-value"
+message = "The first value for `echo` cannot produce a value."
+count = 2
 
 [[issues]]
 file = "admin/code/tce_import_questions.php"
@@ -8937,12 +8937,6 @@ count = 2
 [[issues]]
 file = "admin/code/tce_show_result_allusers.php"
 code = "invalid-operand"
-message = "Invalid type `never` for middle operand in string concatenation."
-count = 2
-
-[[issues]]
-file = "admin/code/tce_show_result_allusers.php"
-code = "invalid-operand"
 message = "Invalid type `unknown-ref(XHTML)` for left operand in string concatenation."
 count = 1
 
@@ -9034,6 +9028,12 @@ count = 1
 file = "admin/code/tce_show_result_allusers.php"
 code = "never-matching-switch-case"
 message = "Switch case condition will never match"
+count = 1
+
+[[issues]]
+file = "admin/code/tce_show_result_allusers.php"
+code = "no-value"
+message = "The first value for `echo` cannot produce a value."
 count = 1
 
 [[issues]]
@@ -20463,12 +20463,6 @@ count = 6
 [[issues]]
 file = "shared/code/tce_pdf_report.php"
 code = "invalid-operand"
-message = "Invalid type `never` for right operand in string concatenation."
-count = 1
-
-[[issues]]
-file = "shared/code/tce_pdf_report.php"
-code = "invalid-operand"
 message = "Invalid type `unknown-ref(formatted)` for left operand in string concatenation."
 count = 1
 
@@ -20704,6 +20698,12 @@ count = 1
 file = "shared/code/tce_pdf_report.php"
 code = "mixed-operand"
 message = "Right operand in binary operation has type `mixed`."
+count = 1
+
+[[issues]]
+file = "shared/code/tce_pdf_report.php"
+code = "no-value"
+message = 'Argument #1 passed to method `Com\Tecnick\Pdf\SVG\Document::addSVG` has type `never`, meaning it cannot produce a value.'
 count = 1
 
 [[issues]]
