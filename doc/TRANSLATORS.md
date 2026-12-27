@@ -1,7 +1,7 @@
 # TCExam — Translators
 
 We are looking for volunteer translators to help translate TCExam into more languages. TCExam
-currently ships with 26 languages, maintained in a single TMX file.
+currently ships with 27 languages, maintained in a single TMX file.
 
 ## How to translate
 

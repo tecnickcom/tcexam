@@ -82,6 +82,7 @@ echo '<li>[PL] Polish : Tomasz Parol</li>' . K_NEWLINE;
 echo '<li>[RO] Romanian : Ovidiu Dragomir</li>' . K_NEWLINE;
 echo '<li>[RU] Russian : Andrey, Sergey C.</li>' . K_NEWLINE;
 echo '<li>[TR] Turkish : Mehmet Arif Icir</li>' . K_NEWLINE;
+echo '<li>[UK] Ukrainian : Volodymyr Borys</li>' . K_NEWLINE;
 echo '<li>[UR] Urdu : Ghulam Abbas</li>' . K_NEWLINE;
 echo '<li>[VN] Vietnamese : Nguyen Quynh Nga</li>' . K_NEWLINE;
 echo '</ul>' . K_NEWLINE;

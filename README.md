@@ -68,7 +68,7 @@ install on the clients.
 
 * **Internationalization (I18N)**: TCExam is language-independent through the
 adoption of the UTF-8, Unicode and TMX standards. It supports the
-Right-To-Left mode and currently includes translations in 26 different
+Right-To-Left mode and currently includes translations in 27 different
 languages.
 
 * **Accessibility and Usability**: The TCExam web interface uses semantic HTML5 and follows
@@ -188,7 +188,7 @@ The previously bundled 27 MB of fonts have been removed. The default fonts are g
 
 ### Translations (i18n)
 
-26 languages are maintained in a single TMX file
+27 languages are maintained in a single TMX file
 (`shared/config.default/lang/language_tmx.xml`, copied to `shared/config/lang/` on install) and
 compiled to per-language PHP caches in `cache/lang/` by `make lang` (or lazily on first request).
 See [doc/TRANSLATORS.md](doc/TRANSLATORS.md) for the maintenance workflow and how to contribute a

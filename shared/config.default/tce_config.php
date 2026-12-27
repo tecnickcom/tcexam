@@ -64,6 +64,7 @@ define('K_AVAILABLE_LANGUAGES', serialize([
     'ro' => 'Romanian',
     'ru' => 'Russian',
     'tr' => 'Turkish',
+    'uk' => 'Ukrainian',
     'ur' => 'Urdu',
     'vn' => 'Vietnamese',
 ]));
