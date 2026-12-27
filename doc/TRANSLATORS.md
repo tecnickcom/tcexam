@@ -54,6 +54,11 @@ To test your translation in a running install: regenerate the language caches wi
 `make lang`, or delete the `cache/lang/language_tmx_*.php` files so they are rebuilt on the next
 request.
 
+## Machine-generated translations
+
+Every language except English contains some machine-generated entries that have not been reviewed
+by a native speaker. Reviews and corrections are welcome.
+
 ## Submitting your work
 
 Once completed, email the files to [info@tecnick.com](mailto:info@tecnick.com). Your credits will

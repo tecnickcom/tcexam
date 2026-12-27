@@ -86,6 +86,9 @@ echo '<li>[UK] Ukrainian : Volodymyr Borys</li>' . K_NEWLINE;
 echo '<li>[UR] Urdu : Ghulam Abbas</li>' . K_NEWLINE;
 echo '<li>[VN] Vietnamese : Nguyen Quynh Nga</li>' . K_NEWLINE;
 echo '</ul>' . K_NEWLINE;
+echo
+    '<p>Some translations are machine-generated and have not been reviewed by native speakers. Corrections are welcome.</p>'
+        . K_NEWLINE;
 
 echo '</div>' . K_NEWLINE;
 
