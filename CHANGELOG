@@ -1,3 +1,9 @@
+17.9.0 (2026-12-27)
+	- Added the Ukrainian language.
+	- Completed the missing entries in the other languages. Some translations are machine-generated and have not been reviewed by native speakers.
+	- Corrected the file names in the Urdu and Brazilian Portuguese help of the OMR bulk importer, the Urdu registration email and the Italian "email updated" message.
+	- Existing installations: to use the updated translations, replace shared/config/lang/language_tmx.xml, add 'uk' => 'Ukrainian' to K_AVAILABLE_LANGUAGES in shared/config/tce_config.php and run "make lang".
+
 17.8.0 (2026-12-22)
 	- PHP 8.3 or later is required: support for PHP 8.2 has been dropped. Support for a PHP version is dropped when it reaches its End of Life (EOL).
 	- Requires tecnickcom/tc-lib-pdf 8.94.
