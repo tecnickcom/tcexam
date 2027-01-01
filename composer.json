@@ -35,7 +35,7 @@
         "tecnickcom/tc-lib-pdf": "~8.95.4"
     },
     "require-dev": {
-        "carthage-software/mago": "1.69.0",
+        "carthage-software/mago": "1.74.0",
         "phpunit/phpunit": "~12.5.50 || ~13.5.5"
     },
     "minimum-stability": "stable",
